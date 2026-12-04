@@ -579,7 +579,7 @@ guard_handoff_group() {
 lead() {
   local TRY REQS R P H F M PID B64 SRC MAIN TIP C TREE CHANGES RES OUT HEADS INDEX_TIP BUILDER N=0 IDX="$PWD/gm_index_lead"
   local stage="$PWD/gm-filtered.git" transfer_note="" complete_objects=0 individual kept reason push_refused
-  local handoff_request request_is_handoff gap last wait_s refs_retries=0
+  local handoff_request request_is_handoff gap last wait_s refs_retries=0 push_started=0 push_clean=0
   local leader_slot="${PWD##*/work_}" publish_status
   [[ $leader_slot =~ ^[1-9][0-9]*$ ]] || leader_slot=unknown
   BUILDER=unprepared
@@ -640,9 +640,9 @@ lead() {
       return 0
     fi
     if [ "$TIP" != "$MAIN" ]; then
-      # The spacing clock counts from the start of this push (4 Dec): the gap bounds how often pushes begin, and
-      # timing it from the end added the push itself (40-85 s) and the next fetch to every cycle.
-      push_started=$(date +%s)
+      # The spacing clock counts from the start of the push (4 Dec), but only for a plain push that succeeded by itself
+      # (push_clean): a recovered, refs-confirmed or journaled publication keeps the clock at its end, as before.
+      push_started=0; push_clean=0
       # push.negotiate: find what GitHub already has through the fetch protocol, which sees refs/pull/*, so the heads'
       # trees and blobs (already on GitHub) are not sent again; without it a chain of ten merges uploaded ten trees
       publish_status=0
@@ -664,13 +664,18 @@ lead() {
           return 0
         fi
       else
-        OUT=$(timeout -k 5 "$PUSH_TIMEOUT" env "${push_env[@]}" $G "${push_context[@]}" -c push.negotiate=true push -q origin "$TIP:refs/heads/main" 2>&1) ||
-          { PRC=$?; [[ $PRC == 124 || $PRC == 137 ]] && OUT+=" (push timed out after ${PUSH_TIMEOUT} s)"; false; } || recover_group_transport ||
-          { [[ $OUT == *"$REFS_FAIL"* || $OUT == *"timed out"* || $OUT == *"RPC failed"* || $OUT == *"hung up unexpectedly"* ]] &&
-            refs_landed "$TIP" && transfer_note=" refs-confirmed"; } || publish_status=1
+        push_started=$(date +%s)
+        if OUT=$(timeout -k 5 "$PUSH_TIMEOUT" env "${push_env[@]}" $G "${push_context[@]}" -c push.negotiate=true push -q origin "$TIP:refs/heads/main" 2>&1); then
+          push_clean=1
+        else
+          PRC=$?; [[ $PRC == 124 || $PRC == 137 ]] && OUT+=" (push timed out after ${PUSH_TIMEOUT} s)"
+          recover_group_transport ||
+            { [[ $OUT == *"$REFS_FAIL"* || $OUT == *"timed out"* || $OUT == *"RPC failed"* || $OUT == *"hung up unexpectedly"* ]] &&
+              refs_landed "$TIP" && transfer_note=" refs-confirmed"; } || publish_status=1
+        fi
       fi
       if (( publish_status == 0 )); then
-        if [[ ${OMA_WRITER_SPACING:-} == 1 ]]; then date +%s > /tmp/oma-last-group-push; else echo "$push_started" > /tmp/oma-last-group-push; fi
+        if (( push_clean )) && [[ ${OMA_WRITER_SPACING:-} != 1 ]]; then echo "$push_started" > /tmp/oma-last-group-push; else date +%s > /tmp/oma-last-group-push; fi
         N=$(grep -c $'\tOK\t' gm_results)
         echo "group commit: $N merges in one push ($TIP) fetch=$(echo "$T1 - $T0" | bc)s build=$(echo "$T2 - $T1" | bc)s push=$(echo "$(date +%s.%N) - $T2" | bc)s builder=$BUILDER$transfer_note slot=$leader_slot requests=${#REQS[@]}" >&2
       elif [[ ( $BUILDER == filtered || $BUILDER == slots ) && $OUT == *"from promisor remote"* && $OUT == *"unpack failed"* ]]; then
