@@ -14,6 +14,7 @@ const MENUS: { label: string; items: [string, string, string][] }[] = [
     ["/graveyard", "Graveyard", "Every attempt handed back, and why"],
     ["/status", "Recently settled", "Solved lately, or claimed and not yet verified"],
     // behind NEXT_PUBLIC_PHYSICS=1 (lib/flags.ts): absent from the menus until the physics section is switched on
+    ["/community", "Community problems", "Open maths problems brought by contributors"],
     ...(PHYSICS_ENABLED ? [["/physics", "Physics", "Open physics problems, proposed by the community"] as [string, string, string]] : []),
   ]},
   { label: "Live", items: [

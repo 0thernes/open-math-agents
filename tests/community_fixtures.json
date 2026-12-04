@@ -1,0 +1,451 @@
+{
+ "_doc": "Shared cases for tools/proposal_check.py and lib/community-core.ts checkMathProposal: both must return exactly the same errors. Every object here is a clearly marked EXAMPLE, not a mathematics problem.",
+ "cases": [
+  {
+   "name": "valid minimal",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "valid with authors and year",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user",
+    "authors": [
+     "A. Person"
+    ],
+    "year": 1990
+   }
+  },
+  {
+   "name": "valid three fields",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Number Theory",
+     "Graph Theory",
+     "Probability"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "missing why_open",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "unknown key",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user",
+    "verify": "lean"
+   }
+  },
+  {
+   "name": "bad id",
+   "filename": "Bad_ID.json",
+   "author": null,
+   "obj": {
+    "id": "Bad_ID",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "wrong file name",
+   "filename": "other-name.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "title too short",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "short",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "statement with HTML",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY <script>alert(1)</script> padding padding padding padding padding padding padding padding padding",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "why_open with javascript:",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: see javascript:alert(1) for why it is open, forty chars",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "TeX input command",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY \\input{secret} padding padding padding padding padding padding padding padding padding padding",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "no references",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "http reference",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "http://example.org/x"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "eleven references",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/0",
+     "https://example.org/1",
+     "https://example.org/2",
+     "https://example.org/3",
+     "https://example.org/4",
+     "https://example.org/5",
+     "https://example.org/6",
+     "https://example.org/7",
+     "https://example.org/8",
+     "https://example.org/9",
+     "https://example.org/10"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "unknown field",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Astrology"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "four fields",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Number Theory",
+     "Graph Theory",
+     "Probability",
+     "Analysis"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "physics field refused",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Quantum Field Theory"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "bad proposer",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "not a login"
+   }
+  },
+  {
+   "name": "proposer is not the author",
+   "filename": "example-fixture-problem.json",
+   "author": "someone-else",
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user"
+   }
+  },
+  {
+   "name": "proposer matches author case-insensitively",
+   "filename": "example-fixture-problem.json",
+   "author": "example-user",
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "Example-User"
+   }
+  },
+  {
+   "name": "year out of range",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user",
+    "year": 1200
+   }
+  },
+  {
+   "name": "year as string",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user",
+    "year": "1990"
+   }
+  },
+  {
+   "name": "authors too long",
+   "filename": "example-fixture-problem.json",
+   "author": null,
+   "obj": {
+    "id": "example-fixture-problem",
+    "title": "EXAMPLE ONLY: test fixture title",
+    "statement": "EXAMPLE ONLY (test fixture, not a real problem). A placeholder statement with $x^2$ math, long enough to pass the length rule of eighty characters.",
+    "why_open": "EXAMPLE ONLY: placeholder text explaining why it is open, forty characters at least.",
+    "references": [
+     "https://example.org/paper"
+    ],
+    "fields": [
+     "Combinatorics"
+    ],
+    "proposer": "example-user",
+    "authors": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   }
+  },
+  {
+   "name": "not an object",
+   "filename": "x.json",
+   "author": null,
+   "obj": [
+    "not",
+    "an",
+    "object"
+   ]
+  }
+ ]
+}

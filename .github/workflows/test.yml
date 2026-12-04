@@ -102,6 +102,8 @@ jobs:
       - name: Physics section (proposal format, vote, data model)
         id: physics
         run: python3 -I tests/test_physics_check.py && python3 -I tests/test_physics_vote.py && python3 -I tests/test_physics_evidence.py && python3 -I tests/test_physics_review_vote.py && python3 -I tests/test_physics_parity.py && bash tests/test_physics_run.sh && node --experimental-strip-types --no-warnings --test tests/physics.test.mjs
+      - name: Community problems (form rules equal to tools/proposal_check.py, list built from content/proposals)
+        run: python3 -I tests/test_community_parity.py && node --experimental-strip-types --no-warnings --test tests/community.test.mjs
       - name: Reduction refutations and credit, step escrow, who may record a credit
         run: node --experimental-strip-types --test tests/step-refutations.test.mjs tests/step-escrow.test.mjs tests/verdictcaller.test.mjs
       - name: Completed proof check discovery

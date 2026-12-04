@@ -796,6 +796,9 @@ html { scroll-padding-block-start: 76px; }
 .phys-contract-t { color: var(--muted); font-size: 0.84rem; }
 @media (max-width: 860px) { .phys-contracts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .phys-contracts { grid-template-columns: 1fr; } .phys-contract { flex-direction: row; flex-wrap: wrap; align-items: baseline; } .phys-contract-n { font-size: 1.4rem; margin-left: auto; } .phys-contract-t { flex-basis: 100%; } }
+/* Two stages only (/community): two columns, so no empty cells show. */
+.phys-contracts.phys-contracts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 420px) { .phys-contracts.phys-contracts-2 { grid-template-columns: 1fr; } }
 .badge.phys-v { text-decoration: none; font-weight: 600; }
 .badge.phys-v-lean { color: var(--text); border-color: var(--text); }
 .badge.phys-v-certified { color: var(--accent); border-color: var(--accent); background: var(--accent-tint); }

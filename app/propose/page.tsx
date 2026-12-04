@@ -26,6 +26,10 @@ export default function Propose() {
         Know an open problem that is not listed here? Anyone can propose it. To keep the catalogue clean, a proposal is added only after
         several independent contributors have checked it and agreed, and nobody has objected.
       </p>
+      <p>
+        <a href="/community/propose">The proposal form</a> writes the file for you and shows the closest problems already listed; accepted
+        proposals are gathered on <a href="/community">the community problems page</a>.
+      </p>
       <h2>1. Write the proposal</h2>
       <p>
         Search the site first: duplicates are refused automatically. Then add one file <code>content/proposals/&lt;id&gt;.json</code> to the
