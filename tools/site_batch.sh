@@ -26,7 +26,8 @@
 # that cannot land, <map>.nohead, is always only logged), SITE_MISSING_HOLD_HOURS (120: a receipt received longer ago than that is no longer held by an unread batch,
 # unless the map is partial this pass),
 # SITE_RENEW_SECONDS (the claim's lease renewed this often while the run lasts, 600), SITE_ORDER_RETRY_SECONDS (a file
-# behind an earlier open pull request or batch is tried again after this long, 7200; at least 900). Run it more often than every 6
+# behind an earlier open pull request or batch is tried again after this long, 7200; at least 900; while it stays behind,
+# each wait doubles, up to SITE_ORDER_RETRY_MAX_SECONDS, 86400). Run it more often than every 6
 # hours (KEEP_GAP_HOURS, lib/submitstore.ts).
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -451,6 +452,30 @@ open_listed && build_open_paths "$BC/open-queue" "$BC/open-paths" "$BC/needed-pa
 # (that one goes first), only how often the claim asks again; the week's bound (block) is unchanged
 order_retry=${SITE_ORDER_RETRY_SECONDS:-7200}; [[ $order_retry =~ ^[0-9]{1,6}$ ]] && (( 10#$order_retry >= 900 )) || order_retry=7200
 order_retry=$(( 10#$order_retry ))
+order_retry_max=${SITE_ORDER_RETRY_MAX_SECONDS:-86400}; [[ $order_retry_max =~ ^[0-9]{1,7}$ ]] || order_retry_max=86400
+order_retry_max=$(( 10#$order_retry_max )); (( order_retry_max >= order_retry )) || order_retry_max=$order_retry
+# How long a file behind an earlier open pull request or batch from another author waits before it is asked about again
+# (the rule is unchanged: that one goes first; only how often the claim asks): twice as long as since the last earlier
+# claim that held it (the claim ids the site lists, c<YYYYmmddHHMMSS>...), so while the blocker stays open each wait
+# doubles (6 h, 12 h, 24 h...) instead of the queue's oldest receipts coming back every few hours to fill claims and be
+# deferred again; at least SITE_ORDER_RETRY_SECONDS, at most SITE_ORDER_RETRY_MAX_SECONDS, and never later than a minute
+# after the file's week (block: it is then rejected, as before). No earlier claim: SITE_ORDER_RETRY_SECONDS.
+order_wait() {  # $1 index
+  local c d t last=0 now w dl
+  now=$(date +%s)
+  for c in ${CLAIMS[$1]}; do
+    [[ $c != "$CLAIM" && $c =~ ^c([0-9]{14}) ]] || continue
+    d=${BASH_REMATCH[1]}
+    t=$(date -u -d "${d:0:8} ${d:8:2}:${d:10:2}:${d:12:2}" +%s 2>/dev/null) || continue
+    (( t < now && t > last )) && last=$t
+  done
+  w=$order_retry
+  (( last > 0 && 2 * (now - last) > w )) && w=$(( 2 * (now - last) ))
+  (( w > order_retry_max )) && w=$order_retry_max
+  dl=$(( AT[$1] + 7 * 86400 + 60 - now ))
+  (( AT[$1] > 0 && w > dl )) && w=$(( dl > order_retry ? dl : order_retry ))
+  echo "$w"
+}
 : > "$BC/earliest.tsv"
 for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s\n' "${HANDLE[$i]}"; done | sort -fu); do
   q=""
@@ -471,7 +496,7 @@ for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s
     if [[ -n $e ]]; then
       e_pr=${e%% *}; e_since=$(date -u -d "${e#* }" +%s 2>/dev/null || echo 0)
       if (( e_since > 0 && e_since <= AT[i] )); then   # (a tie, the same second: the pull request first, as the merger)
-        block "$i" "an earlier open pull request from another author (#$e_pr) is waiting with this problem: it goes first" "$order_retry"; continue
+        block "$i" "an earlier open pull request from another author (#$e_pr) is waiting with this problem: it goes first" "$(order_wait "$i")"; continue
       fi
     fi
     # (GitHub's opening times and the receipt's, both YYYY-MM-DDTHH:MM:SSZ, compare as text; a tie, the same second: the
@@ -480,7 +505,7 @@ for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s
     b_pr=$(awk -F'\t' -v p="${PATHS[$i]}" -v me="${HANDLE[$i],,}" -v at="${AT_ISO[$i]}" \
       '$1 == p && tolower($3) != me && $4 ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$/ && $4 <= at { print $2; exit }' "$BC/open-paths")
     if [[ $b_pr =~ ^[0-9]+$ ]]; then
-      block "$i" "an earlier open batch from another author (#$b_pr) has this file: it goes first" "$order_retry"
+      block "$i" "an earlier open batch from another author (#$b_pr) has this file: it goes first" "$(order_wait "$i")"
     fi
   done
 done

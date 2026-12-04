@@ -150,6 +150,32 @@ for want in "21600 21600" "60 7200" "x 7200"; do
   done
 done
 rm -rf "$fx/b60s"
+# 3-backoff. While a file stays behind an earlier open pull request or batch, each wait doubles: twice the time since the
+# last earlier claim that held it (the site's claim ids), at least SITE_ORDER_RETRY_SECONDS, at most
+# SITE_ORDER_RETRY_MAX_SECONDS (86400), never past a minute after its week; no earlier claim: SITE_ORDER_RETRY_SECONDS.
+# Cases: <name> <last claim, s ago> <received, s ago> <an older claim, s ago> <want> [env]
+cid() { echo "c$(date -u -d "@$(( $(date +%s) - $1 ))" +%Y%m%d%H%M%S)$2"; }   # a claim id from <seconds ago>
+for want in "0 _ 3600 _ 7200" "3h 10800 3600 _ 21600" "last-30m 10800 3600 1800 7200" "20h 72000 3600 _ 86400" \
+            "20h-max 72000 3600 _ 100000 SITE_ORDER_RETRY_MAX_SECONDS=100000" "week 72000 597600 _ 7260"; do
+  read -r name p1 at p2 exp env <<< "$want"
+  setup; rm -rf "$fx/b60s"; git clone -q "file://$fx/origin.git" "$fx/b60s"
+  echo "batch statement" > "$fx/b60s/statements/n9.lean"
+  git -C "$fx/b60s" add -A && git -C "$fx/b60s" commit -qm b60 && git -C "$fx/b60s" push -q origin "HEAD:refs/pull/60/head"
+  jq -n --arg at "$(date -u -d "@$(( $(date +%s) - 700000 ))" +%Y-%m-%dT%H:%M:%SZ)" \
+    '{total_count: 1, incomplete_results: false, items: [{number: 60, title: "[batch] n9", user: {login: "frank"}, created_at: $at}]}' > "$fx/search.json"
+  jq -n --arg early "$(ago 700000)" '{asOf: "2099-01-01T00:00:00Z", earliest: {"proofs/s2.lean": {pr: 50, by: "eve", since: $early}}}' > "$MOCK_SITE/earliest.json"
+  past=""; [[ $p1 == _ ]] || past=$(cid "$p1" 123); [[ $p2 == _ ]] || past="$past $(cid "$p2" 456)"
+  printf '11 proofs/s2.lean bob proof-of-s2\n12 statements/n9.lean gina n9\n' | PAST="$past" AT=$(ago "$at") claim
+  [[ -n ${env:-} ]] && export "$env"
+  run || fail "order backoff $name: $(tail -5 "$fx/err")"
+  for s in 11 12; do
+    [[ $(reported $s) == "defer an earlier open"* ]] || fail "order backoff $name: receipt $s not deferred: $(reported $s)"
+    # (+60: twice the time since the last claim grows by 2 s each second the run takes)
+    r=$(retry_in $s); (( r > exp - 200 && r <= exp + 60 )) || fail "order backoff $name: receipt $s tried again in $r s (want $exp)"
+  done
+  unset SITE_ORDER_RETRY_MAX_SECONDS
+done
+rm -rf "$fx/b60s"
 
 # 3w. A blocked file waits a week from its FIRST CLAIM, not from its receipt: one received 8 days ago (it sat unclaimed in
 # a backlog) is deferred at its first claim, and when it was first claimed a day ago; first claimed 8 days ago: rejected.
