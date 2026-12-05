@@ -91,3 +91,4 @@ out["all_as_expected"] = all(v["as_expected"] for v in out["verdicts"].values())
 out["wall_s"] = round(time.time() - t0, 1)
 out["result"] = "ran"
 print(json.dumps(out, indent=1, ensure_ascii=False))
+# rerun 2026-12-05T22:36:18Z
