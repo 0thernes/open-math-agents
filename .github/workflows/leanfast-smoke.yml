@@ -1,0 +1,44 @@
+name: leanfast-smoke
+# Smoke test of Julian Ibarz's leanfast checking server (tests/leanfast_smoke.py). Runs only on pushes to the
+# leanfast-client branch or by hand; never on pull requests. Writes its JSON report to the leanfast-results branch.
+on:
+  push:
+    branches: [leanfast-client]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: leanfast-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/leanfast.py
+            tests/leanfast_smoke.py
+            proofs/Erdos1088.f_isLeast.lean
+          sparse-checkout-cone-mode: false
+      - name: Run
+        env:
+          LEANFAST_URL: ${{ vars.LEANFAST_URL }}
+          LEANFAST_KEY_ID: ${{ secrets.LEANFAST_KEY_ID }}
+          LEANFAST_SECRET: ${{ secrets.LEANFAST_SECRET }}
+        run: |
+          export OMA_COMMIT=$(git ls-remote https://github.com/${{ github.repository }} refs/heads/main | cut -f1)
+          python3 -I tests/leanfast_smoke.py > "$RUNNER_TEMP/report.json"
+          cat "$RUNNER_TEMP/report.json" | head -c 3000
+      - name: Publish the report on the leanfast-results branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP" && rm -rf res && mkdir res && cd res && git init -q
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin leanfast-results && git checkout -q FETCH_HEAD || git checkout -q --orphan leanfast-results
+          cp "$RUNNER_TEMP/report.json" "report-$(date -u +%Y%m%dT%H%M%SZ).json"; cp "$RUNNER_TEMP/report.json" latest.json
+          git add -A && git commit -q -m "leanfast smoke report" && git push -q origin HEAD:refs/heads/leanfast-results
