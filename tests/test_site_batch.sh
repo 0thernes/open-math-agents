@@ -153,10 +153,13 @@ rm -rf "$fx/b60s"
 # 3-backoff. While a file stays behind an earlier open pull request or batch, each wait doubles: twice the time since the
 # last earlier claim that held it (the site's claim ids), at least SITE_ORDER_RETRY_SECONDS, at most
 # SITE_ORDER_RETRY_MAX_SECONDS (86400), never past a minute after its week; no earlier claim: SITE_ORDER_RETRY_SECONDS.
+# The week starts where block() starts it (first_try): the receipt's first claim, not its receipt ("week" and
+# "week-first-claim": received 6 d 22 h ago, first claimed 6 d 22 h ago or only 20 h ago).
 # Cases: <name> <last claim, s ago> <received, s ago> <an older claim, s ago> <want> [env]
 cid() { echo "c$(date -u -d "@$(( $(date +%s) - $1 ))" +%Y%m%d%H%M%S)$2"; }   # a claim id from <seconds ago>
 for want in "0 _ 3600 _ 7200" "3h 10800 3600 _ 21600" "last-30m 10800 3600 1800 7200" "20h 72000 3600 _ 86400" \
-            "20h-max 72000 3600 _ 100000 SITE_ORDER_RETRY_MAX_SECONDS=100000" "week 72000 597600 _ 7260"; do
+            "20h-max 72000 3600 _ 100000 SITE_ORDER_RETRY_MAX_SECONDS=100000" "week 72000 600000 597600 7260" \
+            "week-first-claim 72000 597600 _ 86400"; do
   read -r name p1 at p2 exp env <<< "$want"
   setup; rm -rf "$fx/b60s"; git clone -q "file://$fx/origin.git" "$fx/b60s"
   echo "batch statement" > "$fx/b60s/statements/n9.lean"

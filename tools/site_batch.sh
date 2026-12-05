@@ -459,9 +459,10 @@ order_retry_max=$(( 10#$order_retry_max )); (( order_retry_max >= order_retry ))
 # claim that held it (the claim ids the site lists, c<YYYYmmddHHMMSS>...), so while the blocker stays open each wait
 # doubles (6 h, 12 h, 24 h...) instead of the queue's oldest receipts coming back every few hours to fill claims and be
 # deferred again; at least SITE_ORDER_RETRY_SECONDS, at most SITE_ORDER_RETRY_MAX_SECONDS, and never later than a minute
-# after the file's week (block: it is then rejected, as before). No earlier claim: SITE_ORDER_RETRY_SECONDS.
+# after the file's week (block: it is then rejected, as before). The week starts where block() starts it, first_try: the
+# receipt's first claim, not its receipt. No earlier claim: SITE_ORDER_RETRY_SECONDS.
 order_wait() {  # $1 index
-  local c d t last=0 now w dl
+  local c d t last=0 now w dl ft
   now=$(date +%s)
   for c in ${CLAIMS[$1]}; do
     [[ $c != "$CLAIM" && $c =~ ^c([0-9]{14}) ]] || continue
@@ -472,8 +473,9 @@ order_wait() {  # $1 index
   w=$order_retry
   (( last > 0 && 2 * (now - last) > w )) && w=$(( 2 * (now - last) ))
   (( w > order_retry_max )) && w=$order_retry_max
-  dl=$(( AT[$1] + 7 * 86400 + 60 - now ))
-  (( AT[$1] > 0 && w > dl )) && w=$(( dl > order_retry ? dl : order_retry ))
+  ft=$(first_try "$1")
+  dl=$(( ft + 7 * 86400 + 60 - now ))
+  (( ft > 0 && w > dl )) && w=$(( dl > order_retry ? dl : order_retry ))
   echo "$w"
 }
 : > "$BC/earliest.tsv"
