@@ -1,0 +1,9 @@
+{
+ "when": "2026-12-05T18:55:02Z",
+ "configured": {
+  "LEANFAST_URL": false,
+  "LEANFAST_KEY_ID": true,
+  "LEANFAST_SECRET": true
+ },
+ "result": "not run: configuration incomplete"
+}
