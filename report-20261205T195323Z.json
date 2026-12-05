@@ -1,0 +1,173 @@
+{
+ "when": "2026-12-05T19:52:58Z",
+ "configured": {
+  "LEANFAST_URL": true,
+  "LEANFAST_KEY_ID": true,
+  "LEANFAST_SECRET": true
+ },
+ "secret_shape": {
+  "len": 64,
+  "is_hex": true,
+  "had_surrounding_whitespace": false,
+  "key_id_len": 5
+ },
+ "probe": {
+  "raw": "HTTP 401: {\"error\":\"bad signature\"}",
+  "hex": "HTTP 404: {\"error\":\"no such batch\"}"
+ },
+ "key_mode_used": "hex",
+ "submit": {
+  "batch_id": "b_ff4cb3b3d0d28d46751e362a",
+  "jobs": [
+   {
+    "id": "good",
+    "job_id": "j_5bd296a8e92c9f78c094fbca",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "compile-error",
+    "job_id": "j_7c0bf0e43d9d510a1cfe8cf5",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "sorry",
+    "job_id": "j_edea6a46422de31536300ed7",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "axiom",
+    "job_id": "j_432bc02ebc28d269a5dad6b1",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "formal-conjectures-import",
+    "job_id": "j_7a5ca6958d7dc8e4fcdaa089",
+    "path": "proofs/Erdos1088.f_isLeast.lean"
+   },
+   {
+    "id": "unknown-path",
+    "job_id": "j_49c2893dc19701a04144c5e1",
+    "path": "Main.lean"
+   }
+  ]
+ },
+ "raw_events": [
+  {
+   "type": "job.failed",
+   "created": 1796500379,
+   "id": "unknown-path",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796500380,
+   "id": "axiom",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796500380,
+   "id": "sorry",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.done",
+   "created": 1796500385,
+   "id": "formal-conjectures-import",
+   "verdict": "accepted"
+  },
+  {
+   "type": "job.done",
+   "created": 1796500390,
+   "id": "compile-error",
+   "verdict": "rejected"
+  },
+  {
+   "type": "job.done",
+   "created": 1796500395,
+   "id": "good",
+   "verdict": "accepted"
+  },
+  {
+   "type": "batch.done",
+   "created": 1796500395,
+   "data": {
+    "states": {
+     "done": 3,
+     "failed": 3
+    },
+    "verdicts": {
+     "accepted": 2,
+     "fault": 3,
+     "rejected": 1
+    },
+    "winner_job_id": null
+   }
+  }
+ ],
+ "verdicts": {
+  "good": {
+   "expect": "accepted",
+   "verdict": "accepted",
+   "state": "done",
+   "exit_code": 0,
+   "reason": "compiles",
+   "elapsed_ms": 15897,
+   "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+   "as_expected": true
+  },
+  "compile-error": {
+   "expect": "rejected",
+   "verdict": "rejected",
+   "state": "done",
+   "exit_code": 1,
+   "reason": "Lean error",
+   "elapsed_ms": 11083,
+   "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nmo-72124.lean:82:29: error: unsolved goals\n⊢ False",
+   "as_expected": true
+  },
+  "sorry": {
+   "expect": "accepted or fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: forbidden: 'sorry'",
+   "elapsed_ms": 1051,
+   "log": "",
+   "as_expected": true
+  },
+  "axiom": {
+   "expect": "accepted or fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: forbidden: 'axiom'",
+   "elapsed_ms": 1046,
+   "log": "",
+   "as_expected": true
+  },
+  "formal-conjectures-import": {
+   "expect": "accepted",
+   "verdict": "accepted",
+   "state": "done",
+   "exit_code": 0,
+   "reason": "compiles",
+   "elapsed_ms": 6099,
+   "log": "",
+   "as_expected": true
+  },
+  "unknown-path": {
+   "expect": "fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: unknown problem or step id Main",
+   "elapsed_ms": 426,
+   "log": "",
+   "as_expected": true
+  }
+ },
+ "all_as_expected": true,
+ "wall_s": 16.4,
+ "result": "ran"
+}
