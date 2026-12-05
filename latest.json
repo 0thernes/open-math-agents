@@ -1,9 +1,10 @@
 {
- "when": "2026-12-05T18:55:02Z",
+ "when": "2026-12-05T19:39:00Z",
  "configured": {
-  "LEANFAST_URL": false,
+  "LEANFAST_URL": true,
   "LEANFAST_KEY_ID": true,
   "LEANFAST_SECRET": true
  },
- "result": "not run: configuration incomplete"
+ "result": "submit failed: HTTP 401",
+ "body": "{\"error\":\"bad signature\"}"
 }
