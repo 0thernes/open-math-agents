@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# pick() in tools/batch_check.sh: one pick in three takes the freshest group, one the freshest among heads older than
-# the census minus 15 minutes (check-proof had time to answer those, so what is left has no verdict at all), one the
+# pick() in tools/batch_check.sh, in turns of four: one pick takes the freshest group, one the freshest among heads older
+# than the census minus 15 minutes (check-proof had time to answer those, so what is left has no verdict at all), two the
 # oldest pull request. Without a readable census cursor, or with no settled head, the second falls back to the first.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -20,8 +20,8 @@ printf 'm1\t%s\t%d\t1\tproofs/a.lean\t1\nm2\t%s\t%d\t1\tproofs/b.lean\t1\nm3\t%s
 iso $((now - 3600)) > "$BATCH_CENSUS/cursor"
 [[ $(pick 0) == "3 $(h 3) m3" ]]   # freshest
 [[ $(pick 1) == "2 $(h 2) m2" ]]   # freshest the census could see
-[[ $(pick 2) == "1 $(h 1) m1" ]]   # oldest
-[[ $(pick 4) == "2 $(h 2) m2" && $(pick 3) == "3 $(h 3) m3" ]]
+[[ $(pick 2) == "1 $(h 1) m1" && $(pick 3) == "1 $(h 1) m1" ]]   # oldest, twice
+[[ $(pick 5) == "2 $(h 2) m2" && $(pick 4) == "3 $(h 3) m3" && $(pick 7) == "1 $(h 1) m1" ]]
 # a head 10 minutes older than the census is still within check-proof's window: not settled
 iso $((now - 100 + 600)) > "$BATCH_CENSUS/cursor"; [[ $(pick 1) == "2 $(h 2) m2" ]]
 iso $((now - 100 + 900)) > "$BATCH_CENSUS/cursor"; [[ $(pick 1) == "3 $(h 3) m3" ]]   # exactly 15 min: settled
@@ -49,9 +49,9 @@ record "$BC/accepted" 1 m1 "$(h 1)" > /dev/null
 cp "$BC/recent-accepts.tsv" "$T/recent"
 cp "$BC/open.txt" "$T/open"
 [[ $(pick 0) == "2 $(h 2) m2" && $(pick 1) == "2 $(h 2) m2" ]]
-[[ $(pick 2) == "2 $(h 2) m2" ]]
+[[ $(pick 2) == "2 $(h 2) m2" && $(pick 3) == "2 $(h 2) m2" ]]
 sed '/^2 /d' "$T/open" > "$BC/open.txt"
-[[ $(pick 0) == "3 $(h 3) m3" && $(pick 2) == "3 $(h 3) m3" ]]
+[[ $(pick 0) == "3 $(h 3) m3" && $(pick 2) == "3 $(h 3) m3" && $(pick 3) == "3 $(h 3) m3" ]]
 cp "$T/open" "$BC/open.txt"
 
 # A changed head, a completed review, or expired hint restores normal picks.

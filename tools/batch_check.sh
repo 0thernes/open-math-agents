@@ -303,9 +303,9 @@ sys.exit(0 if d.get("verdict") in ("rejected", "fault") and (resource or (sys.ar
 # rejection by check-proof.yml (rej.tsv, from the census job). Pull requests are grouped by the one file they add or
 # change; a group belongs to shard crc32(file) % SHARDS, and inside a group the oldest pull request is checked first and
 # alone, so a later copy of the same proof is never answered (and merged) before an earlier one: the first solve stays
-# with whoever filed first. One pick in three takes the group with the freshest head (new submissions are answered in
-# minutes), one the freshest group among heads older than the census (those check-proof never answered), the third
-# the group with the oldest pull request (the backlog drains in filing order).
+# with whoever filed first. Picks go in turns of four: one takes the group with the freshest head (new submissions are
+# answered in minutes), one the freshest group among heads older than the census (those check-proof never answered),
+# the other two the group with the oldest pull request (the backlog drains in filing order).
 
 # All 64 shards: until 30 Nov shards 32-63 still fetched every open pull request's merge ref by name (about 35,000,
 # 100 per fetch) before their first pick. That took 66-85 minutes of their 90 (shard 35 at 12:22: 79 minutes, one PR
@@ -724,13 +724,15 @@ def settled(pool):
         return pool
     return [c for c in pool if c[0] <= limit] or pool
 if cands:
-    # One pick in three: the group with the freshest head (a new submission answered in minutes); one in three: the
-    # freshest among heads the census could already see; one in three: the oldest pull request (filing order).
-    c = min(cands, key=lambda c: c[1]) if n % 3 == 2 else max(settled(cands) if n % 3 == 1 else cands, key=lambda c: (c[0], -c[1]))
+    # Picks in turns of four: the group with the freshest head (a new submission answered in minutes); the freshest
+    # among heads the census could already see; then twice the oldest pull request (filing order: 5 Dec, the owner
+    # asked that the oldest pull requests be checked first; one turn in three left 30 Nov's backlog behind 3 Dec's).
+    oldest_turn = n % 4 >= 2
+    c = min(cands, key=lambda c: c[1]) if oldest_turn else max(settled(cands) if n % 4 == 1 else cands, key=lambda c: (c[0], -c[1]))
     # Prefer fresh work on another file while a result waits for the merger.
     # Preserve the oldest turn, explicit recovery, and the fallback when every
     # remaining file is waiting. Hints never change verdicts or filing order.
-    if n % 3 != 2:
+    if not oldest_turn:
         try:
             with open(os.path.join(os.environ.get("BATCH_CENSUS", "/mnt/oma/census"), "green-queue.tsv")) as source:
                 age = now - int(source.readline())
