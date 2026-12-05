@@ -25,7 +25,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Run
         env:
-          LEANFAST_URL: ${{ vars.LEANFAST_URL }}
+          LEANFAST_URL: ${{ vars.LEANFAST_URL || 'https://34-125-25-42.sslip.io' }}
           LEANFAST_KEY_ID: ${{ secrets.LEANFAST_KEY_ID }}
           LEANFAST_SECRET: ${{ secrets.LEANFAST_SECRET }}
         run: |
