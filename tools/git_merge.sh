@@ -23,6 +23,21 @@ set -uo pipefail
 GM_T0NS=$(date +%s%N)
 G="git -C base"
 fail() { echo "$1" >&2; exit "${2:-1}"; }
+# Timing lines (Metavert, 5 Dec: where the ~10 min between premerge and the end goes). On every exit this writes one line
+# to ./git_merge.times, which tools/verdict_one.sh adds to its Tphases line: head= the head check (s), filelock= the wait
+# for the per-file lock, spool= from the request's publication to its result (the group's wait, build and push, or the
+# one-by-one merge), led=1 when this slot built the group. A field never reached is left out. No effect on what merges.
+GM_TH=""; GM_TF=""; GM_TQ=""; GM_LED=0
+gm_secs() { awk -v a="$1" -v b="$2" 'BEGIN { printf "%.1f", (b - a) / 1e9 }'; }
+gm_times() {
+  local now t="" ; now=$(date +%s%N)
+  [[ -n $GM_TH ]] && t+=" head=$(gm_secs "$GM_T0NS" "$GM_TH")"
+  [[ -n $GM_TH && -n $GM_TF ]] && t+=" filelock=$(gm_secs "$GM_TH" "$GM_TF")"
+  [[ -n $GM_TQ ]] && t+=" spool=$(gm_secs "$GM_TQ" "$now")"
+  (( GM_LED )) && t+=" led=1"
+  printf '%s\n' "${t# }" > git_merge.times 2>/dev/null || :
+}
+trap gm_times EXIT
 if [[ -r base/tools/merger_spacing.sh ]]; then
   source base/tools/merger_spacing.sh
 elif [[ ${OMA_WRITER_SPACING:-} == 1 ]]; then
@@ -61,6 +76,7 @@ verify_current_head() {
   [[ $current == "$HEAD_SHA" ]]
 }
 verify_current_head || fail "the pull request's head moved"
+GM_TH=$(date +%s%N)
 $G cat-file -e "$HEAD_SHA^{commit}" 2>/dev/null || $G fetch -q --no-tags --depth 1 origin "refs/pull/$PR/head" || fail "cannot fetch the head"
 BLOB=$($G rev-parse "$HEAD_SHA:$FPATH" 2>/dev/null) || fail "the file is not in the head"
 # The title goes into a commit on main written by github-actions[bot], the identity tools/site_batch.sh's landings carry
@@ -74,6 +90,7 @@ ID=(-c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bo
 # one merge of a given file at a time on this runner (the merger works several pull requests at once, oldest first):
 # two copies of the same proof never race (nor sit in the same chain), and the one taken first (the older) goes first
 exec 9> "/tmp/oma-git-merge-$(printf '%s' "$FPATH" | sha1sum | cut -c1-16).lock"; flock -w 600 9 || fail "file locked"
+GM_TF=$(date +%s%N)
 # One push to main at a time on this runner (global lock, taken after the file lock, always in that order: no deadlock).
 exec 8> /tmp/oma-git-merge-main.lock
 # What GitHub answers when main moved under a push (start again on the new main). Not "rejected" alone: a refusal such
@@ -177,12 +194,13 @@ if [[ -n ${GITHUB_WORKSPACE:-} && -r "$GITHUB_WORKSPACE/base/.github/merger-writ
     begin_writer_handoff "$GITHUB_WORKSPACE" "$PWD/writer-waiting" "$LIMIT" || :
   fi
 fi
-trap 'rm -f -- "$Q/req/.$RID" "$Q/req/$RID" "$Q/req/.rq.$RID" "$Q/res/.alone.$RID" "$PWD/writer-waiting"' EXIT
+trap 'rm -f -- "$Q/req/.$RID" "$Q/req/$RID" "$Q/req/.rq.$RID" "$Q/res/.alone.$RID" "$PWD/writer-waiting"; gm_times' EXIT
 if ! { printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$PR" "$HEAD_SHA" "$FPATH" "$MODE" "$$" \
           "$(printf '%s' "$MSG" | base64 -w0)" "$MYREPO" > "$Q/req/.$RID" &&
        mv "$Q/req/.$RID" "$Q/req/$RID"; }; then
   fail "cannot publish the merge request" 3
 fi
+GM_TQ=$(date +%s%N)
 
 # Trusted, expiring rollout for group leaders in work_<slot>. A missing or
 # expired instruction uses the established builder on this very same group.
@@ -756,7 +774,7 @@ for (( ROUND=1; ROUND<=12; ROUND++ )); do
     rm -f "$Q/req/$RID"; fail "main locked"
   fi
   LOCKED=0
-  if (( GOT == 0 )); then LOCKED=1; [ -f "$Q/res/$RID" ] || lead; fi
+  if (( GOT == 0 )); then LOCKED=1; [ -f "$Q/res/$RID" ] || { GM_LED=1; lead; }; fi
   if [ -f "$Q/res/$RID" ]; then
     IFS=$'\t' read -r S X < "$Q/res/$RID"
     # Handed back alone: say so before the result disappears, so no leader starts a requeue gap meanwhile.

@@ -539,7 +539,9 @@ case "$VERDICT" in
       # The merged pull request is then the verdict: no comment. Exit 2 there: a rule says no (handled below); any
       # other failure falls back to the merge API.
       if [ -f base/tools/merge_by_git ] && [ -f base/tools/git_merge.sh ]; then
-        tick premerge; if GM="$(gitmerge)"; then MERGED=1; MERGE_SHA="$GM"; echo "merged by git: $GM"; else GMRC=$?; echo "git merge ($GMRC): $(tail -c 300 git_merge.log)"; fi
+        tick premerge; rm -f git_merge.times; if GM="$(gitmerge)"; then MERGED=1; MERGE_SHA="$GM"; echo "merged by git: $GM"; else GMRC=$?; echo "git merge ($GMRC): $(tail -c 300 git_merge.log)"; fi
+        # (tools/git_merge.sh's own timings, head= filelock= spool= led=, join this run's Tphases line)
+        [ -s git_merge.times ] && TL="$TL $(head -c 200 git_merge.times | tr -cd 'a-z0-9=. ')"
       fi
       if [ "$GMRC" = 3 ]; then exit 1; fi  # The original review row stays available after a deferred grouped push.
       if [ "$MERGED" = 0 ] && [ "$GMRC" != 2 ]; then

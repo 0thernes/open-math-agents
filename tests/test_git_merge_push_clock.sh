@@ -53,6 +53,11 @@ before=$(date +%s)
 after=$(date +%s)
 git --git-dir="$fixture/origin.git" cat-file -e main:proofs/p11.lean
 grep -q 'group commit: 1 merges in one push' "$fixture/work_1/gm.log"
+# Timing line (tools/verdict_one.sh adds it to Tphases): the head check, the per-file lock wait and the spool time, and
+# led=1 since this slot built its own group; spool covers the 3 s push.
+times=$(cat "$fixture/work_1/git_merge.times" 2>/dev/null)
+[[ $times =~ ^head=[0-9]+\.[0-9]\ filelock=[0-9]+\.[0-9]\ spool=([0-9]+)\.[0-9]\ led=1$ ]] && (( BASH_REMATCH[1] >= 3 )) ||
+  { echo "timing line: '$times'" >&2; exit 1; }
 stamp=$(tr -cd '0-9' < "$CLOCK")
 # Stamped before the 3 s push began: at least 2 s before the merge returned, and not before it was started.
 (( stamp >= before )) || { echo "clock $stamp earlier than the start $before" >&2; exit 1; }
