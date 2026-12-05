@@ -1,0 +1,173 @@
+{
+ "when": "2026-12-05T22:37:01Z",
+ "configured": {
+  "LEANFAST_URL": true,
+  "LEANFAST_KEY_ID": true,
+  "LEANFAST_SECRET": true
+ },
+ "secret_shape": {
+  "len": 64,
+  "is_hex": true,
+  "had_surrounding_whitespace": false,
+  "key_id_len": 5
+ },
+ "probe": {
+  "raw": "HTTP 401: {\"error\":\"bad signature\"}",
+  "hex": "HTTP 404: {\"error\":\"no such batch\"}"
+ },
+ "key_mode_used": "hex",
+ "submit": {
+  "batch_id": "b_6691558d714e5e0e1f071df0",
+  "jobs": [
+   {
+    "id": "good",
+    "job_id": "j_fc2b09e74304a01c8d35ebd4",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "compile-error",
+    "job_id": "j_485e0437c1a3719cce943bda",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "sorry",
+    "job_id": "j_19bb1b9cbec05d2bf303e478",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "axiom",
+    "job_id": "j_587714cfb3b45bc45ebccea9",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "formal-conjectures-import",
+    "job_id": "j_f1ba79898ffc60cbbecf46a2",
+    "path": "proofs/Erdos1088.f_isLeast.lean"
+   },
+   {
+    "id": "unknown-path",
+    "job_id": "j_25ce0c91a067f2593bfb63d4",
+    "path": "Main.lean"
+   }
+  ]
+ },
+ "raw_events": [
+  {
+   "type": "job.done",
+   "created": 1796510260,
+   "id": "compile-error",
+   "verdict": "rejected"
+  },
+  {
+   "type": "job.done",
+   "created": 1796510260,
+   "id": "good",
+   "verdict": "accepted"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796510261,
+   "id": "sorry",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796510263,
+   "id": "axiom",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796510291,
+   "id": "unknown-path",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.done",
+   "created": 1796510465,
+   "id": "formal-conjectures-import",
+   "verdict": "accepted"
+  },
+  {
+   "type": "batch.done",
+   "created": 1796510465,
+   "data": {
+    "states": {
+     "done": 3,
+     "failed": 3
+    },
+    "verdicts": {
+     "accepted": 2,
+     "fault": 3,
+     "rejected": 1
+    },
+    "winner_job_id": null
+   }
+  }
+ ],
+ "verdicts": {
+  "good": {
+   "expect": "accepted",
+   "verdict": "accepted",
+   "state": "done",
+   "exit_code": 0,
+   "reason": "compiles",
+   "elapsed_ms": 23387,
+   "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+   "as_expected": true
+  },
+  "compile-error": {
+   "expect": "rejected",
+   "verdict": "rejected",
+   "state": "done",
+   "exit_code": 1,
+   "reason": "Lean error",
+   "elapsed_ms": 21900,
+   "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nmo-72124.lean:82:29: error: unsolved goals\n⊢ False",
+   "as_expected": true
+  },
+  "sorry": {
+   "expect": "accepted or fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: forbidden: 'sorry'",
+   "elapsed_ms": 1596,
+   "log": "",
+   "as_expected": true
+  },
+  "axiom": {
+   "expect": "accepted or fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: forbidden: 'axiom'",
+   "elapsed_ms": 1561,
+   "log": "",
+   "as_expected": true
+  },
+  "formal-conjectures-import": {
+   "expect": "accepted",
+   "verdict": "accepted",
+   "state": "done",
+   "exit_code": 0,
+   "reason": "compiles",
+   "elapsed_ms": 200734,
+   "log": "",
+   "as_expected": true
+  },
+  "unknown-path": {
+   "expect": "fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: unknown problem or step id Main",
+   "elapsed_ms": 661,
+   "log": "",
+   "as_expected": true
+  }
+ },
+ "all_as_expected": true,
+ "wall_s": 243.6,
+ "result": "ran"
+}
