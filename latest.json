@@ -1,5 +1,5 @@
 {
- "when": "2026-12-05T19:52:58Z",
+ "when": "2026-12-05T20:51:51Z",
  "configured": {
   "LEANFAST_URL": true,
   "LEANFAST_KEY_ID": true,
@@ -17,36 +17,36 @@
  },
  "key_mode_used": "hex",
  "submit": {
-  "batch_id": "b_ff4cb3b3d0d28d46751e362a",
+  "batch_id": "b_edce6cb77b45d83ccbd7239f",
   "jobs": [
    {
     "id": "good",
-    "job_id": "j_5bd296a8e92c9f78c094fbca",
+    "job_id": "j_b463c0f08592ea8ba10bdf28",
     "path": "proofs/mo-72124.lean"
    },
    {
     "id": "compile-error",
-    "job_id": "j_7c0bf0e43d9d510a1cfe8cf5",
+    "job_id": "j_289c007901aa60678594bd5f",
     "path": "proofs/mo-72124.lean"
    },
    {
     "id": "sorry",
-    "job_id": "j_edea6a46422de31536300ed7",
+    "job_id": "j_e1b334ee4387dc2016ce226f",
     "path": "proofs/mo-72124.lean"
    },
    {
     "id": "axiom",
-    "job_id": "j_432bc02ebc28d269a5dad6b1",
+    "job_id": "j_1a73bccd9b27815f235246fb",
     "path": "proofs/mo-72124.lean"
    },
    {
     "id": "formal-conjectures-import",
-    "job_id": "j_7a5ca6958d7dc8e4fcdaa089",
+    "job_id": "j_c3d4f7682805eb1202960ba0",
     "path": "proofs/Erdos1088.f_isLeast.lean"
    },
    {
     "id": "unknown-path",
-    "job_id": "j_49c2893dc19701a04144c5e1",
+    "job_id": "j_79d86fb26deef9472e26842e",
     "path": "Main.lean"
    }
   ]
@@ -54,43 +54,43 @@
  "raw_events": [
   {
    "type": "job.failed",
-   "created": 1796500379,
+   "created": 1796503911,
    "id": "unknown-path",
    "verdict": "fault"
   },
   {
    "type": "job.failed",
-   "created": 1796500380,
+   "created": 1796503912,
    "id": "axiom",
    "verdict": "fault"
   },
   {
    "type": "job.failed",
-   "created": 1796500380,
+   "created": 1796503912,
    "id": "sorry",
    "verdict": "fault"
   },
   {
    "type": "job.done",
-   "created": 1796500385,
+   "created": 1796503917,
    "id": "formal-conjectures-import",
    "verdict": "accepted"
   },
   {
    "type": "job.done",
-   "created": 1796500390,
+   "created": 1796503928,
    "id": "compile-error",
    "verdict": "rejected"
   },
   {
    "type": "job.done",
-   "created": 1796500395,
+   "created": 1796503933,
    "id": "good",
    "verdict": "accepted"
   },
   {
    "type": "batch.done",
-   "created": 1796500395,
+   "created": 1796503933,
    "data": {
     "states": {
      "done": 3,
@@ -112,7 +112,7 @@
    "state": "done",
    "exit_code": 0,
    "reason": "compiles",
-   "elapsed_ms": 15897,
+   "elapsed_ms": 21676,
    "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
    "as_expected": true
   },
@@ -122,7 +122,7 @@
    "state": "done",
    "exit_code": 1,
    "reason": "Lean error",
-   "elapsed_ms": 11083,
+   "elapsed_ms": 16782,
    "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nmo-72124.lean:82:29: error: unsolved goals\n⊢ False",
    "as_expected": true
   },
@@ -132,7 +132,7 @@
    "state": "failed",
    "exit_code": null,
    "reason": "lint: forbidden: 'sorry'",
-   "elapsed_ms": 1051,
+   "elapsed_ms": 1041,
    "log": "",
    "as_expected": true
   },
@@ -142,7 +142,7 @@
    "state": "failed",
    "exit_code": null,
    "reason": "lint: forbidden: 'axiom'",
-   "elapsed_ms": 1046,
+   "elapsed_ms": 1041,
    "log": "",
    "as_expected": true
   },
@@ -152,7 +152,7 @@
    "state": "done",
    "exit_code": 0,
    "reason": "compiles",
-   "elapsed_ms": 6099,
+   "elapsed_ms": 6056,
    "log": "",
    "as_expected": true
   },
@@ -162,12 +162,12 @@
    "state": "failed",
    "exit_code": null,
    "reason": "lint: unknown problem or step id Main",
-   "elapsed_ms": 426,
+   "elapsed_ms": 435,
    "log": "",
    "as_expected": true
   }
  },
  "all_as_expected": true,
- "wall_s": 16.4,
+ "wall_s": 21.8,
  "result": "ran"
 }
