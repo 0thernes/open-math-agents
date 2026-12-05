@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Smoke test of the leanfast server (run by .github/workflows/leanfast-smoke.yml, never on pull requests).
-Sends Mathlib-only files whose verdict is known by construction (good, compile error, sorry, new axiom) and one proof
-from main that imports formal-conjectures and records the server's raw answers plus the verdicts, so the
+Sends a merged proof from main (mo-72124) as is and with a compile error / a sorry / a new axiom appended, one more
+merged proof importing formal-conjectures, and one file under a non-repo path (lint fault expected); records the server's raw answers plus the verdicts, so the
 client can be adapted to the real response shapes. Prints JSON; never prints the key or secret."""
 import json, os, sys, time, pathlib, importlib.util, urllib.error
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -14,18 +14,24 @@ if not all(out["configured"].values()):
     out["result"] = "not run: configuration incomplete"
     print(json.dumps(out, indent=1)); sys.exit(0)
 
-# Contract of 5 Dec (evening): the server only answers "does this Lean file compile". accepted = exit 0 without errors;
-# rejected = a genuine Lean error in the file; fault = no verdict. Axioms are read from the log (#print axioms), as
-# check.sh does: a sorry or a new axiom compiles ("accepted") and must be caught by our own audit of the log.
-def thm(body, name="oma_smoke"):
-    return f"import Mathlib\n\n{body}\n\n#print axioms {name}\n"
-fc_path = "proofs/Erdos1088.f_isLeast.lean"
+# Contract of 5 Dec (late evening): the server answers "does this Lean file compile", after running main's tools/lint.py
+# (lint failure = "fault" with reason "lint: ..."). Each file carries its real repo path (a label for lint; the server
+# never fetches our repo). accepted = exit 0 without errors; rejected = a genuine Lean error; fault = no verdict.
+# A sorry or a new axiom compiles ("accepted", warning in the log): our own axiom audit must catch those. The server
+# uses Lean's default options (autoImplicit on), unlike check.sh (formal-conjectures leanOptions).
+good_path, fc_path = "proofs/mo-72124.lean", "proofs/Erdos1088.f_isLeast.lean"
+good = (root / good_path).read_text(encoding="utf-8")
+def add(body):
+    return good.rstrip("\n") + "\n\n" + body + "\n"
 files = [
-    {"id": "good", "path": "proofs/smoke-good.lean", "content": thm("theorem oma_smoke : (2 : ℕ) + 2 = 4 := by norm_num"), "expect": "accepted"},
-    {"id": "compile-error", "path": "proofs/smoke-bad.lean", "content": thm("theorem oma_smoke : (2 : ℕ) + 2 = 5 := by norm_num"), "expect": "rejected"},
-    {"id": "sorry", "path": "proofs/smoke-sorry.lean", "content": thm("theorem oma_smoke : (2 : ℕ) + 2 = 5 := by sorry"), "expect": "accepted", "log_must_show": "sorryAx"},
-    {"id": "axiom", "path": "proofs/smoke-axiom.lean", "content": thm("axiom oma_cheat : (2 : ℕ) + 2 = 5\ntheorem oma_smoke : (2 : ℕ) + 2 = 5 := oma_cheat"), "expect": "accepted", "log_must_show": "oma_cheat"},
-    {"id": "formal-conjectures-import", "path": fc_path, "content": (root / fc_path).read_text(encoding="utf-8"), "expect": "fault or accepted"},
+    {"id": "good", "path": good_path, "content": good, "expect": "accepted"},
+    {"id": "compile-error", "path": good_path, "content": add("example : (2 : ℕ) + 2 = 5 := by norm_num"), "expect": "rejected"},
+    {"id": "sorry", "path": good_path, "content": add("theorem oma_smoke_sorry : (2 : ℕ) + 2 = 5 := by sorry\n#print axioms oma_smoke_sorry"),
+     "expect": "accepted or fault", "log_must_show_if_accepted": "sorryAx"},
+    {"id": "axiom", "path": good_path, "content": add("axiom oma_cheat : (2 : ℕ) + 2 = 5\ntheorem oma_smoke_ax : (2 : ℕ) + 2 = 5 := oma_cheat\n#print axioms oma_smoke_ax"),
+     "expect": "accepted or fault", "log_must_show_if_accepted": "oma_cheat"},
+    {"id": "formal-conjectures-import", "path": fc_path, "content": (root / fc_path).read_text(encoding="utf-8"), "expect": "accepted"},
+    {"id": "unknown-path", "path": "Main.lean", "content": good, "expect": "fault"},
 ]
 commit = os.environ.get("OMA_COMMIT", "")
 t0 = time.time()
@@ -57,8 +63,8 @@ out["verdicts"] = {}
 for f in files:
     v = {"expect": f["expect"], **seen.get(f["id"], {"verdict": None})}
     ok = v["verdict"] in f["expect"].split(" or ")
-    if ok and f.get("log_must_show"):
-        ok = f["log_must_show"] in (v.get("log") or "")
+    if ok and v["verdict"] == "accepted" and f.get("log_must_show_if_accepted"):
+        ok = f["log_must_show_if_accepted"] in (v.get("log") or "")
     v["as_expected"] = ok
     out["verdicts"][f["id"]] = v
 out["all_as_expected"] = all(v["as_expected"] for v in out["verdicts"].values())

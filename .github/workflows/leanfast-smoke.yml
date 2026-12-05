@@ -22,6 +22,7 @@ jobs:
             tools/leanfast.py
             tests/leanfast_smoke.py
             proofs/Erdos1088.f_isLeast.lean
+            proofs/mo-72124.lean
           sparse-checkout-cone-mode: false
       - name: Run
         env:
