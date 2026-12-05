@@ -1,10 +1,173 @@
 {
- "when": "2026-12-05T19:39:00Z",
+ "when": "2026-12-05T19:49:59Z",
  "configured": {
   "LEANFAST_URL": true,
   "LEANFAST_KEY_ID": true,
   "LEANFAST_SECRET": true
  },
- "result": "submit failed: HTTP 401",
- "body": "{\"error\":\"bad signature\"}"
+ "secret_shape": {
+  "len": 64,
+  "is_hex": true,
+  "had_surrounding_whitespace": false,
+  "key_id_len": 5
+ },
+ "probe": {
+  "raw": "HTTP 401: {\"error\":\"bad signature\"}",
+  "hex": "HTTP 404: {\"error\":\"no such batch\"}"
+ },
+ "key_mode_used": "hex",
+ "submit": {
+  "batch_id": "b_a2150bd4dd36f886b8e3c92f",
+  "jobs": [
+   {
+    "id": "good",
+    "job_id": "j_0c8c947a2eb72d9f778c6902",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "compile-error",
+    "job_id": "j_fa7e29cef555afa9772ca995",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "sorry",
+    "job_id": "j_c84e1a13ac094ce3d59e34af",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "axiom",
+    "job_id": "j_9d807675dca9ef280d310914",
+    "path": "proofs/mo-72124.lean"
+   },
+   {
+    "id": "formal-conjectures-import",
+    "job_id": "j_3133436f829aa1eeb786d2b5",
+    "path": "proofs/Erdos1088.f_isLeast.lean"
+   },
+   {
+    "id": "unknown-path",
+    "job_id": "j_2af473d709e1487870836ed0",
+    "path": "Main.lean"
+   }
+  ]
+ },
+ "raw_events": [
+  {
+   "type": "job.failed",
+   "created": 1796500200,
+   "id": "unknown-path",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796500201,
+   "id": "sorry",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.failed",
+   "created": 1796500201,
+   "id": "axiom",
+   "verdict": "fault"
+  },
+  {
+   "type": "job.done",
+   "created": 1796500214,
+   "id": "good",
+   "verdict": "accepted"
+  },
+  {
+   "type": "job.done",
+   "created": 1796500215,
+   "id": "formal-conjectures-import",
+   "verdict": "accepted"
+  },
+  {
+   "type": "job.done",
+   "created": 1796500220,
+   "id": "compile-error",
+   "verdict": "rejected"
+  },
+  {
+   "type": "batch.done",
+   "created": 1796500220,
+   "data": {
+    "states": {
+     "done": 3,
+     "failed": 3
+    },
+    "verdicts": {
+     "accepted": 2,
+     "fault": 3,
+     "rejected": 1
+    },
+    "winner_job_id": null
+   }
+  }
+ ],
+ "verdicts": {
+  "good": {
+   "expect": "accepted",
+   "verdict": "accepted",
+   "state": "done",
+   "exit_code": 0,
+   "reason": "compiles",
+   "elapsed_ms": 14068,
+   "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+   "as_expected": true
+  },
+  "compile-error": {
+   "expect": "rejected",
+   "verdict": "rejected",
+   "state": "done",
+   "exit_code": 1,
+   "reason": "Lean error",
+   "elapsed_ms": 19909,
+   "log": "mo-72124.lean:47:35: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nmo-72124.lean:47:35: warning: Unused tactic linter: `rfl` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nmo-72124.lean:82:29: error: unsolved goals\n⊢ False",
+   "as_expected": true
+  },
+  "sorry": {
+   "expect": "accepted or fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: forbidden: 'sorry'",
+   "elapsed_ms": 1046,
+   "log": "",
+   "as_expected": true
+  },
+  "axiom": {
+   "expect": "accepted or fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: forbidden: 'axiom'",
+   "elapsed_ms": 1049,
+   "log": "",
+   "as_expected": true
+  },
+  "formal-conjectures-import": {
+   "expect": "accepted",
+   "verdict": "accepted",
+   "state": "done",
+   "exit_code": 0,
+   "reason": "compiles",
+   "elapsed_ms": 15815,
+   "log": "",
+   "as_expected": true
+  },
+  "unknown-path": {
+   "expect": "fault",
+   "verdict": "fault",
+   "state": "failed",
+   "exit_code": null,
+   "reason": "lint: unknown problem or step id Main",
+   "elapsed_ms": 428,
+   "log": "",
+   "as_expected": true
+  }
+ },
+ "all_as_expected": true,
+ "wall_s": 20.2,
+ "result": "ran"
 }
