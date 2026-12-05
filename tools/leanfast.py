@@ -12,7 +12,7 @@ Configuration, all from the environment (repository secrets / variables, never c
 
 Auth (server spec): X-LF-Timestamp = unix seconds; X-LF-Signature = hex HMAC-SHA256(secret,
   timestamp + "." + METHOD + "." + path + "." + sha256_hex(body)); requests more than 5 min off are rejected.
-  The path signed here is the request path including any query string; to be confirmed with the server's author.
+  The signed path is the full request target: path, plus "?" and the query exactly as sent (confirmed 5 Dec).
 
 Usage:
   leanfast.py check FILE [--commit SHA]            one file (POST /v1/check, waits up to 60 s); prints the JSON result
@@ -71,26 +71,43 @@ def check(path: str, commit: str) -> dict:
     return request("POST", "/v1/check", {"oma_commit": commit, "file": _file(path)}, timeout=75)
 
 
+def _result(event: dict) -> dict | None:
+    """A job event as one flat result {id, path, verdict, reason, log, elapsed_ms, ...}; None for other events.
+    Event shape (server author, 5 Dec): {"event_id", "type": "job.done"|"job.failed"|"batch.done", "batch_id", "created",
+    "data"}; job data = {"job_id", "id", "path", "state": "done"|"failed", "result": {"verdict", "reason", "log", ...}}."""
+    if event.get("type") not in ("job.done", "job.failed"):
+        return None
+    d = event.get("data") or {}
+    r = dict(d.get("result") or {})
+    r.setdefault("verdict", "fault")  # a failed job without a verdict is a fault: fall back to the official check
+    return {"id": d.get("id"), "path": d.get("path"), "job_id": d.get("job_id"), "state": d.get("state"), **r}
+
+
+def events(batch_id: str, after: int = 0, wait: int = 30):
+    """GET /v1/batches/{id}/events: returns (events, next_after, batch_done)."""
+    ev = request("GET", f"/v1/batches/{urllib.parse.quote(batch_id)}/events?after={after}&wait={wait}", timeout=wait + 15)
+    return ev.get("events", []), int(ev.get("next_after", after)), bool(ev.get("batch_done"))
+
+
 def batch(paths: list[str], commit: str, deadline_s: int = 3600):
     """Yields one result per file as it finishes; a file with no answer by the deadline yields verdict 'fault'.
-    The shape of the events response ({"events": [{"seq", "type", "result"}], "done"}) is assumed until the server's
-    documentation arrives."""
+    `commit` must be a commit on main (the server refuses others); it commits each file on top and runs that commit's
+    own tools/batch_check.sh. A proof whose statement is not on main yet gets the missing-prerequisite rejection."""
     b = request("POST", "/v1/batches", {"oma_commit": commit, "files": [_file(p) for p in paths]})
     bid, after, left = b["batch_id"], 0, set(paths)
     end = time.time() + deadline_s
     while left and time.time() < end:
         try:
-            ev = request("GET", f"/v1/batches/{urllib.parse.quote(bid)}/events?after={after}&wait=30", timeout=45)
+            evs, after, done = events(bid, after)
         except (urllib.error.URLError, TimeoutError):
             time.sleep(5)
             continue
-        for e in ev.get("events", []):
-            after = max(after, int(e.get("seq", after)))
-            r = e.get("result") or e
-            if e.get("type") in ("job.done", "job.failed") and r.get("id") in left:
+        for e in evs:
+            r = _result(e)
+            if r and r["id"] in left:
                 left.discard(r["id"])
                 yield r
-        if ev.get("done") or any(e.get("type") == "batch.done" for e in ev.get("events", [])):
+        if done:
             break
     for p in sorted(left):
         yield {"id": p, "verdict": "fault", "reason": "no answer from leanfast before the deadline"}

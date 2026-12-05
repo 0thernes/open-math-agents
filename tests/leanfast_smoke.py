@@ -34,18 +34,18 @@ except Exception as e:  # network, DNS, TLS
     print(json.dumps(out, indent=1)); sys.exit(0)
 out["submit"] = sub
 bid, after, raw, seen = sub.get("batch_id"), 0, [], {}
-while time.time() - t0 < 50 * 60 and len(seen) < len(files):
+while time.time() - t0 < 50 * 60:
     try:
-        ev = lf.request("GET", f"/v1/batches/{bid}/events?after={after}&wait=30", timeout=45)
+        evs, after, done = lf.events(bid, after)
     except Exception as e:
         raw.append({"error": f"{type(e).__name__}: {e}"[:300]}); time.sleep(10); continue
-    raw.append(ev)
-    for e in ev.get("events", []) if isinstance(ev, dict) else []:
-        after = max(after, int(e.get("seq", after) or after))
-        r = e.get("result") or e
-        if r.get("id") in {f["id"] for f in files} and r.get("verdict"):
-            seen[r["id"]] = {"verdict": r.get("verdict"), "reason": str(r.get("reason"))[:300], "axioms": r.get("axioms"), "elapsed_ms": r.get("elapsed_ms")}
-    if isinstance(ev, dict) and (ev.get("done") or any(e.get("type") == "batch.done" for e in ev.get("events", []))):
+    for e in evs:
+        r = lf._result(e)
+        raw.append({k: e.get(k) for k in ("type", "created")} | ({"id": r["id"], "verdict": r.get("verdict")} if r else {"data": e.get("data")}))
+        if r and r["id"] in {f["id"] for f in files}:
+            seen[r["id"]] = {"verdict": r.get("verdict"), "state": r.get("state"), "reason": str(r.get("reason"))[:300],
+                             "elapsed_ms": r.get("elapsed_ms"), "log_tail": str(r.get("log") or "")[-600:]}
+    if done:
         break
 out["raw_events"] = raw[:40]
 out["verdicts"] = {f["id"]: {"expect": f["expect"], **seen.get(f["id"], {"verdict": None})} for f in files}

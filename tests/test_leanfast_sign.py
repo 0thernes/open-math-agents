@@ -14,4 +14,12 @@ assert lf.verify_callback(secret, h, "POST", "/v1/batches", body, now=int(ts) + 
 assert not lf.verify_callback(secret, h, "POST", "/v1/batches", body, now=int(ts) + 301)      # too old
 assert not lf.verify_callback(secret, h, "POST", "/v1/batches", body + b" ", now=int(ts))     # body changed
 assert not lf.verify_callback(secret, {}, "POST", "/v1/batches", body)                         # no headers
-print("ok")
+print("sign ok")
+# events: job results are flattened from data.result; other events are skipped; a failed job without a verdict is a fault
+ev = {"event_id": 3, "type": "job.done", "batch_id": "b_x", "created": "t",
+      "data": {"job_id": "j1", "id": "f1", "path": "proofs/a.lean", "state": "done", "result": {"verdict": "accepted", "reason": "", "elapsed_ms": 5}}}
+r = lf._result(ev)
+assert r["id"] == "f1" and r["verdict"] == "accepted" and r["job_id"] == "j1" and r["elapsed_ms"] == 5
+assert lf._result({"type": "batch.done", "data": {"states": {}}}) is None
+assert lf._result({"type": "job.failed", "data": {"id": "f2", "state": "failed"}})["verdict"] == "fault"
+print("events ok")
