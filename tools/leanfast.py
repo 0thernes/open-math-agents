@@ -25,10 +25,10 @@ TIMEOUT = 90
 
 
 def _key(secret: str) -> bytes:
-    """HMAC key. LEANFAST_KEY_MODE=hex uses the hex-decoded bytes; default (raw) uses the string's UTF-8 bytes.
+    """HMAC key: the hex-decoded secret (confirmed against the live server, 5 Dec); LEANFAST_KEY_MODE=raw uses the UTF-8 string.
     Surrounding whitespace (e.g. a trailing newline pasted into a repository secret) is always dropped."""
     s = secret.strip()
-    return bytes.fromhex(s) if os.environ.get("LEANFAST_KEY_MODE", "raw") == "hex" else s.encode()
+    return bytes.fromhex(s) if os.environ.get("LEANFAST_KEY_MODE", "hex") == "hex" else s.encode()
 
 
 def sign(secret: str, ts: str, method: str, path: str, body: bytes) -> str:
