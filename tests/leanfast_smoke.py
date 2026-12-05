@@ -33,6 +33,26 @@ files = [
     {"id": "formal-conjectures-import", "path": fc_path, "content": (root / fc_path).read_text(encoding="utf-8"), "expect": "accepted"},
     {"id": "unknown-path", "path": "Main.lean", "content": good, "expect": "fault"},
 ]
+# Signature probe (5 Dec: the first live run got 401 "bad signature"). An authenticated GET of a batch that does not
+# exist answers 401 on a bad signature and something else (404) on a good one. Tries both key modes; reports only
+# metadata about the secret (length, hex or not, surrounding whitespace), never the secret itself.
+raw_secret = os.environ.get("LEANFAST_SECRET", "")
+st = raw_secret.strip()
+out["secret_shape"] = {"len": len(st), "is_hex": all(c in "0123456789abcdefABCDEF" for c in st) and len(st) % 2 == 0,
+                       "had_surrounding_whitespace": raw_secret != st, "key_id_len": len(os.environ.get("LEANFAST_KEY_ID", "").strip())}
+out["probe"] = {}
+for mode in (["raw", "hex"] if out["secret_shape"]["is_hex"] else ["raw"]):
+    os.environ["LEANFAST_KEY_MODE"] = mode
+    try:
+        lf.request("GET", "/v1/batches/oma-signature-probe/events?after=0&wait=0", timeout=30)
+        out["probe"][mode] = "200"
+    except urllib.error.HTTPError as e:
+        out["probe"][mode] = f"HTTP {e.code}: {e.read()[:200].decode('utf-8', 'replace')}"
+    except Exception as e:
+        out["probe"][mode] = f"{type(e).__name__}: {e}"[:200]
+good_modes = [m for m, v in out["probe"].items() if not v.startswith("HTTP 401")]
+os.environ["LEANFAST_KEY_MODE"] = good_modes[0] if good_modes else "raw"
+out["key_mode_used"] = os.environ["LEANFAST_KEY_MODE"]
 commit = os.environ.get("OMA_COMMIT", "")
 t0 = time.time()
 try:

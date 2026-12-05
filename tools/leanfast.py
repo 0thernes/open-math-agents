@@ -24,9 +24,16 @@ import hashlib, hmac, json, os, sys, time, urllib.error, urllib.parse, urllib.re
 TIMEOUT = 90
 
 
+def _key(secret: str) -> bytes:
+    """HMAC key. LEANFAST_KEY_MODE=hex uses the hex-decoded bytes; default (raw) uses the string's UTF-8 bytes.
+    Surrounding whitespace (e.g. a trailing newline pasted into a repository secret) is always dropped."""
+    s = secret.strip()
+    return bytes.fromhex(s) if os.environ.get("LEANFAST_KEY_MODE", "raw") == "hex" else s.encode()
+
+
 def sign(secret: str, ts: str, method: str, path: str, body: bytes) -> str:
     msg = f"{ts}.{method.upper()}.{path}.{hashlib.sha256(body).hexdigest()}"
-    return hmac.new(secret.encode(), msg.encode(), hashlib.sha256).hexdigest()
+    return hmac.new(_key(secret), msg.encode(), hashlib.sha256).hexdigest()
 
 
 def verify_callback(secret: str, headers: dict, method: str, path: str, body: bytes, now: float | None = None) -> bool:
@@ -41,7 +48,7 @@ def verify_callback(secret: str, headers: dict, method: str, path: str, body: by
 
 
 def _config():
-    url, key, secret = (os.environ.get(k, "") for k in ("LEANFAST_URL", "LEANFAST_KEY_ID", "LEANFAST_SECRET"))
+    url, key, secret = (os.environ.get(k, "").strip() for k in ("LEANFAST_URL", "LEANFAST_KEY_ID", "LEANFAST_SECRET"))
     if not (url and key and secret):
         sys.exit("leanfast: LEANFAST_URL, LEANFAST_KEY_ID and LEANFAST_SECRET must all be set")
     return url.rstrip("/"), key, secret
