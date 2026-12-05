@@ -4,6 +4,7 @@ name: leanfast-smoke
 on:
   push:
     branches: [leanfast-client]
+    paths: [tests/leanfast_smoke.py, tools/leanfast.py, .github/workflows/leanfast-smoke.yml]
   workflow_dispatch:
 permissions:
   contents: write

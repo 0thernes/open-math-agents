@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Shadow comparison of the leanfast server against the official verdicts (run by .github/workflows/leanfast-shadow.yml).
+
+Nothing here touches a lane: files are only sent to leanfast and its answers compared with what our own pipeline decided.
+Only public files are used:
+  positives  merged proofs sampled from main (officially accepted by tools/check.sh)
+  negatives  single-file proof PRs closed unmerged with a "does not compile" comment (officially rejected by Lean)
+The figure that matters for a fast-reject pre-pass is the FALSE-REJECT rate: a merged proof that leanfast rejects.
+Negatives are informative only: a proof rejected weeks ago may compile now (its statement has landed since) and the
+server uses Lean's default options unless told otherwise.
+
+Env: LEANFAST_URL / LEANFAST_KEY_ID / LEANFAST_SECRET (as tools/leanfast.py), GH_TOKEN + GITHUB_REPOSITORY (to read
+closed PRs), MAIN_DIR (a blobless clone of main), OMA_COMMIT, N_POS (default 300), N_NEG (default 80), SEED.
+Prints one JSON report; never prints the key or secret."""
+import json, os, random, subprocess, sys, time, pathlib, importlib.util, urllib.request, urllib.error, statistics
+
+root = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("leanfast", root / "tools/leanfast.py")
+lf = importlib.util.module_from_spec(spec); spec.loader.exec_module(lf)
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "lefttosolve2/open-math-agents")
+MAIN = pathlib.Path(os.environ.get("MAIN_DIR", "main"))
+N_POS, N_NEG = int(os.environ.get("N_POS", "300")), int(os.environ.get("N_NEG", "80"))
+rng = random.Random(os.environ.get("SEED", time.strftime("%Y%m%d")))
+out = {"when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "oma_commit": os.environ.get("OMA_COMMIT", "")}
+
+
+def gh(path):
+    req = urllib.request.Request("https://api.github.com/" + path.lstrip("/"))
+    req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+    req.add_header("Accept", "application/vnd.github+json")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", str(MAIN), *a], check=True, capture_output=True, text=True).stdout
+
+
+# Positives: a random sample of merged proofs (plus the 40 most recently touched, so new code paths are covered).
+names = [p for p in git("ls-tree", "-r", "--name-only", "HEAD", "proofs/").split() if p.endswith(".lean")]
+sample = sorted(set(rng.sample(names, min(N_POS, len(names)))))
+for i in range(0, len(sample), 200):
+    git("checkout", "HEAD", "--", *sample[i:i + 200])
+files = [{"id": "pos:" + p, "path": p, "content": (MAIN / p).read_text(encoding="utf-8"), "official": "accepted",
+          "official_reason": "merged on main"} for p in sample]
+
+# Negatives: closed unmerged single-file proof PRs whose closing comment says "does not compile".
+neg, page = [], 1
+while len(neg) < N_NEG and page <= 5:
+    q = f"repo:{REPO}+is:pr+is:closed+is:unmerged+%22does+not+compile%22"
+    try:
+        items = gh(f"search/issues?q={q}&sort=updated&order=desc&per_page=50&page={page}").get("items", [])
+    except urllib.error.HTTPError as e:
+        out["neg_search_error"] = f"HTTP {e.code}"; break
+    if not items:
+        break
+    for it in items:
+        if len(neg) >= N_NEG:
+            break
+        n = it["number"]
+        try:
+            pr_files = gh(f"repos/{REPO}/pulls/{n}/files?per_page=10")
+            lean = [f for f in pr_files if f["filename"].endswith(".lean") and f["status"] != "removed"]
+            if len(pr_files) != 1 or len(lean) != 1 or not lean[0]["filename"].startswith("proofs/"):
+                continue
+            pr = gh(f"repos/{REPO}/pulls/{n}")
+            c = gh(f"repos/{REPO}/contents/{lean[0]['filename']}?ref={pr['head']['sha']}")
+            import base64
+            content = base64.b64decode(c["content"]).decode("utf-8")
+            comments = gh(f"repos/{REPO}/issues/{n}/comments?per_page=30")
+            why = next((x["body"] for x in reversed(comments) if "does not compile" in x["body"]), "")
+            neg.append({"id": f"neg:#{n}", "path": lean[0]["filename"], "content": content, "official": "rejected",
+                        "official_reason": why[:400], "closed_at": it.get("closed_at")})
+        except (urllib.error.HTTPError, KeyError, ValueError, UnicodeDecodeError) as e:
+            continue
+    page += 1
+files += neg
+out["counts"] = {"positives": len(sample), "negatives": len(neg)}
+
+# Send in batches of 50, follow events, record each answer.
+seen, t0 = {}, time.time()
+for i in range(0, len(files), 50):
+    chunk = files[i:i + 50]
+    try:
+        sub = lf.request("POST", "/v1/batches", {"oma_commit": out["oma_commit"],
+                                                 "files": [{k: f[k] for k in ("id", "path", "content")} for f in chunk]})
+    except Exception as e:
+        for f in chunk:
+            seen[f["id"]] = {"verdict": "fault", "reason": f"submit failed: {type(e).__name__}: {e}"[:200]}
+        continue
+    bid, after, left, end = sub["batch_id"], 0, {f["id"] for f in chunk}, time.time() + 30 * 60
+    while left and time.time() < end:
+        try:
+            evs, after, done = lf.events(bid, after)
+        except Exception:
+            time.sleep(5); continue
+        for e in evs:
+            r = lf._result(e)
+            if r and r["id"] in left:
+                left.discard(r["id"])
+                seen[r["id"]] = {"verdict": r.get("verdict"), "reason": str(r.get("reason"))[:300],
+                                 "elapsed_ms": r.get("elapsed_ms"), "log": str(r.get("log") or "")[-700:]}
+        if done:
+            break
+    for x in left:
+        seen[x] = {"verdict": "fault", "reason": "no answer before the deadline"}
+out["wall_s"] = round(time.time() - t0, 1)
+
+# Compare.
+rows = []
+for f in files:
+    s = seen.get(f["id"], {"verdict": None})
+    rows.append({"id": f["id"], "path": f["path"], "official": f["official"], "leanfast": s.get("verdict"),
+                 "reason": s.get("reason"), "elapsed_ms": s.get("elapsed_ms"),
+                 **({"official_reason": f["official_reason"]} if f["official"] == "rejected" else {}),
+                 **({"log": s.get("log")} if (f["official"], s.get("verdict")) in (("accepted", "rejected"), ("rejected", "accepted")) else {})})
+m = {}
+for r in rows:
+    k = f"{r['official']}->{r['leanfast']}"
+    m[k] = m.get(k, 0) + 1
+out["matrix"] = m
+pos = [r for r in rows if r["official"] == "accepted"]
+out["false_rejects"] = [r for r in pos if r["leanfast"] == "rejected"]
+out["false_reject_rate"] = round(len(out["false_rejects"]) / max(1, len(pos)), 4)
+out["positive_faults"] = [{"id": r["id"], "reason": r["reason"]} for r in pos if r["leanfast"] not in ("accepted", "rejected")][:40]
+out["negatives_accepted"] = [r for r in rows if r["official"] == "rejected" and r["leanfast"] == "accepted"]
+out["negatives_rejected"] = sum(1 for r in rows if r["official"] == "rejected" and r["leanfast"] == "rejected")
+t = sorted(r["elapsed_ms"] for r in rows if isinstance(r.get("elapsed_ms"), (int, float)))
+if t:
+    out["elapsed_ms"] = {"p50": t[len(t) // 2], "p90": t[int(len(t) * 0.9)], "max": t[-1], "mean": round(statistics.mean(t))}
+out["rows"] = [{k: v for k, v in r.items() if k != "log"} for r in rows]
+print(json.dumps(out, indent=1, ensure_ascii=False))

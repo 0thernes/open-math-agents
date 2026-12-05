@@ -1,0 +1,57 @@
+name: leanfast-shadow
+# Shadow comparison of Julian Ibarz's leanfast server with our official verdicts (tests/leanfast_shadow.py).
+# Sends only public files (merged proofs, closed PRs) to leanfast; changes nothing on main or in any lane.
+# Runs on pushes to the leanfast-client branch that touch the shadow test, or by hand. Report -> leanfast-results branch.
+on:
+  push:
+    branches: [leanfast-client]
+    paths: [tests/leanfast_shadow.py, .github/workflows/leanfast-shadow.yml, .github/leanfast-shadow-run]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+  issues: read
+concurrency:
+  group: leanfast-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/leanfast.py
+            tests/leanfast_shadow.py
+          sparse-checkout-cone-mode: false
+      - name: Blobless clone of main
+        run: |
+          git clone -q --filter=blob:none --no-checkout --depth 1 https://github.com/${{ github.repository }} "$RUNNER_TEMP/main"
+          echo "OMA_COMMIT=$(git -C "$RUNNER_TEMP/main" rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Run
+        env:
+          LEANFAST_URL: ${{ vars.LEANFAST_URL || 'https://34-125-25-42.sslip.io' }}
+          LEANFAST_KEY_ID: ${{ secrets.LEANFAST_KEY_ID }}
+          LEANFAST_SECRET: ${{ secrets.LEANFAST_SECRET }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAIN_DIR: ${{ runner.temp }}/main
+        run: |
+          python3 -I tests/leanfast_shadow.py > "$RUNNER_TEMP/shadow.json"
+          python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(json.dumps({k:d.get(k) for k in ('counts','matrix','false_reject_rate','elapsed_ms','wall_s')},indent=1))" "$RUNNER_TEMP/shadow.json"
+      - name: Publish the report on the leanfast-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -s "$RUNNER_TEMP/shadow.json" ] || echo '{"result":"no report"}' > "$RUNNER_TEMP/shadow.json"
+          cd "$RUNNER_TEMP" && rm -rf res && mkdir res && cd res && git init -q
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3; do
+            git fetch -q --depth 1 origin leanfast-results && git checkout -q -B r FETCH_HEAD || git checkout -q --orphan r
+            cp "$RUNNER_TEMP/shadow.json" "shadow-$(date -u +%Y%m%dT%H%M%SZ).json"; cp "$RUNNER_TEMP/shadow.json" shadow-latest.json
+            git add -A && git commit -q -m "leanfast shadow report" && git push -q origin HEAD:refs/heads/leanfast-results && break
+            sleep 5
+          done
