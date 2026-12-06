@@ -1,0 +1,3289 @@
+{
+ "when": "2026-12-06T16:57:11Z",
+ "oma_commit": "da357ed8b6655481d90960969bd376caa516496b",
+ "counts": {
+  "positives": 300,
+  "negatives": 80
+ },
+ "wall_s": 3060.1,
+ "matrix": {
+  "accepted->accepted": 300,
+  "rejected->rejected": 59,
+  "rejected->accepted": 14,
+  "rejected->fault": 7
+ },
+ "false_rejects": [],
+ "false_reject_rate": 0.0,
+ "positive_faults": [],
+ "negatives_accepted": [
+  {
+   "id": "neg:#174872",
+   "path": "proofs/RiemannZetaMoments.moment_isEquiv-83.R1.H1.R1.H2.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 24513,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46760577462)",
+   "log": ""
+  },
+  {
+   "id": "neg:#152431",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R2.H2.R3.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13887,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46414017041)",
+   "log": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R2.H2.R3.H1.lean:54:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nErdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R2.H2.R3.H1.lean:62:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+  },
+  {
+   "id": "neg:#149912",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R2.H2.R2.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 14361,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46413804714)",
+   "log": "Erdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R2.H2.R2.H1.lean:54:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nErdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R2.H2.R2.H1.lean:62:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+  },
+  {
+   "id": "neg:#193414",
+   "path": "proofs/Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound.R2.H2.R2.H2.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 58508,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47412272739)",
+   "log": "o `_root_.smul_apply x`).\nTry this:\n  [apply] abel_nf\nArxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound.R2.H2.R2.H2.lean:7741:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nArxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound.R2.H2.R2.H2.lean:7741:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nArxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound.R2.H2.R2.H2.lean:8139:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead"
+  },
+  {
+   "id": "neg:#150111",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R1.H1.R2.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12071,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46413511887)",
+   "log": "Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R1.H1.R2.H1.lean:54:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nErdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R1.H1.R2.H1.lean:62:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+  },
+  {
+   "id": "neg:#176902",
+   "path": "proofs/oeis-a213340.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5031,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46788448900)",
+   "log": ""
+  },
+  {
+   "id": "neg:#173308",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H2.R1.H4.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 15520,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise.",
+   "log": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H2.R1.H4.lean:13:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+  },
+  {
+   "id": "neg:#173315",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R2.H2.R4.H2.R2.H2.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 17936,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise.",
+   "log": "Erdos1052.erdos_1052.R1.H2.R1.H2.R2.H2.R4.H2.R2.H2.R1.H1.lean:11:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+  },
+  {
+   "id": "neg:#364",
+   "path": "proofs/Algebra.exists_quadraticAlgebra_of_isQuadraticExtension.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20291,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/45906938012)",
+   "log": "Algebra.exists_quadraticAlgebra_of_isQuadraticExtension.lean:13:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nAlgebra.exists_quadraticAlgebra_of_isQuadraticExtension.lean:62:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+  },
+  {
+   "id": "neg:#32904",
+   "path": "proofs/oeis-a185089.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7601,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46156359126)",
+   "log": ""
+  },
+  {
+   "id": "neg:#33066",
+   "path": "proofs/oeis-a027171.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20409,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46190089566)",
+   "log": "oeis-a027171.lean:34:2: warning: Unused tactic linter: `push_cast` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\noeis-a027171.lean:60:37: warning: Unused tactic linter: `push_cast at e2` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\noeis-a027171.lean:38:8: warning: The namespace `OMA` is duplicated in the declaration `OMA.S_oeis_a027171.OMA.solution`.\n\nNote: This linter can be disabled with `set_option linter.dupNamespace false`"
+  },
+  {
+   "id": "neg:#30161",
+   "path": "proofs/DescartesNumber.descartes_non_example_factor_gt_ten_pow_twelve.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 244462,
+   "official_reason": "",
+   "log": ""
+  },
+  {
+   "id": "neg:#147341",
+   "path": "proofs/oeis-a272459.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11163,
+   "official_reason": "",
+   "log": ""
+  },
+  {
+   "id": "neg:#147702",
+   "path": "proofs/oeis-a328987.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8517,
+   "official_reason": "",
+   "log": ""
+  }
+ ],
+ "negatives_rejected": 59,
+ "elapsed_ms": {
+  "p50": 10448,
+  "p90": 58508,
+  "max": 719286,
+  "mean": 32559
+ },
+ "rows": [
+  {
+   "id": "pos:proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.lean",
+   "path": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 252020
+  },
+  {
+   "id": "pos:proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.lean",
+   "path": "proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 338661
+  },
+  {
+   "id": "pos:proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H2.R1.H4.lean",
+   "path": "proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H2.R1.H4.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 249630
+  },
+  {
+   "id": "pos:proofs/Borsuk.borsuk_conjecture.four.eight_parts.R1.H1.lean",
+   "path": "proofs/Borsuk.borsuk_conjecture.four.eight_parts.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 61798
+  },
+  {
+   "id": "pos:proofs/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H2.R1.H1.lean",
+   "path": "proofs/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R2.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5736
+  },
+  {
+   "id": "pos:proofs/CollatzConjecture.collatz_conjecture.R2.H1.lean",
+   "path": "proofs/CollatzConjecture.collatz_conjecture.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 19280
+  },
+  {
+   "id": "pos:proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H1.lean",
+   "path": "proofs/CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 31744
+  },
+  {
+   "id": "pos:proofs/DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP.R1.H2.lean",
+   "path": "proofs/DisjointNPPairs.no_complete_disjoint_NP_pair.variants.exists_of_NP_eq_coNP.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 296702
+  },
+  {
+   "id": "pos:proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean",
+   "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 337744
+  },
+  {
+   "id": "pos:proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3.R1.H2.lean",
+   "path": "proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 324099
+  },
+  {
+   "id": "pos:proofs/Erdos101.erdos_101.R1.H2.R1.H1.R3.H2.R3.H3.R1.H1.lean",
+   "path": "proofs/Erdos101.erdos_101.R1.H2.R1.H1.R3.H2.R3.H3.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 30149
+  },
+  {
+   "id": "pos:proofs/Erdos101.erdos_101.R10.H2.R1.H1.lean",
+   "path": "proofs/Erdos101.erdos_101.R10.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12446
+  },
+  {
+   "id": "pos:proofs/Erdos101.erdos_101.R3.H2.R2.H2.R3.H1.lean",
+   "path": "proofs/Erdos101.erdos_101.R3.H2.R2.H2.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9619
+  },
+  {
+   "id": "pos:proofs/Erdos101.erdos_101.R4.H2.R4.H2.R2.H2.R1.H1.lean",
+   "path": "proofs/Erdos101.erdos_101.R4.H2.R4.H2.R2.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9496
+  },
+  {
+   "id": "pos:proofs/Erdos101.erdos_101.R5.H2.R4.H2.R1.H2.R1.H1.lean",
+   "path": "proofs/Erdos101.erdos_101.R5.H2.R4.H2.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13690
+  },
+  {
+   "id": "pos:proofs/Erdos102.erdos_102.variants.five.R1.H1.R1.H2.lean",
+   "path": "proofs/Erdos102.erdos_102.variants.five.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11747
+  },
+  {
+   "id": "pos:proofs/Erdos1029.erdos_1029.R2.H1.R2.H1.lean",
+   "path": "proofs/Erdos1029.erdos_1029.R2.H1.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9911
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3.R2.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R2.H3.R2.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 127247
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13447
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16753
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20114
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R4.H1.R1.H3.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R4.H1.R1.H3.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11429
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H3.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11258
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H1.R1.H4.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10571
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 18184
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R2.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 15348
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 174085
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10892
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R3.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R3.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9157
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R3.H1.R2.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R3.H1.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10076
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R3.H2.R3.H3.R2.H3.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R3.H2.R3.H3.R2.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11809
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R3.H2.R1.H2.R1.H1.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R3.H2.R1.H2.R1.H1.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12816
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H2.R2.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 116206
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R3.H2.R2.H3.R3.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R3.H2.R2.H3.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16906
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R3.H2.R3.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R3.H2.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 17644
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H2.R1.H2.R41.H3.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H2.R1.H2.R41.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12694
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R3.H2.R2.H3.R1.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R3.H2.R2.H3.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11008
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R1.H3.R1.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R2.H3.R1.H3.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 19538
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R3.H2.R1.H2.R2.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R3.H2.R1.H2.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 14016
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R3.H3.R1.H2.R2.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R3.H3.R1.H2.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11405
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H1.R4.H2.R1.H2.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R4.H2.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6549
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7838
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R2.H2.R3.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R2.H2.R3.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7240
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R3.H1.R3.H2.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R3.H1.R3.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4175
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R3.H2.R1.H2.R2.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H2.R3.H2.R1.H2.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7134
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R3.H2.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R3.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8120
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R3.H2.R1.H3.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H2.R3.H2.R3.H2.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11837
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R3.H3.R1.H2.R2.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R3.H3.R1.H2.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6918
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R3.H2.R5.H2.R1.H3.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R3.H2.R5.H2.R1.H3.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7412
+  },
+  {
+   "id": "pos:proofs/Erdos1052.erdos_1052.R9.H2.R2.H2.R1.H1.lean",
+   "path": "proofs/Erdos1052.erdos_1052.R9.H2.R2.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6994
+  },
+  {
+   "id": "pos:proofs/Erdos1082.erdos_1082.parts.i.R1.H2.R1.H2.R1.H3.R1.H1.lean",
+   "path": "proofs/Erdos1082.erdos_1082.parts.i.R1.H2.R1.H2.R1.H3.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 612069
+  },
+  {
+   "id": "pos:proofs/Erdos1142.erdos_1142.R1.H1.lean",
+   "path": "proofs/Erdos1142.erdos_1142.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 23689
+  },
+  {
+   "id": "pos:proofs/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+   "path": "proofs/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 120558
+  },
+  {
+   "id": "pos:proofs/Erdos1160.erdos_1160.variants.sum.R3.H1.R2.H2.R1.H2.R1.H4.R1.H4.R1.H2.lean",
+   "path": "proofs/Erdos1160.erdos_1160.variants.sum.R3.H1.R2.H2.R1.H2.R1.H4.R1.H4.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 46755
+  },
+  {
+   "id": "pos:proofs/Erdos1186.erdos_1186.variants.prs_conjecture.R1.H3.lean",
+   "path": "proofs/Erdos1186.erdos_1186.variants.prs_conjecture.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16272
+  },
+  {
+   "id": "pos:proofs/Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R3.H1.R3.H2.R3.H3.lean",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R3.H1.R3.H2.R3.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 14112
+  },
+  {
+   "id": "pos:proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R2.H2.R2.H3.lean",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R2.H2.R2.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9247
+  },
+  {
+   "id": "pos:proofs/Erdos142.erdos_142.variants.lower.R1.H2.R5.H1.R2.H1.R1.H1.lean",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R5.H1.R2.H1.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 52354
+  },
+  {
+   "id": "pos:proofs/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R1.H3.lean",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20372
+  },
+  {
+   "id": "pos:proofs/Erdos142.erdos_142.variants.lower.R2.H1.R3.H2.R1.H2.R1.H4.R1.H2.lean",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R2.H1.R3.H2.R1.H2.R1.H4.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 30744
+  },
+  {
+   "id": "pos:proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R2.H3.R1.H2.lean",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R2.H3.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 22198
+  },
+  {
+   "id": "pos:proofs/Erdos151.erdos_151.variants.cliqueFree_three.lean",
+   "path": "proofs/Erdos151.erdos_151.variants.cliqueFree_three.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 18586
+  },
+  {
+   "id": "pos:proofs/Erdos173.erdos_173.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+   "path": "proofs/Erdos173.erdos_173.R1.H2.R1.H2.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 17044
+  },
+  {
+   "id": "pos:proofs/Erdos184.erdos_184.variants.conlon_fox_sudakov.lean",
+   "path": "proofs/Erdos184.erdos_184.variants.conlon_fox_sudakov.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 189007
+  },
+  {
+   "id": "pos:proofs/Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1.lean",
+   "path": "proofs/Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 182163
+  },
+  {
+   "id": "pos:proofs/Erdos214.erdos_214.variants.egmrss.lean",
+   "path": "proofs/Erdos214.erdos_214.variants.egmrss.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 75357
+  },
+  {
+   "id": "pos:proofs/Erdos23.erdos_23.variants.n5.R1.H2.R1.H3.lean",
+   "path": "proofs/Erdos23.erdos_23.variants.n5.R1.H2.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 76673
+  },
+  {
+   "id": "pos:proofs/Erdos276.erdos_276.R1.H1.lean",
+   "path": "proofs/Erdos276.erdos_276.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12198
+  },
+  {
+   "id": "pos:proofs/Erdos313.erdos_313.R1.H2.R1.H2.lean",
+   "path": "proofs/Erdos313.erdos_313.R1.H2.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12046
+  },
+  {
+   "id": "pos:proofs/Erdos357.erdos_357.variants.monotone.parts.i.R2.H1.lean",
+   "path": "proofs/Erdos357.erdos_357.variants.monotone.parts.i.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11123
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R2.H2.R1.H2.R3.H3.R3.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R2.H2.R1.H2.R3.H3.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13599
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H3.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13154
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H4.R3.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H4.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7543
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R3.H2.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R3.H2.R1.H2.R1.H3.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 18307
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R2.H2.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R2.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10279
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R2.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5186
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R1.H2.R3.H2.R3.H3.R1.H3.R1.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R1.H2.R3.H2.R3.H3.R1.H3.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7085
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R12.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R12.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5544
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R2.H2.R1.H2.R1.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R2.H2.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4581
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R1.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4002
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R3.H2.R3.H2.R2.H3.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R3.H2.R3.H2.R2.H3.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5016
+  },
+  {
+   "id": "pos:proofs/Erdos396.erdos_396.R3.H2.R3.H2.R2.H3.R1.H2.R3.H4.R3.H1.lean",
+   "path": "proofs/Erdos396.erdos_396.R3.H2.R3.H2.R2.H3.R1.H2.R3.H4.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4409
+  },
+  {
+   "id": "pos:proofs/Erdos406.erdos_406.variants.one_two.R1.H1.lean",
+   "path": "proofs/Erdos406.erdos_406.variants.one_two.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 72515
+  },
+  {
+   "id": "pos:proofs/Erdos423.erdos_423.variants.unbounded.lean",
+   "path": "proofs/Erdos423.erdos_423.variants.unbounded.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20345
+  },
+  {
+   "id": "pos:proofs/Erdos436.erdos_436.variants.ge_four.R1.H2.lean",
+   "path": "proofs/Erdos436.erdos_436.variants.ge_four.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 27418
+  },
+  {
+   "id": "pos:proofs/Erdos436.erdos_436.variants.seven_two.R1.H3.R1.H1.lean",
+   "path": "proofs/Erdos436.erdos_436.variants.seven_two.R1.H3.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 51292
+  },
+  {
+   "id": "pos:proofs/Erdos458.erdos_458.R1.H1.lean",
+   "path": "proofs/Erdos458.erdos_458.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13511
+  },
+  {
+   "id": "pos:proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H4.lean",
+   "path": "proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H4.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 222323
+  },
+  {
+   "id": "pos:proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H1.lean",
+   "path": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7346
+  },
+  {
+   "id": "pos:proofs/Erdos556.erdos_556.variants.benevides_skokan_large_even.R3.H1.lean",
+   "path": "proofs/Erdos556.erdos_556.variants.benevides_skokan_large_even.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 45789
+  },
+  {
+   "id": "pos:proofs/Erdos593.erdos_593.variants.obligatory_implies_two_colorable.lean",
+   "path": "proofs/Erdos593.erdos_593.variants.obligatory_implies_two_colorable.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 28627
+  },
+  {
+   "id": "pos:proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H3.lean",
+   "path": "proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H3.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9147
+  },
+  {
+   "id": "pos:proofs/Erdos649.erdos_649.variants.tong_question.R1.H1.lean",
+   "path": "proofs/Erdos649.erdos_649.variants.tong_question.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4757
+  },
+  {
+   "id": "pos:proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H3.R1.H4.lean",
+   "path": "proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H3.R1.H4.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5971
+  },
+  {
+   "id": "pos:proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+   "path": "proofs/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5685
+  },
+  {
+   "id": "pos:proofs/Erdos724.erdos_724.variants.beth.lean",
+   "path": "proofs/Erdos724.erdos_724.variants.beth.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 407574
+  },
+  {
+   "id": "pos:proofs/Erdos731.erdos_731.variants.egrs75.lean",
+   "path": "proofs/Erdos731.erdos_731.variants.egrs75.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 55310
+  },
+  {
+   "id": "pos:proofs/Erdos733.erdos_733.variants.limit_exists.R1.H1.lean",
+   "path": "proofs/Erdos733.erdos_733.variants.limit_exists.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4503
+  },
+  {
+   "id": "pos:proofs/Erdos751.erdos_751.parts.i.R1.H1.lean",
+   "path": "proofs/Erdos751.erdos_751.parts.i.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5308
+  },
+  {
+   "id": "pos:proofs/Erdos756.erdos_756.lean",
+   "path": "proofs/Erdos756.erdos_756.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 66686
+  },
+  {
+   "id": "pos:proofs/Erdos771.erdos_771.variants.erdos_graham_lower.lean",
+   "path": "proofs/Erdos771.erdos_771.variants.erdos_graham_lower.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 50980
+  },
+  {
+   "id": "pos:proofs/Erdos812.erdos_812.parts.ii.R1.H1.lean",
+   "path": "proofs/Erdos812.erdos_812.parts.ii.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13314
+  },
+  {
+   "id": "pos:proofs/Erdos848.erdos_848.R3.H3.R1.H1.R1.H1.lean",
+   "path": "proofs/Erdos848.erdos_848.R3.H3.R1.H1.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 186357
+  },
+  {
+   "id": "pos:proofs/Erdos875.erdos_875.variants.deshouillers_freiman.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "path": "proofs/Erdos875.erdos_875.variants.deshouillers_freiman.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 39906
+  },
+  {
+   "id": "pos:proofs/Erdos929.erdos_929.variants.rosser.R1.H2.lean",
+   "path": "proofs/Erdos929.erdos_929.variants.rosser.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12339
+  },
+  {
+   "id": "pos:proofs/Erdos971.erdos_971.R1.H1.lean",
+   "path": "proofs/Erdos971.erdos_971.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12297
+  },
+  {
+   "id": "pos:proofs/Erdos982.erdos_982.R1.H1.R1.H2.R1.H4.R1.H2.lean",
+   "path": "proofs/Erdos982.erdos_982.R1.H1.R1.H2.R1.H4.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 190143
+  },
+  {
+   "id": "pos:proofs/Erdos990.erdos_990.variants.erdos_turan.lean",
+   "path": "proofs/Erdos990.erdos_990.variants.erdos_turan.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 53277
+  },
+  {
+   "id": "pos:proofs/Green14.W_3_14.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+   "path": "proofs/Green14.W_3_14.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 214511
+  },
+  {
+   "id": "pos:proofs/Green14.W_3_14.R1.H1.R1.H4.R1.H2.lean",
+   "path": "proofs/Green14.W_3_14.R1.H1.R1.H4.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 719286
+  },
+  {
+   "id": "pos:proofs/Green18.green_18.R1.H2.R1.H2.lean",
+   "path": "proofs/Green18.green_18.R1.H2.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7399
+  },
+  {
+   "id": "pos:proofs/Green2.green_2_upper_bound_erdos.lean",
+   "path": "proofs/Green2.green_2_upper_bound_erdos.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7606
+  },
+  {
+   "id": "pos:proofs/Green3.green_3.R2.H1.R1.H2.lean",
+   "path": "proofs/Green3.green_3.R2.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12490
+  },
+  {
+   "id": "pos:proofs/Green37.green_37_lower_bound.R1.H1.R1.H2.lean",
+   "path": "proofs/Green37.green_37_lower_bound.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5019
+  },
+  {
+   "id": "pos:proofs/LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017.R1.H1.R1.H2.lean",
+   "path": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.variants.tao_2017.R1.H1.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 26644
+  },
+  {
+   "id": "pos:proofs/Mersenne.infinitely_many_mersenne_primes.R1.H1.lean",
+   "path": "proofs/Mersenne.infinitely_many_mersenne_primes.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4681
+  },
+  {
+   "id": "pos:proofs/OeisA229232.conjecture_2.R1.H1.lean",
+   "path": "proofs/OeisA229232.conjecture_2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9460
+  },
+  {
+   "id": "pos:proofs/Oppermann.oppermann_conjecture.ferreira_large_x.R1.H2.lean",
+   "path": "proofs/Oppermann.oppermann_conjecture.ferreira_large_x.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3742
+  },
+  {
+   "id": "pos:proofs/SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_unramified.R1.H1.lean",
+   "path": "proofs/SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_unramified.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10881
+  },
+  {
+   "id": "pos:proofs/SnakeInBox.coil_upper_bound.R1.H1.lean",
+   "path": "proofs/SnakeInBox.coil_upper_bound.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5429
+  },
+  {
+   "id": "pos:proofs/TarskiExponentialFunctionProblem.isDecidable_completeTheory_real_orderedField.R1.H4.lean",
+   "path": "proofs/TarskiExponentialFunctionProblem.isDecidable_completeTheory_real_orderedField.R1.H4.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4118
+  },
+  {
+   "id": "pos:proofs/Transcendental.exp_mul_pi_transcendental.R1.H2.lean",
+   "path": "proofs/Transcendental.exp_mul_pi_transcendental.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3094
+  },
+  {
+   "id": "pos:proofs/aist-isosceles-free-grid.lean",
+   "path": "proofs/aist-isosceles-free-grid.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 19762
+  },
+  {
+   "id": "pos:proofs/arxiv-1808.00844.R1.H1.lean",
+   "path": "proofs/arxiv-1808.00844.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 21865
+  },
+  {
+   "id": "pos:proofs/arxiv-1905.11841.lean",
+   "path": "proofs/arxiv-1905.11841.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 18743
+  },
+  {
+   "id": "pos:proofs/arxiv-2010.02981.lean",
+   "path": "proofs/arxiv-2010.02981.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7090
+  },
+  {
+   "id": "pos:proofs/arxiv-2106.06496.lean",
+   "path": "proofs/arxiv-2106.06496.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5500
+  },
+  {
+   "id": "pos:proofs/arxiv-2109.14852.lean",
+   "path": "proofs/arxiv-2109.14852.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5137
+  },
+  {
+   "id": "pos:proofs/arxiv-2207.11625.lean",
+   "path": "proofs/arxiv-2207.11625.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4253
+  },
+  {
+   "id": "pos:proofs/arxiv-2210.10135.lean",
+   "path": "proofs/arxiv-2210.10135.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5996
+  },
+  {
+   "id": "pos:proofs/arxiv-2609.27761.lean",
+   "path": "proofs/arxiv-2609.27761.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4526
+  },
+  {
+   "id": "pos:proofs/arxiv-2610.12280.lean",
+   "path": "proofs/arxiv-2610.12280.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3607
+  },
+  {
+   "id": "pos:proofs/arxiv-2611.08071.lean",
+   "path": "proofs/arxiv-2611.08071.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6228
+  },
+  {
+   "id": "pos:proofs/mo-104197.lean",
+   "path": "proofs/mo-104197.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7396
+  },
+  {
+   "id": "pos:proofs/mo-115457.lean",
+   "path": "proofs/mo-115457.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7751
+  },
+  {
+   "id": "pos:proofs/mo-134256.lean",
+   "path": "proofs/mo-134256.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4714
+  },
+  {
+   "id": "pos:proofs/mo-142880.R1.H1.lean",
+   "path": "proofs/mo-142880.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16846
+  },
+  {
+   "id": "pos:proofs/mo-164689.lean",
+   "path": "proofs/mo-164689.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3645
+  },
+  {
+   "id": "pos:proofs/mo-165782.lean",
+   "path": "proofs/mo-165782.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3899
+  },
+  {
+   "id": "pos:proofs/mo-171797.lean",
+   "path": "proofs/mo-171797.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 47707
+  },
+  {
+   "id": "pos:proofs/mo-195973.lean",
+   "path": "proofs/mo-195973.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7279
+  },
+  {
+   "id": "pos:proofs/mo-214810.lean",
+   "path": "proofs/mo-214810.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4905
+  },
+  {
+   "id": "pos:proofs/mo-221514.lean",
+   "path": "proofs/mo-221514.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6687
+  },
+  {
+   "id": "pos:proofs/mo-232291.R1.H2.lean",
+   "path": "proofs/mo-232291.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4862
+  },
+  {
+   "id": "pos:proofs/mo-236677.lean",
+   "path": "proofs/mo-236677.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5732
+  },
+  {
+   "id": "pos:proofs/mo-239063.lean",
+   "path": "proofs/mo-239063.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3984
+  },
+  {
+   "id": "pos:proofs/mo-245405.lean",
+   "path": "proofs/mo-245405.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3667
+  },
+  {
+   "id": "pos:proofs/mo-251825.lean",
+   "path": "proofs/mo-251825.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5848
+  },
+  {
+   "id": "pos:proofs/mo-257555.lean",
+   "path": "proofs/mo-257555.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8508
+  },
+  {
+   "id": "pos:proofs/mo-286399.lean",
+   "path": "proofs/mo-286399.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10855
+  },
+  {
+   "id": "pos:proofs/mo-306041.lean",
+   "path": "proofs/mo-306041.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 15423
+  },
+  {
+   "id": "pos:proofs/mo-309815.lean",
+   "path": "proofs/mo-309815.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 14101
+  },
+  {
+   "id": "pos:proofs/mo-312145.lean",
+   "path": "proofs/mo-312145.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11197
+  },
+  {
+   "id": "pos:proofs/mo-314558.lean",
+   "path": "proofs/mo-314558.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 25275
+  },
+  {
+   "id": "pos:proofs/mo-322235.lean",
+   "path": "proofs/mo-322235.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 21884
+  },
+  {
+   "id": "pos:proofs/mo-322505.lean",
+   "path": "proofs/mo-322505.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8652
+  },
+  {
+   "id": "pos:proofs/mo-323014.lean",
+   "path": "proofs/mo-323014.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 19019
+  },
+  {
+   "id": "pos:proofs/mo-327334.lean",
+   "path": "proofs/mo-327334.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 21999
+  },
+  {
+   "id": "pos:proofs/mo-333512.lean",
+   "path": "proofs/mo-333512.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3180
+  },
+  {
+   "id": "pos:proofs/mo-334427.lean",
+   "path": "proofs/mo-334427.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 38743
+  },
+  {
+   "id": "pos:proofs/mo-335582.lean",
+   "path": "proofs/mo-335582.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16655
+  },
+  {
+   "id": "pos:proofs/mo-336193.lean",
+   "path": "proofs/mo-336193.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8334
+  },
+  {
+   "id": "pos:proofs/mo-339067.lean",
+   "path": "proofs/mo-339067.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6845
+  },
+  {
+   "id": "pos:proofs/mo-355705.R1.H2.lean",
+   "path": "proofs/mo-355705.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10643
+  },
+  {
+   "id": "pos:proofs/mo-358978.lean",
+   "path": "proofs/mo-358978.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11188
+  },
+  {
+   "id": "pos:proofs/mo-364189.lean",
+   "path": "proofs/mo-364189.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9204
+  },
+  {
+   "id": "pos:proofs/mo-369054.lean",
+   "path": "proofs/mo-369054.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13758
+  },
+  {
+   "id": "pos:proofs/mo-369074.lean",
+   "path": "proofs/mo-369074.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6044
+  },
+  {
+   "id": "pos:proofs/mo-374173.R1.H2.lean",
+   "path": "proofs/mo-374173.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6320
+  },
+  {
+   "id": "pos:proofs/mo-374711.lean",
+   "path": "proofs/mo-374711.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7409
+  },
+  {
+   "id": "pos:proofs/mo-383820.lean",
+   "path": "proofs/mo-383820.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 47122
+  },
+  {
+   "id": "pos:proofs/mo-385922.lean",
+   "path": "proofs/mo-385922.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6271
+  },
+  {
+   "id": "pos:proofs/mo-387041.lean",
+   "path": "proofs/mo-387041.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12064
+  },
+  {
+   "id": "pos:proofs/mo-387137.lean",
+   "path": "proofs/mo-387137.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6691
+  },
+  {
+   "id": "pos:proofs/mo-394527.lean",
+   "path": "proofs/mo-394527.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9976
+  },
+  {
+   "id": "pos:proofs/mo-395723.lean",
+   "path": "proofs/mo-395723.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6316
+  },
+  {
+   "id": "pos:proofs/mo-398222.lean",
+   "path": "proofs/mo-398222.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7988
+  },
+  {
+   "id": "pos:proofs/mo-419218.lean",
+   "path": "proofs/mo-419218.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20702
+  },
+  {
+   "id": "pos:proofs/mo-419711.lean",
+   "path": "proofs/mo-419711.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6334
+  },
+  {
+   "id": "pos:proofs/mo-420847.lean",
+   "path": "proofs/mo-420847.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 19200
+  },
+  {
+   "id": "pos:proofs/mo-422483.lean",
+   "path": "proofs/mo-422483.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11950
+  },
+  {
+   "id": "pos:proofs/mo-422539.lean",
+   "path": "proofs/mo-422539.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6160
+  },
+  {
+   "id": "pos:proofs/mo-426977.lean",
+   "path": "proofs/mo-426977.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8089
+  },
+  {
+   "id": "pos:proofs/mo-427888.lean",
+   "path": "proofs/mo-427888.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4702
+  },
+  {
+   "id": "pos:proofs/mo-431459.lean",
+   "path": "proofs/mo-431459.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9931
+  },
+  {
+   "id": "pos:proofs/mo-433132.lean",
+   "path": "proofs/mo-433132.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 106776
+  },
+  {
+   "id": "pos:proofs/mo-434913.lean",
+   "path": "proofs/mo-434913.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6639
+  },
+  {
+   "id": "pos:proofs/mo-444965.lean",
+   "path": "proofs/mo-444965.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8037
+  },
+  {
+   "id": "pos:proofs/mo-446179.lean",
+   "path": "proofs/mo-446179.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6237
+  },
+  {
+   "id": "pos:proofs/mo-447823.lean",
+   "path": "proofs/mo-447823.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8966
+  },
+  {
+   "id": "pos:proofs/mo-449350.lean",
+   "path": "proofs/mo-449350.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5714
+  },
+  {
+   "id": "pos:proofs/mo-452796.lean",
+   "path": "proofs/mo-452796.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5684
+  },
+  {
+   "id": "pos:proofs/mo-453958.lean",
+   "path": "proofs/mo-453958.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6353
+  },
+  {
+   "id": "pos:proofs/mo-458401.lean",
+   "path": "proofs/mo-458401.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4270
+  },
+  {
+   "id": "pos:proofs/mo-460964.lean",
+   "path": "proofs/mo-460964.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6974
+  },
+  {
+   "id": "pos:proofs/mo-463146.lean",
+   "path": "proofs/mo-463146.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5969
+  },
+  {
+   "id": "pos:proofs/mo-466573.lean",
+   "path": "proofs/mo-466573.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6882
+  },
+  {
+   "id": "pos:proofs/mo-466926.lean",
+   "path": "proofs/mo-466926.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11171
+  },
+  {
+   "id": "pos:proofs/mo-469781.lean",
+   "path": "proofs/mo-469781.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11132
+  },
+  {
+   "id": "pos:proofs/mo-483948.lean",
+   "path": "proofs/mo-483948.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10095
+  },
+  {
+   "id": "pos:proofs/mo-48770.lean",
+   "path": "proofs/mo-48770.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7014
+  },
+  {
+   "id": "pos:proofs/mo-489815.lean",
+   "path": "proofs/mo-489815.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11289
+  },
+  {
+   "id": "pos:proofs/mo-491610.lean",
+   "path": "proofs/mo-491610.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 17655
+  },
+  {
+   "id": "pos:proofs/mo-499696.lean",
+   "path": "proofs/mo-499696.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13156
+  },
+  {
+   "id": "pos:proofs/mo-503463.lean",
+   "path": "proofs/mo-503463.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13151
+  },
+  {
+   "id": "pos:proofs/mo-513991.lean",
+   "path": "proofs/mo-513991.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 24262
+  },
+  {
+   "id": "pos:proofs/mo-515594.lean",
+   "path": "proofs/mo-515594.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13645
+  },
+  {
+   "id": "pos:proofs/mo-66206.lean",
+   "path": "proofs/mo-66206.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13073
+  },
+  {
+   "id": "pos:proofs/mo-70325.lean",
+   "path": "proofs/mo-70325.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7465
+  },
+  {
+   "id": "pos:proofs/mo-81903.lean",
+   "path": "proofs/mo-81903.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5197
+  },
+  {
+   "id": "pos:proofs/mo-90509.lean",
+   "path": "proofs/mo-90509.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9317
+  },
+  {
+   "id": "pos:proofs/mse-1595838.R1.H2.R1.H1.lean",
+   "path": "proofs/mse-1595838.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4756
+  },
+  {
+   "id": "pos:proofs/mse-4750578.lean",
+   "path": "proofs/mse-4750578.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3844
+  },
+  {
+   "id": "pos:proofs/oeis-a002145.R4.H1.lean",
+   "path": "proofs/oeis-a002145.R4.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12386
+  },
+  {
+   "id": "pos:proofs/oeis-a004081.R1.H1.lean",
+   "path": "proofs/oeis-a004081.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 22922
+  },
+  {
+   "id": "pos:proofs/oeis-a005150.lean",
+   "path": "proofs/oeis-a005150.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 27248
+  },
+  {
+   "id": "pos:proofs/oeis-a007857.lean",
+   "path": "proofs/oeis-a007857.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6602
+  },
+  {
+   "id": "pos:proofs/oeis-a008865.lean",
+   "path": "proofs/oeis-a008865.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4948
+  },
+  {
+   "id": "pos:proofs/oeis-a025184.lean",
+   "path": "proofs/oeis-a025184.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13991
+  },
+  {
+   "id": "pos:proofs/oeis-a026796.lean",
+   "path": "proofs/oeis-a026796.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5994
+  },
+  {
+   "id": "pos:proofs/oeis-a041243.lean",
+   "path": "proofs/oeis-a041243.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8003
+  },
+  {
+   "id": "pos:proofs/oeis-a047788.lean",
+   "path": "proofs/oeis-a047788.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8859
+  },
+  {
+   "id": "pos:proofs/oeis-a055187.lean",
+   "path": "proofs/oeis-a055187.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7561
+  },
+  {
+   "id": "pos:proofs/oeis-a055246.lean",
+   "path": "proofs/oeis-a055246.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5039
+  },
+  {
+   "id": "pos:proofs/oeis-a059133.lean",
+   "path": "proofs/oeis-a059133.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4503
+  },
+  {
+   "id": "pos:proofs/oeis-a062964.R2.H1.lean",
+   "path": "proofs/oeis-a062964.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5381
+  },
+  {
+   "id": "pos:proofs/oeis-a073227.R1.H1.lean",
+   "path": "proofs/oeis-a073227.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6200
+  },
+  {
+   "id": "pos:proofs/oeis-a085588.lean",
+   "path": "proofs/oeis-a085588.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11951
+  },
+  {
+   "id": "pos:proofs/oeis-a085758.R1.H1.lean",
+   "path": "proofs/oeis-a085758.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3848
+  },
+  {
+   "id": "pos:proofs/oeis-a090524.lean",
+   "path": "proofs/oeis-a090524.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3077
+  },
+  {
+   "id": "pos:proofs/oeis-a092938.R1.H2.R1.H1.lean",
+   "path": "proofs/oeis-a092938.R1.H2.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 26587
+  },
+  {
+   "id": "pos:proofs/oeis-a106639.lean",
+   "path": "proofs/oeis-a106639.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7013
+  },
+  {
+   "id": "pos:proofs/oeis-a117414.lean",
+   "path": "proofs/oeis-a117414.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6793
+  },
+  {
+   "id": "pos:proofs/oeis-a118740.lean",
+   "path": "proofs/oeis-a118740.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5443
+  },
+  {
+   "id": "pos:proofs/oeis-a121782.lean",
+   "path": "proofs/oeis-a121782.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4826
+  },
+  {
+   "id": "pos:proofs/oeis-a124791.lean",
+   "path": "proofs/oeis-a124791.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5630
+  },
+  {
+   "id": "pos:proofs/oeis-a125312.lean",
+   "path": "proofs/oeis-a125312.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12301
+  },
+  {
+   "id": "pos:proofs/oeis-a140103.lean",
+   "path": "proofs/oeis-a140103.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3444
+  },
+  {
+   "id": "pos:proofs/oeis-a154141.lean",
+   "path": "proofs/oeis-a154141.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9908
+  },
+  {
+   "id": "pos:proofs/oeis-a165537.lean",
+   "path": "proofs/oeis-a165537.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10448
+  },
+  {
+   "id": "pos:proofs/oeis-a177131.lean",
+   "path": "proofs/oeis-a177131.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5023
+  },
+  {
+   "id": "pos:proofs/oeis-a181279.lean",
+   "path": "proofs/oeis-a181279.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16665
+  },
+  {
+   "id": "pos:proofs/oeis-a181674.lean",
+   "path": "proofs/oeis-a181674.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6635
+  },
+  {
+   "id": "pos:proofs/oeis-a186338.lean",
+   "path": "proofs/oeis-a186338.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13085
+  },
+  {
+   "id": "pos:proofs/oeis-a188550.lean",
+   "path": "proofs/oeis-a188550.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5738
+  },
+  {
+   "id": "pos:proofs/oeis-a188821.lean",
+   "path": "proofs/oeis-a188821.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13645
+  },
+  {
+   "id": "pos:proofs/oeis-a191450.lean",
+   "path": "proofs/oeis-a191450.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4701
+  },
+  {
+   "id": "pos:proofs/oeis-a191873.lean",
+   "path": "proofs/oeis-a191873.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6149
+  },
+  {
+   "id": "pos:proofs/oeis-a198474.lean",
+   "path": "proofs/oeis-a198474.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7690
+  },
+  {
+   "id": "pos:proofs/oeis-a200002.lean",
+   "path": "proofs/oeis-a200002.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4365
+  },
+  {
+   "id": "pos:proofs/oeis-a208283.lean",
+   "path": "proofs/oeis-a208283.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 50326
+  },
+  {
+   "id": "pos:proofs/oeis-a217835.lean",
+   "path": "proofs/oeis-a217835.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7808
+  },
+  {
+   "id": "pos:proofs/oeis-a227720.lean",
+   "path": "proofs/oeis-a227720.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 15745
+  },
+  {
+   "id": "pos:proofs/oeis-a233252.lean",
+   "path": "proofs/oeis-a233252.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 15743
+  },
+  {
+   "id": "pos:proofs/oeis-a235613.R1.H1.lean",
+   "path": "proofs/oeis-a235613.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 17220
+  },
+  {
+   "id": "pos:proofs/oeis-a238580.lean",
+   "path": "proofs/oeis-a238580.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20337
+  },
+  {
+   "id": "pos:proofs/oeis-a239033.lean",
+   "path": "proofs/oeis-a239033.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 31003
+  },
+  {
+   "id": "pos:proofs/oeis-a239936.R1.H1.lean",
+   "path": "proofs/oeis-a239936.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 90565
+  },
+  {
+   "id": "pos:proofs/oeis-a240821.R2.H2.lean",
+   "path": "proofs/oeis-a240821.R2.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 22876
+  },
+  {
+   "id": "pos:proofs/oeis-a246600.R1.H2.lean",
+   "path": "proofs/oeis-a246600.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8034
+  },
+  {
+   "id": "pos:proofs/oeis-a252831.lean",
+   "path": "proofs/oeis-a252831.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9936
+  },
+  {
+   "id": "pos:proofs/oeis-a268293.lean",
+   "path": "proofs/oeis-a268293.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6621
+  },
+  {
+   "id": "pos:proofs/oeis-a270010.lean",
+   "path": "proofs/oeis-a270010.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 9056
+  },
+  {
+   "id": "pos:proofs/oeis-a270935.lean",
+   "path": "proofs/oeis-a270935.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7545
+  },
+  {
+   "id": "pos:proofs/oeis-a280399.lean",
+   "path": "proofs/oeis-a280399.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 16457
+  },
+  {
+   "id": "pos:proofs/oeis-a285515.lean",
+   "path": "proofs/oeis-a285515.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 3801
+  },
+  {
+   "id": "pos:proofs/oeis-a287131.lean",
+   "path": "proofs/oeis-a287131.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 22799
+  },
+  {
+   "id": "pos:proofs/oeis-a289740.R1.H2.lean",
+   "path": "proofs/oeis-a289740.R1.H2.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12332
+  },
+  {
+   "id": "pos:proofs/oeis-a303363.R1.H1.lean",
+   "path": "proofs/oeis-a303363.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13069
+  },
+  {
+   "id": "pos:proofs/oeis-a313639.lean",
+   "path": "proofs/oeis-a313639.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 56237
+  },
+  {
+   "id": "pos:proofs/oeis-a321482.lean",
+   "path": "proofs/oeis-a321482.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7827
+  },
+  {
+   "id": "pos:proofs/oeis-a329389.lean",
+   "path": "proofs/oeis-a329389.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8477
+  },
+  {
+   "id": "pos:proofs/oeis-a330266.lean",
+   "path": "proofs/oeis-a330266.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10135
+  },
+  {
+   "id": "pos:proofs/oeis-a331377.lean",
+   "path": "proofs/oeis-a331377.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5147
+  },
+  {
+   "id": "pos:proofs/oeis-a333562.lean",
+   "path": "proofs/oeis-a333562.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8426
+  },
+  {
+   "id": "pos:proofs/oeis-a343460.R1.H1.lean",
+   "path": "proofs/oeis-a343460.R1.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10381
+  },
+  {
+   "id": "pos:proofs/oeis-a346387.lean",
+   "path": "proofs/oeis-a346387.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 23240
+  },
+  {
+   "id": "pos:proofs/oeis-a348339.lean",
+   "path": "proofs/oeis-a348339.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 24995
+  },
+  {
+   "id": "pos:proofs/oeis-a351657.lean",
+   "path": "proofs/oeis-a351657.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 24843
+  },
+  {
+   "id": "pos:proofs/oeis-a356446.lean",
+   "path": "proofs/oeis-a356446.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 60900
+  },
+  {
+   "id": "pos:proofs/oeis-a361713.lean",
+   "path": "proofs/oeis-a361713.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20656
+  },
+  {
+   "id": "pos:proofs/oeis-a362725.lean",
+   "path": "proofs/oeis-a362725.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 33062
+  },
+  {
+   "id": "pos:proofs/oeis-a363793.lean",
+   "path": "proofs/oeis-a363793.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 18392
+  },
+  {
+   "id": "pos:proofs/oeis-a364648.lean",
+   "path": "proofs/oeis-a364648.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 40087
+  },
+  {
+   "id": "pos:proofs/oeis-a365028.lean",
+   "path": "proofs/oeis-a365028.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 24244
+  },
+  {
+   "id": "pos:proofs/oeis-a365397.lean",
+   "path": "proofs/oeis-a365397.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11814
+  },
+  {
+   "id": "pos:proofs/oeis-a367342.lean",
+   "path": "proofs/oeis-a367342.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7189
+  },
+  {
+   "id": "pos:proofs/oeis-a369096.lean",
+   "path": "proofs/oeis-a369096.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8869
+  },
+  {
+   "id": "pos:proofs/oeis-a369378.lean",
+   "path": "proofs/oeis-a369378.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4513
+  },
+  {
+   "id": "pos:proofs/oeis-a369871.lean",
+   "path": "proofs/oeis-a369871.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 27432
+  },
+  {
+   "id": "pos:proofs/oeis-a372060.lean",
+   "path": "proofs/oeis-a372060.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5931
+  },
+  {
+   "id": "pos:proofs/oeis-a382316.lean",
+   "path": "proofs/oeis-a382316.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5506
+  },
+  {
+   "id": "pos:proofs/oeis-a391959.lean",
+   "path": "proofs/oeis-a391959.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5046
+  },
+  {
+   "id": "pos:proofs/oeis-a401249.lean",
+   "path": "proofs/oeis-a401249.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 4673
+  },
+  {
+   "id": "pos:proofs/oeis-a401377.lean",
+   "path": "proofs/oeis-a401377.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 10072
+  },
+  {
+   "id": "pos:proofs/opg-odd-incongruent-covering-systems.R1.H2.R2.H1.lean",
+   "path": "proofs/opg-odd-incongruent-covering-systems.R1.H2.R2.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 53827
+  },
+  {
+   "id": "pos:proofs/opg-partitioning-the-projective-plane.lean",
+   "path": "proofs/opg-partitioning-the-projective-plane.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 36187
+  },
+  {
+   "id": "pos:proofs/tarski-finite-basis-semigroups.lean",
+   "path": "proofs/tarski-finite-basis-semigroups.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 92794
+  },
+  {
+   "id": "pos:proofs/wp-1-3-2-3-conjecture.R3.H1.lean",
+   "path": "proofs/wp-1-3-2-3-conjecture.R3.H1.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 22264
+  },
+  {
+   "id": "pos:proofs/wp-lucas-wieferich-prime.lean",
+   "path": "proofs/wp-lucas-wieferich-prime.lean",
+   "official": "accepted",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 6531
+  },
+  {
+   "id": "neg:#211156",
+   "path": "proofs/oeis-a393032.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 173534,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47665496905)"
+  },
+  {
+   "id": "neg:#172964",
+   "path": "proofs/oeis-a084199.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3362,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46725109661)"
+  },
+  {
+   "id": "neg:#173033",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H2.R2.H2.R3.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 7817,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46727058613)"
+  },
+  {
+   "id": "neg:#173086",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R3.H1.R3.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 12429,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46727401632)"
+  },
+  {
+   "id": "neg:#173152",
+   "path": "proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 23184,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46728330670)"
+  },
+  {
+   "id": "neg:#173224",
+   "path": "proofs/mo-219217.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4920,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46729608968)"
+  },
+  {
+   "id": "neg:#205367",
+   "path": "proofs/mo-132182.R1.H2.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5645,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47626347211)"
+  },
+  {
+   "id": "neg:#204524",
+   "path": "proofs/EulerBrick.cuboidThree.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 15005,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47620108481)"
+  },
+  {
+   "id": "neg:#204399",
+   "path": "proofs/Erdos654.erdos_654.variants.erdos_pach.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 18340,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47618329525)"
+  },
+  {
+   "id": "neg:#203846",
+   "path": "proofs/mo-422484.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 10326,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47612245495)"
+  },
+  {
+   "id": "neg:#203840",
+   "path": "proofs/mo-130667.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 47166,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47611962237)"
+  },
+  {
+   "id": "neg:#167350",
+   "path": "proofs/arxiv-2605.20131.R1.H3.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 73366,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46695427479#pr-167350-ce9bd4547cc4)"
+  },
+  {
+   "id": "neg:#169297",
+   "path": "proofs/arxiv-2503.08406.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6945,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46695427479#pr-169297-ce542009ccd8)"
+  },
+  {
+   "id": "neg:#174872",
+   "path": "proofs/RiemannZetaMoments.moment_isEquiv-83.R1.H1.R1.H2.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 24513,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46760577462)"
+  },
+  {
+   "id": "neg:#152431",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R2.H2.R3.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 13887,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46414017041)"
+  },
+  {
+   "id": "neg:#149912",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R1.H1.R2.H2.R2.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 14361,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46413804714)"
+  },
+  {
+   "id": "neg:#193414",
+   "path": "proofs/Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound.R2.H2.R2.H2.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 58508,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/47412272739)"
+  },
+  {
+   "id": "neg:#168604",
+   "path": "proofs/oeis-a393317.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "checker printed no verdict (exit Some(0))",
+   "elapsed_ms": 259286,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46681476106#pr-168604-2d15447720a2)"
+  },
+  {
+   "id": "neg:#28163",
+   "path": "proofs/oeis-a269677.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5927,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46152442430)"
+  },
+  {
+   "id": "neg:#127691",
+   "path": "proofs/opg-minimal-graphs-with-a-prescribed-number-of-spanning-trees.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3488,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46781003959)"
+  },
+  {
+   "id": "neg:#130357",
+   "path": "proofs/oeis-a194443.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6043,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46803458429)"
+  },
+  {
+   "id": "neg:#150111",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R1.H1.R2.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 12071,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46413511887)"
+  },
+  {
+   "id": "neg:#75622",
+   "path": "proofs/oeis-a019450.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6990,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46786181892)"
+  },
+  {
+   "id": "neg:#57737",
+   "path": "proofs/oeis-a277506.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 8154,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46523447540#pr-57737-f0dc9a8246f9)"
+  },
+  {
+   "id": "neg:#179791",
+   "path": "proofs/oeis-a276798.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 9926,
+   "official_reason": "**Batch #179791**: 1 files, none merged.\n\n| File | Verdict | Reason |\n|---|---|---|\n| `proofs/oeis-a276798.lean` | rejected | does not compile  |\n"
+  },
+  {
+   "id": "neg:#132396",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R3.H1.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 12634,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46807533279)"
+  },
+  {
+   "id": "neg:#132477",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R1.H3.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 8553,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46807234583)"
+  },
+  {
+   "id": "neg:#132453",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R3.H3.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 13106,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46807003969)"
+  },
+  {
+   "id": "neg:#132424",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R3.H2.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 13607,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46806752478)"
+  },
+  {
+   "id": "neg:#83408",
+   "path": "proofs/oeis-a007757.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4583,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46804332215)"
+  },
+  {
+   "id": "neg:#176902",
+   "path": "proofs/oeis-a213340.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 5031,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46788448900)"
+  },
+  {
+   "id": "neg:#172299",
+   "path": "proofs/Erdos101.erdos_101.R3.H2.R2.H2.R2.H2.R3.H3.R1.H2.R1.H2.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 10681,
+   "official_reason": "**Batch #172299**: 1 files, none merged.\n\n| File | Verdict | Reason |\n|---|---|---|\n| `proofs/Erdos101.erdos_101.R3.H2.R2.H2.R2.H2.R3.H3.R1.H2.R1.H2.R1.H1.lean` | rejected | does not compile  |\n"
+  },
+  {
+   "id": "neg:#175735",
+   "path": "proofs/mo-392789.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 7298,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46774107087)"
+  },
+  {
+   "id": "neg:#173221",
+   "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.R1.H2.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 175848,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#173287",
+   "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 227936,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#173292",
+   "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H3.R1.H4.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "checker printed no verdict (exit Some(0))",
+   "elapsed_ms": 53252,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#173297",
+   "path": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "checker printed no verdict (exit Some(0))",
+   "elapsed_ms": 84546,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#173308",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R3.H2.R1.H4.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 15520,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#173315",
+   "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R2.H2.R4.H2.R2.H2.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 17936,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#173321",
+   "path": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H2.R1.H1.R1.H2.R3.H2.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 20764,
+   "official_reason": "Closing: this adapts a proof of an identical statement from another reduction tree, but the proof depends on definitions/lemmas of that tree that are not imported here, so it does not compile. Sorry for the noise."
+  },
+  {
+   "id": "neg:#18378",
+   "path": "proofs/Green65.green_65.variants.prime_minus_one.R1.H2.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 42371,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46228404494#pr-18378-5754e3f86411)"
+  },
+  {
+   "id": "neg:#83701",
+   "path": "proofs/oeis-a236691.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "import or environment failure (not the file's fault)",
+   "elapsed_ms": 21298,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or, if you will not fix it, please close it: every open pull request costs GitHub work on every merge, for everyone. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46681476106#pr-83701-00628d0129b6)"
+  },
+  {
+   "id": "neg:#364",
+   "path": "proofs/Algebra.exists_quadraticAlgebra_of_isQuadraticExtension.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20291,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/45906938012)"
+  },
+  {
+   "id": "neg:#32904",
+   "path": "proofs/oeis-a185089.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 7601,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46156359126)"
+  },
+  {
+   "id": "neg:#70851",
+   "path": "proofs/OeisA238585.conjecture_5.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "checker printed no verdict (exit Some(0))",
+   "elapsed_ms": 95459,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46237322767)"
+  },
+  {
+   "id": "neg:#104855",
+   "path": "proofs/mo-474936.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 30040,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46556635962#pr-104855-8b969ed28695)"
+  },
+  {
+   "id": "neg:#77220",
+   "path": "proofs/oeis-a364366.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 28808,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46556635962#pr-77220-3a8ceafb7a88)"
+  },
+  {
+   "id": "neg:#33066",
+   "path": "proofs/oeis-a027171.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 20409,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46190089566)"
+  },
+  {
+   "id": "neg:#82432",
+   "path": "proofs/mo-275035.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3441,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46259404111)"
+  },
+  {
+   "id": "neg:#28988",
+   "path": "proofs/Mathoverflow339137.mathoverflow_339137.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 15612,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46143292929)"
+  },
+  {
+   "id": "neg:#157057",
+   "path": "proofs/oeis-a079322.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5778,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46436574753)"
+  },
+  {
+   "id": "neg:#158619",
+   "path": "proofs/oeis-a048669.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4404,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46467433852)"
+  },
+  {
+   "id": "neg:#151380",
+   "path": "proofs/oeis-a387184.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5866,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46455678255)"
+  },
+  {
+   "id": "neg:#122161",
+   "path": "proofs/Erdos848.erdos_848.R2.H2.R1.H1.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "import or environment failure (not the file's fault)",
+   "elapsed_ms": 614370,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46396404299)"
+  },
+  {
+   "id": "neg:#85106",
+   "path": "proofs/oeis-a362406.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 14394,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46310050902#pr-85106-2d9942660114)"
+  },
+  {
+   "id": "neg:#30161",
+   "path": "proofs/DescartesNumber.descartes_non_example_factor_gt_ten_pow_twelve.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 244462,
+   "official_reason": ""
+  },
+  {
+   "id": "neg:#27772",
+   "path": "proofs/oeis-a285835.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6639,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46222337579)"
+  },
+  {
+   "id": "neg:#27755",
+   "path": "proofs/oeis-a290528.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 8392,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46222426158)"
+  },
+  {
+   "id": "neg:#27365",
+   "path": "proofs/oeis-a285542.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 8627,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46225482579)"
+  },
+  {
+   "id": "neg:#27261",
+   "path": "proofs/oeis-a282800.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4410,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46176270977)"
+  },
+  {
+   "id": "neg:#27031",
+   "path": "proofs/oeis-a280607.lean",
+   "official": "rejected",
+   "leanfast": "fault",
+   "reason": "import or environment failure (not the file's fault)",
+   "elapsed_ms": 12422,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46222008454)"
+  },
+  {
+   "id": "neg:#26822",
+   "path": "proofs/oeis-a270086.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6335,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46221139604#pr-26822-499d7f7e3ddf)"
+  },
+  {
+   "id": "neg:#147341",
+   "path": "proofs/oeis-a272459.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 11163,
+   "official_reason": ""
+  },
+  {
+   "id": "neg:#147702",
+   "path": "proofs/oeis-a328987.lean",
+   "official": "rejected",
+   "leanfast": "accepted",
+   "reason": "compiles",
+   "elapsed_ms": 8517,
+   "official_reason": ""
+  },
+  {
+   "id": "neg:#23126",
+   "path": "proofs/oeis-a081200.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5827,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46126015048#pr-23126-7d0f9e1c8ec2)"
+  },
+  {
+   "id": "neg:#23121",
+   "path": "proofs/oeis-a081199.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5493,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46221139604#pr-23121-dc4d0eb43306)"
+  },
+  {
+   "id": "neg:#112115",
+   "path": "proofs/mo-283336.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3777,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46394409106)"
+  },
+  {
+   "id": "neg:#20717",
+   "path": "proofs/oeis-a268965.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4475,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/GuillaumeBAUD-coder/open-math-agents/actions/runs/46111493115)"
+  },
+  {
+   "id": "neg:#106720",
+   "path": "proofs/mo-76969.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3880,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46376436606)"
+  },
+  {
+   "id": "neg:#106163",
+   "path": "proofs/mo-75404.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5217,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46363534950)"
+  },
+  {
+   "id": "neg:#84682",
+   "path": "proofs/mo-377204.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 7233,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46269996594)"
+  },
+  {
+   "id": "neg:#82855",
+   "path": "proofs/mo-261348.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6124,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46260312691)"
+  },
+  {
+   "id": "neg:#117042",
+   "path": "proofs/mo-258712.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3203,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46306187943)"
+  },
+  {
+   "id": "neg:#83637",
+   "path": "proofs/mo-351148.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 5192,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46264926027)"
+  },
+  {
+   "id": "neg:#92407",
+   "path": "proofs/mo-342982.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3361,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46268186643)"
+  },
+  {
+   "id": "neg:#81520",
+   "path": "proofs/mo-250714.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4639,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46258690805)"
+  },
+  {
+   "id": "neg:#81251",
+   "path": "proofs/mo-491333.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 3882,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46257458192)"
+  },
+  {
+   "id": "neg:#84210",
+   "path": "proofs/mo-245085.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4486,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46263319255)"
+  },
+  {
+   "id": "neg:#75765",
+   "path": "proofs/mo-481268.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 6754,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46249238168)"
+  },
+  {
+   "id": "neg:#79311",
+   "path": "proofs/mo-477061.lean",
+   "official": "rejected",
+   "leanfast": "rejected",
+   "reason": "Lean error",
+   "elapsed_ms": 4942,
+   "official_reason": "**REJECTED**: does not compile. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/runs/46270480433)"
+  }
+ ]
+}
