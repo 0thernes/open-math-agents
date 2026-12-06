@@ -44,6 +44,8 @@ test("paper links: arXiv first, then the DOI, then the URL", () => {
   assert.equal(paperUrl({ title: "t", authors: [], doi: "10.1/x" }), "https://doi.org/10.1/x");
   assert.equal(paperUrl({ title: "t", authors: [], url: "https://example.org/p" }), "https://example.org/p");
   assert.equal(paperUrl({ title: "t", authors: [] }), null);
+  assert.equal(paperUrl({ title: "t", authors: [], url: "javascript:alert(1)" }), null);  // never an href but https
+  assert.deepEqual(paperLinks({ title: "t", authors: [], url: "http://example.org/p" }), []);
   assert.deepEqual(paperLinks(RAW.paper).map((l) => l.label), ["arXiv:2501.01234", "doi:10.1000/xyz123"]);
 });
 

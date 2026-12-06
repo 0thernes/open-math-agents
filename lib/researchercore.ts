@@ -31,11 +31,14 @@ export type SolvedRecord = {
 /** GitHub logins compare without case. */
 export const sameLogin = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 
+/** The given URL, only as an https link (tools/researcher_check.py requires it; checked again where it becomes an href). */
+const httpsUrl = (u: string | undefined) => (typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u) ? u : null);
+
 /** The paper's link: arXiv first, then the DOI, then the given URL. */
 export function paperUrl(p: Paper): string | null {
   if (p.arxiv) return `https://arxiv.org/abs/${p.arxiv}`;
   if (p.doi) return `https://doi.org/${p.doi}`;
-  return p.url ?? null;
+  return httpsUrl(p.url);
 }
 
 /** Every identifier of the paper, as short labels with links: arXiv, DOI, then the URL when it is another page. */
@@ -43,7 +46,8 @@ export function paperLinks(p: Paper): { label: string; url: string }[] {
   const out: { label: string; url: string }[] = [];
   if (p.arxiv) out.push({ label: `arXiv:${p.arxiv}`, url: `https://arxiv.org/abs/${p.arxiv}` });
   if (p.doi) out.push({ label: `doi:${p.doi}`, url: `https://doi.org/${p.doi}` });
-  if (p.url && !out.some((x) => x.url === p.url)) out.push({ label: "link", url: p.url });
+  const url = httpsUrl(p.url);
+  if (url && !out.some((x) => x.url === url)) out.push({ label: "link", url });
   return out;
 }
 

@@ -126,7 +126,7 @@ const RESEARCHER = researcherEntries();
   }
 }
 function paperUrl(p) {
-  return p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.doi ? `https://doi.org/${p.doi}` : p.url ?? null;
+  return p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.doi ? `https://doi.org/${p.doi}` : typeof p.url === "string" && /^https:\/\/[^\s"<>]+$/.test(p.url) ? p.url : null;
 }
 function researcherEntries() {
   const dir = path.join(ROOT, "content", "researcher");
