@@ -69,6 +69,11 @@ def head_verdict(n, sha, runs, comments):
     return "unchecked_head", "head commit: " + (", ".join(got) or "no run"), None
 
 
+# Since 6 Dec 22:18 UTC the server applies check.sh's shortest-proof rule, theorem guard and axiom audit, so these
+# rejections are compared too; the rest (lint, PR shape, filing order) stay CI-only and are skipped.
+PARITY = ("already proved", "already on main", "shorter proof", "guard", "axiom")
+
+
 def non_lean(reason):
     """The NON_LEAN wording a rejection reason contains, or None (Lean's own: does not compile, errors, timeout)."""
     return next((w for w in NON_LEAN if w in (reason or "").lower()), None)
@@ -113,7 +118,7 @@ while len(neg) < N_NEG and page <= 5:
                 why = "no comment for the head run; " + ("the compile step ran" if ran else "rejected before compiling")
             if label == "unchecked_head":
                 unchecked.append({"id": f"neg:#{n}", "head": sha, "official": label, "why": why}); continue
-            if label == "rejected" and non_lean(why):
+            if label == "rejected" and non_lean(why) and non_lean(why) not in PARITY:
                 skipped.append({"id": f"neg:#{n}", "head": sha, "non_lean": non_lean(why), "why": why}); continue
             c = gh(f"repos/{REPO}/contents/{lean[0]['filename']}?ref={sha}")
             import base64
@@ -151,7 +156,9 @@ for i in range(0, len(files), 50):
             if r and r["id"] in left:
                 left.discard(r["id"])
                 seen[r["id"]] = {"verdict": r.get("verdict"), "reason": str(r.get("reason"))[:300],
-                                 "elapsed_ms": r.get("elapsed_ms"), "log": str(r.get("log") or "")[-700:]}
+                                 "elapsed_ms": r.get("elapsed_ms"), "log": str(r.get("log") or "")[-700:],
+                                 # check.sh parity fields (server side since 6 Dec 22:18 UTC): which checks ran and their outcome.
+                                 **{k: r[k] for k in ("checks", "parity", "env_pinned") if k in r}}
         if done:
             break
     for x in left:
@@ -164,6 +171,7 @@ for f in files:
     s = seen.get(f["id"], {"verdict": None})
     rows.append({"id": f["id"], "path": f["path"], "official": f["official"], "leanfast": s.get("verdict"),
                  "reason": s.get("reason"), "elapsed_ms": s.get("elapsed_ms"),
+                 **{k: s[k] for k in ("checks", "parity", "env_pinned") if k in s},
                  **({"official_reason": f["official_reason"]} if f["official"] == "rejected" else {}),
                  **({"log": s.get("log")} if (f["official"], s.get("verdict")) in (("accepted", "rejected"), ("rejected", "accepted")) else {})})
 m = {}
@@ -176,6 +184,8 @@ out["false_rejects"] = [r for r in pos if r["leanfast"] == "rejected"]
 out["false_reject_rate"] = round(len(out["false_rejects"]) / max(1, len(pos)), 4)
 out["positive_faults"] = [{"id": r["id"], "reason": r["reason"]} for r in pos if r["leanfast"] not in ("accepted", "rejected")][:40]
 out["negatives_accepted"] = [r for r in rows if r["official"] == "rejected" and r["leanfast"] == "accepted"]
+out["parity_fields_seen"] = sum(1 for r in rows if "parity" in r or "checks" in r)
+out["env_pinned"] = sorted({str(r["env_pinned"]) for r in rows if "env_pinned" in r})
 out["negatives_rejected"] = sum(1 for r in rows if r["official"] == "rejected" and r["leanfast"] == "rejected")
 t = sorted(r["elapsed_ms"] for r in rows if isinstance(r.get("elapsed_ms"), (int, float)))
 if t:
