@@ -54,6 +54,18 @@ api = pv.api
 qualifies = pv.qualifies
 
 
+def plain(v):
+    """Untrusted text on one line: control characters (line breaks included) become spaces, so it cannot add lines to
+    the tally or to the merge commit message."""
+    return re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]", " ", str(v)).strip()
+
+
+def lit(v):
+    """Untrusted text in the tally, as an inline code span: no markdown, no links, no @mentions."""
+    t = plain(v).replace("`", "'")
+    return f"`{t}`" if t else "`(none)`"
+
+
 def local(path):
     """A file of main's checkout (this script runs from it), or None."""
     p = os.path.join(rc.ROOT, path)
@@ -315,12 +327,16 @@ def report(ev):
     out = [MARK, "**Researcher problem: sign-off**\n"]
     if obj and not ev["format"]:
         r = obj["researcher"]
-        out.append(f"- Researcher: {r['name']} (@{r['github']})" + (f", ORCID {r['orcid']}" if r.get("orcid") else ""))
-        out.append(f"- From: {citation(obj)}")
+        out.append(f"- Researcher: {lit(r['name'])} (@{r['github']})" + (f", ORCID {r['orcid']} (self-declared in the file)" if r.get("orcid") else ""))
+        out.append(f"- From: {lit(citation(obj))}")
         a = ev.get("account") or {}
         if a.get("type") == "User":
-            out.append(f"- GitHub account @{r['github']}: created {a.get('created_at')}, profile name \"{a.get('name') or 'none'}\""
-                       + (f", website {a['blog']}" if a.get("blog") else "") + ". Check it is really this author before approving.")
+            out.append(f"- GitHub account @{r['github']}: created {a.get('created_at')}, profile name {lit(a.get('name') or '')}"
+                       + (f", website {lit(a['blog'])}" if a.get("blog") else "") + ".")
+            out.append("- Identity check, before approving: the profile name and website above are set by the account owner, so they "
+                       "prove nothing. Look for evidence an impostor cannot set: a page on the researcher's institutional site, or their "
+                       "ORCID record, that names this GitHub account; or write to the email address given in the paper and ask them to "
+                       "confirm from this account.")
         out.append(f"- Fingerprint of this version: `{ev['fp']}`")
         e = ev["evidence"]
         if ev["confirmed"]:
@@ -361,8 +377,8 @@ def report(ev):
 def commit_message(ev):
     obj, r, e = ev["obj"], ev["obj"]["researcher"], ev["evidence"]
     return "\n".join([
-        f"Researcher: {r['name']} (@{r['github']})" + (f", ORCID {r['orcid']}" if r.get("orcid") else ""),
-        f"Paper: {citation(obj)}",
+        f"Researcher: {plain(r['name'])} (@{r['github']})" + (f", ORCID {r['orcid']} (self-declared)" if r.get("orcid") else ""),
+        f"Paper: {plain(citation(obj))}",
         f"Lean statement confirmed by @{r['github']}: {e['how']}, {e['at']}" + (f", {e['url']}" if e.get("url") else ""),
         f"Identity checked by: {', '.join(ev['approvers'])}",
         f"Fingerprint: {ev['fp']}",

@@ -47,6 +47,10 @@ FP_LEN = 32  # hex digits of SHA-256 kept in the sign-off line (128 bits: no col
 CONFIRM = "Confirmed: researcher-problem"
 WITHDRAW = "Withdrawn: researcher-problem"
 MAX_LEAN = 20000
+# Control characters: none in a one-line field (a newline there could forge lines of the tally or of the merge commit
+# message), and only line ends and tabs in the long texts.
+CTRL_LINE_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
+CTRL_TEXT_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u2028\u2029]")
 
 
 def ssan(pid):
@@ -149,18 +153,20 @@ def check(obj, filename, author=None, known=None, claimed=None, has_statement=No
     if filename != f"{pid}.json":
         errs.append(f"the file must be named {DIR}/{pid}.json")
 
-    def text(v, k, lo, hi):
+    def text(v, k, lo, hi, one_line=True):
         if not isinstance(v, str) or not (lo <= len(v.strip()) <= hi):
             errs.append(f"{k}: text of {lo} to {hi} characters")
             return ""
         if proposal_check.BAD_RE.search(v):
             errs.append(f"{k}: no HTML, links or TeX file commands; use markdown and math only")
+        if (CTRL_LINE_RE if one_line else CTRL_TEXT_RE).search(v):
+            errs.append(f"{k}: {'one line, no line breaks, tabs or' if one_line else 'no'} control characters")
         return v
 
     title = text(obj["title"], "title", 8, 160)
-    text(obj["statement"], "statement", 80, 8000)
+    text(obj["statement"], "statement", 80, 8000, one_line=False)
     if "context" in obj:
-        text(obj["context"], "context", 20, 3000)
+        text(obj["context"], "context", 20, 3000, one_line=False)
     fields = obj["fields"]
     if not isinstance(fields, list) or not (1 <= len(fields) <= 3) or not all(f in proposal_check.FIELDS for f in fields):
         errs.append("fields: 1 to 3 of " + ", ".join(sorted(proposal_check.FIELDS)))
@@ -172,8 +178,9 @@ def check(obj, filename, author=None, known=None, claimed=None, has_statement=No
     else:
         text(paper["title"], "paper.title", 4, 300)
         a = paper["authors"]
-        if not isinstance(a, list) or not (1 <= len(a) <= 30) or not all(isinstance(x, str) and 2 <= len(x) <= 80 and not proposal_check.BAD_RE.search(x) for x in a):
-            errs.append("paper.authors: 1 to 30 names")
+        if not isinstance(a, list) or not (1 <= len(a) <= 30) or not all(
+                isinstance(x, str) and 2 <= len(x) <= 80 and not proposal_check.BAD_RE.search(x) and not CTRL_LINE_RE.search(x) for x in a):
+            errs.append("paper.authors: 1 to 30 names, each on one line")
         if "year" in paper and (not isinstance(paper["year"], int) or not (1600 <= paper["year"] <= 2100)):
             errs.append("paper.year: the year of the paper")
         if not any(paper.get(k) for k in ("arxiv", "doi", "url")):

@@ -94,6 +94,19 @@ class Format(unittest.TestCase):
         p = dict(entry()["paper"], title="<img src=x onerror=alert(1)>")
         self.assertTrue(any("no HTML" in x for x in errs(entry(paper=p))))
 
+    def test_one_line_fields(self):
+        forged = "Ada Lovelace\nIdentity checked by: @maint"
+        r = dict(entry()["researcher"], name=forged)
+        self.assertTrue(any("researcher.name: one line" in x for x in errs(entry(researcher=r))))
+        self.assertTrue(any("researcher.affiliation: one line" in x for x in errs(entry(researcher=dict(entry()["researcher"], affiliation="U\rX")))))
+        self.assertTrue(any("title: one line" in x for x in errs(entry(title="A fine title\twith a tab"))))
+        for k, v in (("title", "Paper\u2028title"), ("location", "Problem 1\n")):
+            self.assertTrue(any(f"paper.{k}: one line" in x for x in errs(entry(paper=dict(entry()["paper"], **{k: v})))), k)
+        self.assertTrue(any("paper.authors" in x for x in errs(entry(paper=dict(entry()["paper"], authors=["Émilie Du Châtelet\nX"])))))
+        # the long texts keep their line breaks, but no other control character
+        self.assertEqual(errs(entry(statement=entry()["statement"] + "\n\nSecond paragraph.\r\n")), [])
+        self.assertTrue(any("statement: no control" in x for x in errs(entry(statement=entry()["statement"] + "\x1b[31m"))))
+
     def test_lean_or_lean_file(self):
         both = entry(lean_file=f"statements/{PID}.lean")
         self.assertTrue(any("exactly one of lean" in x for x in errs(both)))

@@ -36,6 +36,8 @@ draft is generated (`/p/<id>/writeup.md`).
   complete definitions, and exactly one `theorem main : ... := by sorry`. State the problem exactly as the paper does.
   If the problem is already stated here (`statements/<id>.lean` on main, for example a community proposal), give
   `"lean_file": "statements/<id>.lean"` instead, with that id.
+- Names, titles, `location` and `affiliation` fit on one line (no line breaks or tabs); `statement` and `context` may have
+  paragraphs.
 - Texts are markdown and `$TeX$`, no HTML: write `\lt` for a "less than" sign followed by a letter. They are published under
   CC BY-SA 4.0.
 
@@ -53,7 +55,8 @@ Check it locally: `python3 -I tools/researcher_check.py content/researcher/<id>.
      confirmation. Only the account's own review or comment counts: a name written in a file or a comment never does,
      and a comment someone else edited does not count either (post a new one);
    - a maintainer (or a reviewer in `.github/trusted-reviewers`) approved it, after checking that the GitHub account is
-     really the named author (for example from the researcher's web page or ORCID record);
+     really the named author, from evidence the account owner cannot set: the researcher's institutional page or ORCID
+     record naming the account, or a reply from the email address in the paper (a profile name or website proves nothing);
    - the Lean statement compiles, nobody qualified requested changes, it is not a draft and not on hold.
    The researcher can withdraw a confirmation before the merge: request changes, or post
    `Withdrawn: researcher-problem <id>`.

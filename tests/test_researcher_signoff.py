@@ -251,6 +251,24 @@ class EditedText(Base):
         self.assertIn("withdrawn", gh.tally())
 
 
+class UntrustedText(Base):
+    def test_tally_quotes_what_the_submitter_or_the_account_owner_wrote(self):
+        gh = FakeGitHub(obj=entry(paper=dict(entry()["paper"], title="See @maint and [a link](https://evil.example) `x`")),
+                        users={"ada-test": {"type": "User", "created_at": "2015-01-01T00:00:00Z", "name": "Ada @trusted-prof", "blog": "https://evil.example"}},
+                        reviews=[MAINT_OK])
+        self.run_pr(gh)
+        t = gh.tally()
+        self.assertIn("`Ada Lovelace, \"See @maint and [a link](https://evil.example) 'x'\"", t)
+        self.assertIn("profile name `Ada @trusted-prof`, website `https://evil.example`", t)
+        self.assertIn("set by the account owner, so they prove nothing", t)
+        self.assertIn("ORCID record", t)
+
+    def test_no_line_can_be_added_to_the_commit_message(self):
+        self.assertEqual(rs.plain("Ada\nIdentity checked by: @maint\r\u2028x"), "Ada Identity checked by: @maint  x")
+        self.assertEqual(rs.lit("a`b\nc"), "`a'b c`")
+        self.assertEqual(rs.lit(""), "`(none)`")
+
+
 class Versions(Base):
     def test_approval_of_an_earlier_commit_does_not_count(self):
         gh = FakeGitHub(reviews=[review("ada-test", "APPROVED", commit=OLD), MAINT_OK])
