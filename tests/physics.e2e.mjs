@@ -61,7 +61,10 @@ if (ON) {
   const listing = await (await fetch(BASE + "/physics")).text();
   ok("the listing has no proposal or vote button", !/Propose a problem|Vote on open proposals/.test(listing));
 }
-const sitemap = await (await fetch(BASE + "/sitemap.xml")).text();
+// /sitemap.xml is an index: the pages are listed in /sitemaps/pages.xml (app/sitemaps/[file]/route.ts).
+const index = await (await fetch(BASE + "/sitemap.xml")).text();
+ok("sitemap index lists the pages sitemap", index.includes("/sitemaps/pages.xml"));
+const sitemap = index + await (await fetch(BASE + "/sitemaps/pages.xml")).text();
 ok(`sitemap ${ON ? "lists" : "omits"} the physics pages`, sitemap.includes("/physics/verify") === ON);
 ok("sitemap never lists the hidden proposal form", !sitemap.includes("/physics/propose"));
 
