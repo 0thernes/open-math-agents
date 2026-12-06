@@ -42,8 +42,9 @@ def norm_title(t):
     return re.sub(r"[^a-z0-9]+", "", t)
 
 
-def known_catalogue(skip_file=None):
-    """Ids and normalized titles already listed (core, extra sources, MathOverflow, accepted proposals)."""
+def known_catalogue(skip_file=None, skip_researcher=None):
+    """Ids and normalized titles already listed (core, extra sources, MathOverflow, accepted proposals, researcher
+    problems in content/researcher). skip_file / skip_researcher: the file being checked, when it is in the checkout."""
     ids, titles = set(), set()
 
     def add(i, t):
@@ -62,15 +63,16 @@ def known_catalogue(skip_file=None):
     with gzip.open(os.path.join(ROOT, "data", "extra3.json.gz"), "rt", encoding="utf-8") as f:
         for r in json.load(f)["rows"]:
             add(f"mo-{r[0]}", r[1])
-    pdir = os.path.join(ROOT, "content", "proposals")
-    if os.path.isdir(pdir):
-        for f in os.listdir(pdir):
-            if f.endswith(".json") and f != skip_file:
-                try:
-                    p = json.load(open(os.path.join(pdir, f), encoding="utf-8"))
-                    add(p.get("id", f[:-5]), p.get("title"))
-                except Exception:
-                    pass
+    for sub, skip in (("proposals", skip_file), ("researcher", skip_researcher)):
+        pdir = os.path.join(ROOT, "content", sub)
+        if os.path.isdir(pdir):
+            for f in os.listdir(pdir):
+                if f.endswith(".json") and f != skip:
+                    try:
+                        p = json.load(open(os.path.join(pdir, f), encoding="utf-8"))
+                        add(p.get("id", f[:-5]), p.get("title"))
+                    except Exception:
+                        pass
     return ids, titles
 
 

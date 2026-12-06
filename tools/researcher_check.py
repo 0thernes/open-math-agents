@@ -117,7 +117,7 @@ def researcher_files(root=ROOT, skip_file=None):
 def known_catalogue(skip_file=None, root=ROOT):
     """Ids and normalized titles already listed: the catalogue, community proposals (tools/proposal_check.py) and the
     other researcher problems (skip_file: this file's name, when it is already in the checkout)."""
-    ids, titles = proposal_check.known_catalogue()
+    ids, titles = proposal_check.known_catalogue(skip_researcher=skip_file) if root == ROOT else proposal_check.known_catalogue()
     for pid, obj in researcher_files(root, skip_file).items():
         ids.add(pid)
         n = proposal_check.norm_title(obj.get("title") or "" if isinstance(obj, dict) else "")

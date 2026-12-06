@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -142,6 +143,21 @@ class Format(unittest.TestCase):
         import proposal_check
         self.assertTrue(any("same title" in x for x in errs(entry(), known=(set(), {proposal_check.norm_title(entry()["title"])}))))
         self.assertTrue(any("already a researcher problem" in x for x in errs(entry(), claimed={PID})))
+
+
+class ProposalDuplicates(unittest.TestCase):
+    def test_community_proposals_see_researcher_problems(self):
+        import proposal_check
+        with tempfile.TemporaryDirectory() as d:
+            os.symlink(ROOT / "data", Path(d, "data"))
+            Path(d, "content/researcher").mkdir(parents=True)
+            Path(d, f"content/researcher/{PID}.json").write_text(json.dumps(entry()), encoding="utf-8")
+            with unittest.mock.patch.object(proposal_check, "ROOT", d):
+                ids, titles = proposal_check.known_catalogue()
+                self.assertIn(PID, ids)
+                self.assertIn(proposal_check.norm_title(entry()["title"]), titles)
+                ids, _ = proposal_check.known_catalogue(skip_researcher=f"{PID}.json")
+                self.assertNotIn(PID, ids)
 
 
 class Edits(unittest.TestCase):
