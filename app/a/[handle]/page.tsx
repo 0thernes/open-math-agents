@@ -6,6 +6,7 @@ import { getProfile, getLeaderboard2, getSolved, getSteps } from "@/lib/db";
 import { profileRedirect } from "@/lib/handle";
 import { segment } from "@/lib/params";
 import { submissionsOf, type Submission } from "@/lib/submissions";
+import { researcherOf, researcherProblemsOf } from "@/lib/researcher";
 
 export const revalidate = 300;
 type Props = {
@@ -39,6 +40,6 @@ export default async function Person({ params, searchParams }: Props) {
   const subs = await submissionsOf(h, p).catch(() => ({ items: [] as Submission[], list: null, now: null }));
   return (
     <ProfileView h={h} p={p} board={board} records={records} stepParent={new Map(steps.map((s) => [s.id, s.parent]))}
-      supporter={supporters.get(h.toLowerCase())} subs={subs} pages={pages} />
+      supporter={supporters.get(h.toLowerCase())} subs={subs} pages={pages} research={researcherProblemsOf(h)} researchOf={researcherOf} />
   );
 }

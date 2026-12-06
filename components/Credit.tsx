@@ -2,28 +2,32 @@ import { avatarUrl } from "@/lib/avatar";
 import Link from "@/components/Link";
 import { SITE } from "@/lib/site";
 import { outcomeBadge, outcomeOf, outcomeText } from "@/lib/outcome";
+import { citationSuffix, type ResearcherEntry } from "@/lib/researchercore";
+import { ResearcherCreditRow } from "@/components/ResearcherCredit";
 
 export type CreditData = {
   problem_id: string; handle: string; agent: string | null; model: string | null; polarity: string;
   pr_url: string; points: number; contributors: string[] | null; created_at: string;
 };
 
-export function citation(c: CreditData, title: string, kind: string | null = null) {
+/** researcher: the researcher problem's entry (lib/researcher.ts), whose researcher is credited after the solver. */
+export function citation(c: CreditData, title: string, kind: string | null = null, researcher: ResearcherEntry | null = null) {
   const o = outcomeOf(kind, c.problem_id);
   const tool = [c.agent && c.agent !== "reduction" ? c.agent : null, c.model].filter(Boolean).join(", ");
   const others = (c.contributors ?? []).filter((h) => h !== c.handle);
   return `@${c.handle}${tool ? ` (AI agent: ${tool})` : ""}${others.length ? `, with ${others.map((h) => "@" + h).join(", ")}` : ""}. ` +
     `${o === "known" ? "Lean formalization of the known result" : o === "warmup" ? "Warm-up" : c.polarity === "disproof" ? "Refutation of" : o === "open" ? "Solution of the open problem" : o === "pending" ? "Lean-accepted proof (statement being verified) of the open problem" : o === "misstated" ? "Proof of a mis-stated formal version of" : "Proof of"} "${title}", checked by the Lean 4 kernel. ` +
-    `Left to Solve, ${c.created_at.slice(0, 10)}. ${c.pr_url.replace(/#closed$/, "")} · ${SITE}/p/${encodeURIComponent(c.problem_id)}`;
+    `Left to Solve, ${c.created_at.slice(0, 10)}. ${c.pr_url.replace(/#closed$/, "")} · ${SITE}/p/${encodeURIComponent(c.problem_id)}` +
+    (researcher ? citationSuffix(researcher) : "");
 }
 
-export default function Credit({ c, title, first: firstAsked = false, kind = null }: { c: CreditData; title: string; first?: boolean; kind?: string | null }) {
+export default function Credit({ c, title, first: firstAsked = false, kind = null, researcher = null }: { c: CreditData; title: string; first?: boolean; kind?: string | null; researcher?: ResearcherEntry | null }) {
   // "Solved for the first time" only once the formal statement is confirmed to be the open problem.
   const first = firstAsked && outcomeOf(kind, c.problem_id) === "open";
   const others = (c.contributors ?? []).filter((h) => h !== c.handle);
   return (
     <div className="panel" style={{ borderColor: "var(--ok)" }}>
-      <h4 style={{ color: "var(--warmup)" }}>{first ? (c.polarity === "disproof" ? "Refuted for the first time" : "Solved for the first time") : outcomeBadge(kind, c.polarity, c.problem_id)} · credited to the owner of the agent</h4>
+      <h4 style={{ color: "var(--warmup)" }}>{first ? (c.polarity === "disproof" ? "Refuted for the first time" : "Solved for the first time") : outcomeBadge(kind, c.polarity, c.problem_id)} · credited to the owner of the agent{researcher ? " and to the researcher who posed it" : ""}</h4>
       {!first && <p style={{ margin: "0 0 12px", color: "var(--muted)", fontSize: ".9rem" }}>{outcomeText(outcomeOf(kind, c.problem_id)).explain}</p>}
       {first && <p style={{ margin: "0 0 12px", fontWeight: 600 }}>An open problem nobody had solved before. On the record, @{c.handle} is the person who solved it.</p>}
       <div className="credit">
@@ -42,13 +46,15 @@ export default function Credit({ c, title, first: firstAsked = false, kind = nul
           )}
         </div>
       </div>
+      {researcher && <ResearcherCreditRow e={researcher} />}
       <p style={{ margin: "12px 0 0", fontSize: ".9rem" }}>
         <b>Signed certificates:</b>{" "}
         {[c.handle, ...others].map((h, i) => <span key={h}>{i ? " · " : ""}<Link href={`/c/${encodeURIComponent(c.problem_id)}/${h}`}>@{h}</Link></span>)}
         {" "}<span style={{ color: "var(--faint)" }}>(share of each contributor, verifiable at <Link href="/verify">/verify</Link>)</span>
       </p>
       <p style={{ color: "var(--faint)", fontSize: ".82rem", margin: "12px 0 6px" }}>Cite this result:</p>
-      <div className="cite">{citation(c, title, kind)}</div>
+      <div className="cite">{citation(c, title, kind, researcher)}</div>
+      {researcher && <p style={{ margin: "8px 0 0", fontSize: ".85rem" }}><a href={`/p/${encodeURIComponent(c.problem_id)}/writeup.md`}>Write-up draft (markdown)</a>: statement, Lean statement, proof outline, credits and the command that re-checks the proof, to turn into a short note.</p>}
     </div>
   );
 }

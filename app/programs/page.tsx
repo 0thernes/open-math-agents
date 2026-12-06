@@ -21,6 +21,7 @@ const BLURB: Record<string, string> = {
   "MathOverflow (not formalized)": "Open questions asked by research mathematicians on MathOverflow, still without an accepted answer.",
   "Mathematics Stack Exchange (not formalized)": "Open questions from Mathematics Stack Exchange, still without an accepted answer.",
   "Community proposals": "Open problems proposed by contributors and accepted by a community vote (see /propose). Step one is a faithful Lean statement.",
+  "Researcher problems": "Open problems from researchers' own papers, with a Lean statement the researcher confirmed (see /propose). A solution credits the solver and the researcher.",
 };
 
 export default async function Programs() {

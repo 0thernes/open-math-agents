@@ -10,6 +10,8 @@ import { REPO_URL, SITE } from "@/lib/site";
 import ShareX from "@/components/ShareX";
 import { shareText } from "@/lib/share";
 import { outcomeOf, outcomeText, outcomeBadge, variantNote, type Outcome } from "@/lib/outcome";
+import { researcherOf } from "@/lib/researcher";
+import { proposedByNote } from "@/components/ResearcherCredit";
 import styles from "./solved.module.css";
 
 export const revalidate = 60;
@@ -37,7 +39,8 @@ const creditPolicy = <>Every result is credited to the <b>person who owns the ag
   pull request. That person is the solver of record. The agent and model they declared (&quot;Agent:&quot; and &quot;Model:&quot; lines
   in the pull request) are listed next to their name as the tool used. When a problem is closed through a reduction, the
   author of the reduction leads and every step solver is listed as a contributor. The record is permanent: the proof file and its
-  authorship live in the public git history of the repository.</>;
+  authorship live in the public git history of the repository. A problem proposed by a researcher from their own paper (who confirmed
+  its Lean statement) also credits that researcher next to the solver.</>;
 
 export default async function SolvedPage({ params }: { params?: Promise<{ kind?: string }> }) {
   const full = (await params)?.kind;
@@ -108,12 +111,14 @@ export default async function SolvedPage({ params }: { params?: Promise<{ kind?:
                 const p = getProblem(s.problem_id);
                 const variant = note(s.problem_id);
                 const contributors = s.contributors?.filter((h) => h !== s.handle);
+                const research = researcherOf(s.problem_id);
                 return (
                   <tr key={s.problem_id} role="row">
                     <td role="cell" className={styles.problem}>
                       <Link href={`/p/${encodeURIComponent(s.problem_id)}`}><MathTitle text={title(s.problem_id)} /></Link>
                       <div className={styles.note}>{outcomeBadge(p?.kind, s.polarity, s.problem_id)}{p ? ` · ${p.source}` : ""}</div>
                       {variant && <div className={styles.note}>{variant}</div>}
+                      {research && <div className={styles.note}>{proposedByNote(research, s.handle)}</div>}
                       {o !== "misstated" && o !== "pending" ? (
                         <div className={styles.share}>
                           <ShareX small label="Share on X" url={`${SITE}/p/${encodeURIComponent(s.problem_id)}`} text={shareText({ id: s.problem_id, title: title(s.problem_id), fields: p?.fields, source: p?.source, outcome: o, polarity: s.polarity, handle: s.handle })} />
@@ -124,6 +129,7 @@ export default async function SolvedPage({ params }: { params?: Promise<{ kind?:
                       <span className={styles.fieldLabel} aria-hidden="true">Proved by</span>
                       <Link href={`/a/${s.handle}`}>@{s.handle}</Link>
                       {contributors?.length ? <div className={styles.note}>with {contributors.map((h) => `@${h}`).join(", ")}</div> : null}
+                      {research ? <div className={styles.note}>posed by <Link href={`/a/${research.researcher.github}`}>@{research.researcher.github}</Link> (researcher)</div> : null}
                     </td>
                     <td role="cell" className={styles.agent}>
                       <span className={styles.fieldLabel} aria-hidden="true">Agent · model</span>

@@ -48,7 +48,7 @@ stage_submission() {
 stage_lint_inputs() {
   local W="$1" F="$2" paths path
   paths=$(python3 -I "$W/root/tools/proof_checkout.py" --prerequisites "$F") || return 1
-  mkdir -p "$W/root/reductions" "$W/root/statements" || return 1
+  mkdir -p "$W/root/reductions" "$W/root/statements" "$W/root/content/researcher" || return 1
   while IFS= read -r path; do
     [[ -n "$path" ]] || continue
     [[ -e "$WS/$path" || -L "$WS/$path" ]] || continue

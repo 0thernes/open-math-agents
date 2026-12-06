@@ -282,6 +282,29 @@ extra2.write_text(json.dumps({"rows": [[secondary]]}))
 lint(f"statements/{secondary}.lean", GOOD_ST.replace(SNS, "OMA.S_" + SAN(secondary)),
      True, name="statement from the secondary catalog")
 
+# ---- researcher problems (content/researcher/<id>.json): waiting for a statement, which must be the confirmed text -------
+rid = "researcher-fixture"
+R_NS = "OMA.S_" + SAN(rid)
+R_ST = GOOD_ST.replace(SNS, R_NS)
+R_SF = f"statements/{rid}.lean"
+rdir = Path(tmp, "content/researcher")
+rdir.mkdir(parents=True)
+# line ends and trailing spaces do not count (tools/researcher_check.py norm_lean, the same rule)
+(rdir / f"{rid}.json").write_text(json.dumps({"id": rid, "lean": R_ST.replace("\n", "  \r\n")}))
+lint(R_SF, R_ST, True, name="researcher problem: the confirmed statement")
+lint(R_SF, R_ST.replace("Good n", "Good (n + 1)"), False, "exactly the Lean text the researcher confirmed", "researcher problem: another statement")
+lint(R_SF, R_ST + "\n-- a comment added after the sign-off\n", False, "exactly the Lean text", "researcher problem: even a comment changes it")
+(rdir / f"{rid}.json").write_text(json.dumps({"id": rid, "lean_file": R_SF}))
+lint(R_SF, R_ST, False, "exactly the Lean text", "researcher problem: no confirmed text, no statement")
+(rdir / f"{rid}.json").write_text("{not json")
+lint(R_SF, R_ST, False, "exactly the Lean text", "researcher problem: unreadable entry, no statement")
+(rdir / f"{rid}.json").write_text(json.dumps({"id": rid, "lean": R_ST}))
+lint(f"proofs/{rid}.lean", "import Mathlib\ntheorem OMA.solution : True := trivial\n", False, "no Lean statement yet", "researcher problem: proof before its statement")
+Path(tmp, R_SF).write_text(R_ST)
+lint(f"proofs/{rid}.lean", f"import OMAStatements.S_{SAN(rid)}\n\ntheorem OMA.solution : type_of% @{R_NS}.main := by\n  exact?\n", True,
+     name="researcher problem: proof once its statement is merged")
+Path(tmp, R_SF).unlink()
+
 shutil.rmtree(tmp)
 print(f"\n{'ALL PASSED' if not failures else f'{failures} FAILED'}")
 sys.exit(1 if failures else 0)

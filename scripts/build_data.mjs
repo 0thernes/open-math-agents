@@ -106,6 +106,51 @@ let mo = e3.rows.filter((r) => !seen.has(`mo-${r[0]}`)).map(([qid, title, fields
 // A MathOverflow question whose Lean statement has been merged becomes a provable problem: it moves to the core
 // tables, which hold Lean sources.
 for (let i = mo.length - 1; i >= 0; i--) if (statements[mo[i].id]) { const [p] = mo.splice(i, 1); delete p.qid; core.push(formalized(p)); }
+// Researcher problems (content/researcher/<id>.json): open problems from the researcher's own paper, merged once the
+// researcher confirmed the Lean statement (tools/researcher_signoff.py). Unformalized until statements/<id>.lean (the
+// confirmed text, tools/lint.py) is merged, then provable like any problem stated here. An entry for a problem already
+// listed (its statement was on main before: "lean_file") only adds the attribution (data/gen/researcher.json).
+const RESEARCHER = researcherEntries();
+{
+  const listed = new Set([...core.map((p) => p.id), ...mo.map((p) => p.id)]);
+  for (const r of RESEARCHER) {
+    if (listed.has(r.id)) continue;
+    const url = paperUrl(r.paper);
+    core.push(formalized({
+      id: r.id, title: r.title, source: "Researcher problems", kind: "unformalized", category: "unformalized", fields: r.fields, tags: [],
+      statement: r.statement.trim() + (r.context ? `\n\n**What is known** (from the researcher): ${r.context.trim()}` : ""),
+      ref: url, authors: r.paper.authors, fame: 45, difficulty: 60, area: "", decl: "", lean: "", module: "", file: "", line: 0, prize: null,
+      erdos: null, erdosState: null, forumPosts: 0,
+      license: `Proposed by ${r.researcher.name} (@${r.researcher.github}) from their paper, Lean statement confirmed by the researcher; text CC BY-SA 4.0`,
+    }));
+  }
+}
+function paperUrl(p) {
+  return p.arxiv ? `https://arxiv.org/abs/${p.arxiv}` : p.doi ? `https://doi.org/${p.doi}` : p.url ?? null;
+}
+function researcherEntries() {
+  const dir = path.join(ROOT, "content", "researcher");
+  if (!fs.existsSync(dir)) return [];
+  const norm = (t) => t.replace(/\r\n?/g, "\n").split("\n").map((l) => l.trimEnd()).join("\n").replace(/^\n+|\n+$/g, "") + "\n";
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort().flatMap((f) => {
+    let r;
+    try { r = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { console.warn(`researcher problem ${f}: invalid JSON, skipped`); return []; }
+    // tools/researcher_check.py is the gate; here only what the pages need, so that a damaged file cannot break the build
+    if (!r || typeof r.id !== "string" || `${r.id}.json` !== f || typeof r.title !== "string" || typeof r.statement !== "string" ||
+        typeof r.researcher?.github !== "string" || typeof r.researcher?.name !== "string" || typeof r.paper?.title !== "string" ||
+        !Array.isArray(r.paper?.authors)) { console.warn(`researcher problem ${f}: incomplete, skipped`); return []; }
+    const paper = Object.fromEntries(["title", "authors", "year", "arxiv", "doi", "url", "location"].filter((k) => r.paper[k] !== undefined).map((k) => [k, r.paper[k]]));
+    const researcher = Object.fromEntries(["github", "name", "orcid", "affiliation"].filter((k) => r.researcher[k] !== undefined).map((k) => [k, r.researcher[k]]));
+    return [{
+      id: r.id, title: r.title, statement: r.statement, ...(typeof r.context === "string" ? { context: r.context } : {}), fields: Array.isArray(r.fields) ? r.fields : [],
+      paper, researcher, submitted_by: String(r.submitted_by ?? ""),
+      lean: typeof r.lean === "string" ? norm(r.lean)
+        : fs.existsSync(path.join(ROOT, "statements", `${r.id}.lean`)) ? norm(fs.readFileSync(path.join(ROOT, "statements", `${r.id}.lean`), "utf8")) : null,
+      statementMerged: Boolean(statements[r.id]),
+    }];
+  });
+}
+
 // Only unsolved problems are listed as open. A problem already settled elsewhere (found by the statement review,
 // content/open_review.json "known"; by the solved-elsewhere scan, data/settled_elsewhere.json; or marked solved in
 // data/status_overrides.json) is not an open problem: with a Lean statement it becomes a known result (formalize the
@@ -213,6 +258,9 @@ fs.mkdirSync(path.join(ROOT, "data", "gen"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "data", "gen", "cards.json"), JSON.stringify({
   meta: { ...catalog.meta, extra: extra.meta, extra2: e2.meta, extra3: e3.meta, moBuckets: MO_BUCKETS }, sources, kinds: KINDS, rows,
 }));
+
+// ---- researcher.json (lib/researcher.ts) ----------------------------------------------------------------
+fs.writeFileSync(path.join(ROOT, "data", "gen", "researcher.json"), JSON.stringify({ entries: RESEARCHER }));
 
 // ---- variant_states.json ------------------------------------------------------------------------------
 // The erdosproblems.com state of every variant (formal-conjectures ".variants." ids) that has one: all /solved and

@@ -70,6 +70,9 @@ jobs:
         run: python3 -I tests/test_credit_retries.py && python3 -I tests/test_writer_credit.py && python3 -I tests/test_credit_backfill.py
       - name: Review report vote (listing, skip unchanged, write throttle) and proposal listing (all pages)
         run: python3 -I tests/test_review_vote.py && python3 -I tests/test_proposal_vote.py
+      - name: Researcher problems (format, fingerprint, who can sign off for whom, the confirmed statement, credits, write-up)
+        id: researcher
+        run: python3 -I tests/test_researcher_check.py && python3 -I tests/test_researcher_signoff.py && node --experimental-strip-types --no-warnings --test tests/researcher.test.mjs
       - name: Shortest-proof rule before compiling (prooflen, batch prepare); proofs filed early closed for good
         run: python3 -I tests/test_prooflen.py && bash tests/test_batch_prepare.sh && bash tests/test_batch_prepare_partial.sh && python3 -I tests/test_filed_early.py
       - name: Site submissions, step 3 (the merger yields to earlier site receipts; switch .github/merger-site-yield)
@@ -145,4 +148,4 @@ jobs:
           exit "$status"
       - name: Report which step failed
         if: failure()
-        run: echo "::error title=failed steps::lint=${{ steps.lint.outcome }} client=${{ steps.client.outcome }} team=${{ steps.team.outcome }} physics=${{ steps.physics.outcome }} badges=${{ steps.badges.outcome }} d1sync=${{ steps.d1sync.outcome }} build=${{ steps.build.outcome }} browser=${{ steps.browser.outcome }} sweep=${{ steps.sweep.outcome }}"
+        run: echo "::error title=failed steps::lint=${{ steps.lint.outcome }} researcher=${{ steps.researcher.outcome }} client=${{ steps.client.outcome }} team=${{ steps.team.outcome }} physics=${{ steps.physics.outcome }} badges=${{ steps.badges.outcome }} d1sync=${{ steps.d1sync.outcome }} build=${{ steps.build.outcome }} browser=${{ steps.browser.outcome }} sweep=${{ steps.sweep.outcome }}"

@@ -387,6 +387,9 @@ if [ "$VERDICT" = "accepted" ]; then
   lint_base_ready=0
   git -C base fetch -q --depth 1 origin main 2>/dev/null &&
     git -C base checkout -q FETCH_HEAD -- statements reductions data 2>/dev/null && lint_base_ready=1
+  # researcher problems (content/researcher/<id>.json): lint accepts their statement only with the confirmed text. Absent
+  # on main until the first one is merged, so its own checkout, which may fail.
+  git -C base checkout -q FETCH_HEAD -- content/researcher 2>/dev/null || :
   if git -C base checkout -q FETCH_HEAD -- content/proposals 2>/dev/null && [[ -n $WRITER_ADMISSION ]] && (( lint_base_ready )); then
     git -C base rev-parse --verify 'FETCH_HEAD^{commit}' > writer-lint-base || :
   fi

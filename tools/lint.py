@@ -162,6 +162,28 @@ if _proposals.is_dir():
         if re.fullmatch(r"[a-z0-9][a-z0-9-]{4,70}", _f.stem):
             EXTRA.add(_f.stem)
 
+
+def norm_lean(text):
+    """Same rule as tools/researcher_check.py: Unix line ends, no spaces at line ends, no blank lines at either end."""
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return "\n".join(l.rstrip() for l in lines).strip("\n") + "\n"
+
+
+# Researcher problems (content/researcher/<id>.json on main, tools/researcher_signoff.py) wait for a statement too, and
+# their statement is the exact Lean text the researcher confirmed: any other text for statements/<id>.lean is refused.
+RESEARCHER_LEAN = {}
+_researcher = _data_dir.parent / "content" / "researcher"
+if _researcher.is_dir():
+    for _f in _researcher.glob("*.json"):
+        if re.fullmatch(r"[a-z0-9][a-z0-9-]{4,70}", _f.stem):
+            EXTRA.add(_f.stem)
+            try:
+                _lean = json.loads(_f.read_text(encoding="utf-8")).get("lean")
+            except (OSError, ValueError, AttributeError):
+                _lean = None
+            # unreadable or without its Lean text: nothing can match it, so no statement is accepted for it
+            RESEARCHER_LEAN[_f.stem] = norm_lean(_lean) if isinstance(_lean, str) else None
+
 STEP_RE = re.compile(r"^(.+)\.R(\d{1,2})\.H([1-4])$")
 
 
@@ -336,6 +358,9 @@ try:
 except UnicodeDecodeError:
     src = ""
     errors.append("file is not UTF-8")
+if ftype == "statement" and pid in RESEARCHER_LEAN and norm_lean(src) != RESEARCHER_LEAN[pid]:
+    errors.append(f"{pid} is a researcher problem: statements/{pid}.lean must be exactly the Lean text the researcher confirmed "
+                  f"(python3 -I tools/researcher_check.py --lean content/researcher/{pid}.json > statements/{pid}.lean)")
 code = strip_comments(src)
 
 # ---- rules shared by every file ----------------------------------------------------------------

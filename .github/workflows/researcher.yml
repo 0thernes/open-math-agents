@@ -1,0 +1,61 @@
+# Researcher sign-off on researcher problems (tools/researcher_signoff.py): a pull request "Researcher problem: ..." that
+# adds content/researcher/<id>.json is merged once the researcher named in the file confirmed it from their own GitHub
+# account and a maintainer checked that account. Trusted stage, like proposals.yml: it never checks out or runs pull
+# request code. pull_request_target and issue_comment run in this repository's context with a write token, so the only
+# checkout is main (ref: main, no credentials persisted), the scripts run with python3 -I from that checkout, the proposed
+# file is read through the API as data, and no event text reaches a shell command (the pull request number goes through
+# env and is checked by the script).
+name: researcher
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review, converted_to_draft, labeled, unlabeled]
+    paths: ["content/researcher/**"]
+  # a confirmation comment from the researcher (comments made with the workflow token start no run)
+  issue_comment:
+    types: [created, edited, deleted]
+  # reviews: a review event on a fork's pull request gets a read-only token, so approvals are picked up by this schedule
+  # (and by the merger loop, which runs the same script next to the proposal tally)
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      pr: { description: "One pull request number (empty: every open researcher problem)", type: string, default: "" }
+      dry_run: { description: "Report only, change nothing", type: boolean, default: false }
+permissions:
+  contents: write       # merge a signed-off researcher problem
+  pull-requests: write  # tally comment, label
+  issues: write
+  statuses: write       # the researcher-sign-off commit status on the head commit
+  checks: read          # the researcher-lean compile check of the head commit
+  actions: write        # start deploy-cloudflare after a merge (GITHUB_TOKEN merges do not trigger push workflows)
+concurrency:
+  group: researcher-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr || 'all' }}
+  cancel-in-progress: false
+jobs:
+  signoff:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.comment.user.type == 'User' &&
+       startsWith(github.event.issue.title, 'Researcher problem:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: base
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            statements
+            content/proposals
+            content/researcher
+            .github
+      - name: Researcher sign-off tally (and merge when every condition holds)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: python3 -I base/tools/researcher_signoff.py

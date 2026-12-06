@@ -287,7 +287,8 @@ ready_review_slot() {
 REVIEW_TOOLS_EXEMPT="merger_priority.txt merger_batch_dispatch.sh requeue.tsv batch_census.sh batch_check.sh
   batch_check_yml.py batch_pr.sh batch_routes.py batch_handover.py physics_check.py physics_claim.py physics_evidence_check.py
   physics_record.py physics_requirements.txt physics_run.sh proposal_check.py proposal_vote.py
-  review_vote.py writeup_check.py ledger_backfill.mjs fleet.sh audit_solved.txt"
+  review_vote.py writeup_check.py ledger_backfill.mjs fleet.sh audit_solved.txt
+  researcher_check.py researcher_signoff.py researcher_writeup.mjs"
 review_tools_rev() {  # $1 a checkout of main: a digest of tools/ without the exempt files
   local repo=$1 list
   [[ ! -e "$repo/.github/merger-full-tools-refresh" ]] || return 1

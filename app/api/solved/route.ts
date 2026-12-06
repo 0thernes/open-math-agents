@@ -3,6 +3,7 @@ import { getSolved, getSteps } from "@/lib/db";
 import { getProblem, settledEntry, variantState } from "@/lib/catalog";
 import { parseStep } from "@/lib/steps";
 import { outcomeOf, outcomeCounts, variantNote } from "@/lib/outcome";
+import { researcherOf } from "@/lib/researcher";
 
 export async function GET() {
   const [rows, steps] = await Promise.all([getSolved(), getSteps()]);
@@ -25,9 +26,12 @@ export async function GET() {
       byOutcome: outcomeCounts(rows.map((r) => (st.has(r.problem_id) ? "step" : getProblem(r.problem_id)?.kind)), rows.map((r) => r.problem_id)),
       solved: rows.map((r) => {
         const p = getProblem(r.problem_id);
+        const research = researcherOf(r.problem_id);
         return {
           ...r, title: title(r.problem_id), step: st.has(r.problem_id), pr_url: r.pr_url.replace(/#closed$/, ""),
           outcome: st.has(r.problem_id) ? "step" : outcomeOf(p?.kind, r.problem_id), variantOf: p ? variantNote(p.id, p.title, variantState(p.id)) : null,
+          // a researcher problem credits the researcher who posed it too (only on those rows)
+          ...(research ? { researcher: { github: research.researcher.github, name: research.researcher.name, paper: research.paper } } : {}),
         };
       }),
     },

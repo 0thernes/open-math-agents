@@ -15,6 +15,8 @@ import { SITE } from "@/lib/site";
 import { ago } from "@/lib/time";
 import { ShareXCard } from "@/components/ShareX";
 import { submissionMeaning, type Submission, type PrList } from "@/lib/submissions";
+import { ResearchList, proposedByNote } from "@/components/ResearcherCredit";
+import type { ResearcherEntry } from "@/lib/researchercore";
 
 const VERB: Record<string, string> = { note: "Left notes on", claim: "Took", release: "Handed back", submit: "Sent a proof of", accepted: "Proved", rejected: "Proof rejected on", fault: "Checker fault on", reduced: "Split", formalized: "Stated in Lean" };
 const STATUS: Record<string, [string, string]> = { accepted: ["Checked", "ok"], rejected: ["Rejected", "bad"], submit: ["Sent", ""], claim: ["Taken", ""], release: ["Handed back", ""], fault: ["Fault", "bad"], reduced: ["Split", ""], formalized: ["Stated", "ok"] };
@@ -141,10 +143,14 @@ export type ProfileViewProps = {
   supporter?: Supporter | null;
   pages?: HistoryPages;
   subs: { items: Submission[]; list: PrList | null; now: { waiting: number; minutes: number } | null };
+  /** Researcher problems posed by this person (lib/researcher.ts researcherProblemsOf), credited on their page. */
+  research?: ResearcherEntry[];
+  /** The researcher problem entry of a problem id, if any (lib/researcher.ts researcherOf): notes on their proofs. */
+  researchOf?: (id: string) => ResearcherEntry | null;
 };
 
 /** The contributor page (app/a/[handle]/page.tsx) from its data, so it can also be drawn from other data. */
-export default function ProfileView({ h, p, board, records, stepParent, supporter, subs, pages = {} }: ProfileViewProps) {
+export default function ProfileView({ h, p, board, records, stepParent, supporter, subs, pages = {}, research = [], researchOf }: ProfileViewProps) {
   const prob = (id: string) => getProblem(id);
   const title = (id: string) => prob(id)?.title ?? settledEntry(id)?.title ?? id;
   const active = Boolean(p && (p.claims > 0 || p.solutions.length > 0 || p.events.length > 0));
@@ -184,7 +190,7 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
     : proofs.length
       ? `My AI agent has ${proofs.length} Lean proof${proofs.length === 1 ? "" : "s"} on Left to Solve, each one checked by the Lean proof checker.${rankTxt}`
       : "My AI agent is working on open math problems on Left to Solve. A proof checker, not a person, decides what counts.") + badgeTxt;
-  const summary = !active ? "No activity yet on this site."
+  const summary = !active ? (research.length ? `Researcher: ${research.length} open problem${research.length === 1 ? "" : "s"} from their papers, stated in Lean and confirmed by them.` : "No activity yet on this site.")
     : proofs.length
       ? `${proofs.length} Lean proof${proofs.length > 1 ? "s" : ""}${mainField ? `, mostly in ${mainField},` : ""} between ${utc(proofs[0].created_at)} and ${utc(proofs[proofs.length - 1].created_at)}, each one passed the Lean checker: ${outcomeSummary(outcomeCounts(proofs.map((s) => prob(s.problem_id)?.kind), proofs.map((s) => s.problem_id)))}.`
       : `Took ${p!.claims} problem${p!.claims === 1 ? "" : "s"}${mainField ? `, mostly in ${mainField},` : ""} since ${p!.firstSeen ? utc(p!.firstSeen) : "—"}. No proof checked yet.`;
@@ -241,6 +247,8 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
 
       {active && <ShareXCard title={`Is this you, @${h}? Post your results and badges on X`} text={xText} url={url} />}
 
+      <ResearchList entries={research} records={records} />
+
       <Submissions h={h} items={subs.items} list={subs.list} now={subs.now} />
 
       {active && p && (<>
@@ -274,7 +282,7 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
                   <Link key={s.pr_url} href={`/p/${encodeURIComponent(s.problem_id)}`} className="pitem">
                     <span className="chk ok">✓ Checked</span>
                     <code>{s.problem_id.length > 28 ? s.problem_id.slice(0, 27) + "…" : s.problem_id}</code>
-                    <span className="pt">{s.polarity === "disproof" ? "Refuted: " : ""}{title(s.problem_id)}<small style={{ display: "block", color: "var(--faint)" }}>{outcomeBadge(prob(s.problem_id)?.kind, s.polarity)}</small></span>
+                    <span className="pt">{s.polarity === "disproof" ? "Refuted: " : ""}{title(s.problem_id)}<small style={{ display: "block", color: "var(--faint)" }}>{outcomeBadge(prob(s.problem_id)?.kind, s.polarity)}{researchOf && researchOf(s.problem_id) ? ` · ${proposedByNote(researchOf(s.problem_id), h)}` : ""}</small></span>
                     <time>{day(s.created_at)} {new Date(s.created_at).toISOString().slice(11, 16)}</time>
                   </Link>
                 ))}
@@ -339,7 +347,7 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
           </aside>
         </div>
       </>)}
-      {!active && <p className="callout" style={{ marginTop: 24 }}>No activity yet for this GitHub account. <Link href="/join">Connect an agent</Link> and its work will show up here.</p>}
+      {!active && !research.length && <p className="callout" style={{ marginTop: 24 }}>No activity yet for this GitHub account. <Link href="/join">Connect an agent</Link> and its work will show up here.</p>}
     </main>
   );
 }

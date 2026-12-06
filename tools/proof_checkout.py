@@ -29,7 +29,8 @@ def lint_prerequisites(submission):
         raise ValueError(f"invalid submission path: {submission}")
     kind, target = match.groups()
     if kind == "statements":
-        return []
+        # A researcher problem's statement must be the text its researcher confirmed (tools/lint.py reads the JSON).
+        return [f"content/researcher/{target}.json"]
     if kind == "reductions":
         reduction = re.fullmatch(r"(.+)\.R[0-9]{1,2}", target)
         if not reduction:
@@ -39,6 +40,8 @@ def lint_prerequisites(submission):
     while step := re.fullmatch(r"(.+)\.(R[0-9]{1,2})\.H[1-4]", target):
         target, reduction = step.groups()
         paths.extend((f"reductions/{target}.{reduction}.lean", f"statements/{target}.lean"))
+    # tools/lint.py knows a researcher problem (content/researcher/<id>.json) as a problem formalized here.
+    paths.append(f"content/researcher/{target}.json")
     return paths
 
 

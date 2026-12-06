@@ -1,0 +1,100 @@
+# Untrusted stage: compiles the Lean statement of a researcher problem (the "lean" field of content/researcher/<id>.json)
+# with the statement checker (tools/lint.py, tools/check.sh), so the researcher signs off a statement known to compile.
+# pull_request, never pull_request_target: for a fork the token is read-only and no secret reaches the job. Its result is
+# the check run "researcher-lean-statement" that tools/researcher_signoff.py (trusted) requires on the head commit; that
+# stage refuses a pull request that changes anything but the one JSON file, so the workflow that ran is main's.
+name: researcher-lean
+run-name: "researcher-lean #${{ github.event.pull_request.number }}"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ["content/researcher/**"]
+permissions:
+  contents: read
+concurrency:
+  group: researcher-lean-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    name: researcher-lean-statement
+    runs-on: ubuntu-latest
+    # as check-proof.yml: above every limit inside, so a slow statement still ends with a verdict
+    timeout-minutes: 60
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+            content/proposals
+            content/researcher
+      - name: One researcher problem file, and its Lean text as statements/<id>.lean
+        id: file
+        run: |
+          set -euo pipefail
+          # HEAD is GitHub's merge of the pull request into the current base: this diff is exactly the pull request's change.
+          git diff --name-status HEAD^1 HEAD > /tmp/diff.txt
+          cat /tmp/diff.txt
+          if [ "$(wc -l < /tmp/diff.txt)" != "1" ]; then
+            echo "::error::a researcher problem pull request adds (or edits) exactly one file content/researcher/<id>.json and changes nothing else"; exit 1
+          fi
+          read -r ST F < /tmp/diff.txt
+          # strict whitelist: the file name comes from the pull request and is used below
+          if ! printf '%s' "$F" | grep -Eq '^content/researcher/[a-z0-9][a-z0-9-]{4,70}\.json$' || { [ "$ST" != A ] && [ "$ST" != M ]; }; then
+            echo "::error::the one change must be a new or edited content/researcher/<id>.json"; exit 1
+          fi
+          ID=$(basename "$F" .json)
+          # the format check, including tools/lint.py on the Lean text
+          python3 -I tools/researcher_check.py "$F"
+          mkdir -p statements
+          if python3 -I tools/researcher_check.py --lean "$F" > "statements/$ID.lean" && python3 -I -c 'import json,sys; sys.exit(0 if isinstance(json.load(open(sys.argv[1])).get("lean"), str) else 1)' "$F"; then
+            echo "file=statements/$ID.lean" >> "$GITHUB_OUTPUT"
+          else
+            rm -f "statements/$ID.lean"
+            echo "The entry points to a statement already on main (lean_file): nothing to compile."
+          fi
+      - name: Pinned formal-conjectures
+        if: steps.file.outputs.file != ''
+        id: fc
+        run: |
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC" && cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD
+      # Read-only, as in check-proof.yml: the cache is filled on main by warm-lean-cache.yml; none is saved from here.
+      - uses: actions/cache/restore@v4
+        if: steps.file.outputs.file != ''
+        id: cache
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: lean-mnt-v1-${{ steps.fc.outputs.commit }}
+      - name: Lean toolchain and Mathlib cache
+        if: steps.file.outputs.file != ''
+        env:
+          HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          if [ "$HIT" = true ]; then echo "toolchain, Mathlib and formal-conjectures libraries restored"; exit 0; fi
+          retry() { for i in 1 2 3 4; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 20)); done; return 1; }
+          if [ ! -x "$ELAN_HOME/bin/lake" ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          cd "$OMA_FC" && retry "$ELAN_HOME/bin/lake" exe cache get
+      - name: Compile the statement
+        if: steps.file.outputs.file != ''
+        env:
+          FILE: ${{ steps.file.outputs.file }}
+        run: |
+          tools/check.sh "$FILE" verdict.json || true
+          python3 -I -c 'import json;d=json.load(open("verdict.json"));print(d["verdict"], "-", d["reason"]);print(d.get("log", "")[-3000:])'
+          python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'

@@ -117,7 +117,7 @@ def inputs_match(repo, main, row):
         return False
     # The worker checkout identified these inputs at checked_base. Catalog or
     # proposal changes require a fresh ordinary review.
-    if git(repo, 'diff', '--name-only', row['checked_base'], main, '--', 'data', 'content/proposals'):
+    if git(repo, 'diff', '--name-only', row['checked_base'], main, '--', 'data', 'content/proposals', 'content/researcher'):
         return False
     path = repo / row['path']
     if path.is_symlink() or path.parent.is_symlink():
@@ -178,7 +178,7 @@ def prepare(repo, github_repo, tips, rows, read, turn_clear, titles, scratch, re
     main = tips[MAIN]
     if (not 1 <= len(rows) <= 64 or git(repo, 'rev-parse', 'HEAD') != main
             or git(repo, '--no-optional-locks', 'status', '--porcelain', '--', 'tools', 'data',
-                   'content/proposals', 'proofs', 'statements', 'reductions', timeout=90)):
+                   'content/proposals', 'content/researcher', 'proofs', 'statements', 'reductions', timeout=90)):
         raise ValueError('publisher requires a clean checkout of the proposed main tip')
     held = publication_guard.hold_list(repo, main)
     by_pr = {}

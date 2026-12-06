@@ -23,6 +23,8 @@ import { idParam } from "@/lib/params";
 import ShareX from "@/components/ShareX";
 import { shareText } from "@/lib/share";
 import ReductionList, { type Reduction } from "@/components/ReductionList";
+import { researcherOf } from "@/lib/researcher";
+import { ProposedBy } from "@/components/ResearcherCredit";
 
 export const revalidate = 180;
 export const dynamicParams = true;
@@ -187,6 +189,7 @@ export default async function ProblemPage({ params }: Props) {
     );
   }
 
+  const researcher = p ? researcherOf(p.id) : null;
   const upstream = p && !unformal && !p.formalizedHere ? `${META.upstream}/blob/${META.upstreamCommit}/${p.file}#L${p.line}` : null;
   const reductions = reductionList(id, steps, results, refuted, live);
 
@@ -206,6 +209,7 @@ export default async function ProblemPage({ params }: Props) {
         {!unformal && <span className="badge prize">{points} points</span>}
         {p && <Difficulty value={p.level} raw={p.difficulty} />}
       </div>
+      {researcher && <ProposedBy e={researcher} />}
 
       <nav className="section-links" aria-label="Problem sections">
         <a className="btn" href="#statement">Statement</a>
@@ -264,7 +268,7 @@ export default async function ProblemPage({ params }: Props) {
           )}
 
           {solution && <div id="result">
-            <Credit c={solution} title={title} first={p?.kind === "open" || Boolean(p?.formalizedHere)} kind={p?.kind ?? null} />
+            <Credit c={solution} title={title} first={p?.kind === "open" || Boolean(p?.formalizedHere)} kind={p?.kind ?? null} researcher={researcher} />
             <div className="result-sharing">{solution && !["misstated", "pending"].includes(outcomeOf(p?.kind, id)) ? <ShareX small label="Share on X" url={`${SITE}/p/${encodeURIComponent(id)}`} text={shareText({ id, title, fields: p?.fields, source: p?.source, outcome: outcomeOf(p?.kind, id), polarity: solution.polarity, handle: solution.handle })} /> : null}</div>
           </div>}
           {(() => {

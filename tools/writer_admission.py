@@ -33,7 +33,7 @@ def checked_request(work, row_file, pr, head, path, mode, lint_file):
             or lint.get('file') != path or int((work / 'artifact/pr.txt').read_text()) != int(pr)):
         raise ValueError('acceptance or trusted lint evidence is missing')
     checked_base = (work / 'writer-lint-base').read_text().strip()
-    lint_inputs = ('data', 'statements', 'reductions', 'content/proposals')
+    lint_inputs = ('data', 'statements', 'reductions', 'content/proposals', 'content/researcher')
     if (not OID.fullmatch(checked_base)
             or git(repo, 'diff', '--cached', '--name-only', checked_base, '--', *lint_inputs)
             or git(repo, 'diff', '--name-only', '--', *lint_inputs, f':(exclude,literal){path}')
