@@ -24,6 +24,11 @@ HEAD, OLD = "a" * 40, "b" * 40
 MAINTAINERS = {"maint"}
 TRUSTED = {"trusted-prof"}
 CONTRIBUTORS = {"contrib"}
+IDS = {"ada-test": 101, "eve-test": 102, "mallory": 103, "maint": 1, "trusted-prof": 2, "contrib": 3, "formalizer-x": 4}
+
+
+def uid(login):
+    return IDS.get(login.lower(), 999)
 
 
 def entry(**over):
@@ -32,7 +37,7 @@ def entry(**over):
         "statement": "Are there infinitely many primes $p$ such that $p+2$ is also prime? This entry is a test fixture of the sign-off, not a submission.",
         "fields": ["Number Theory"],
         "paper": {"title": "A paper used as a test fixture", "authors": ["Ada Lovelace"], "year": 2025, "doi": "10.1000/xyz123"},
-        "researcher": {"github": "ada-test", "name": "Ada Lovelace"},
+        "researcher": {"github": "ada-test", "github_id": 101, "name": "Ada Lovelace"},
         "submitted_by": "formalizer-x", "lean": LEAN,
     }
     e.update(over)
@@ -60,7 +65,7 @@ class FakeGitHub:
         self.pr = {"state": "open", "user": {"login": author}, "head": {"sha": HEAD}, "base": {"ref": base}, "labels": [{"name": l} for l in labels],
                    "draft": draft, "html_url": "https://github.com/o/r/pull/7", "title": title}
         self.checks = checks if checks is not None else [{"app": {"slug": "github-actions"}, "head_sha": HEAD, "status": "completed", "conclusion": "success"}]
-        self.users = users if users is not None else {"ada-test": {"type": "User", "created_at": "2015-01-01T00:00:00Z", "name": "Ada Lovelace", "blog": "https://example.edu/~ada"}}
+        self.users = users if users is not None else {"ada-test": {"type": "User", "id": 101, "created_at": "2015-01-01T00:00:00Z", "name": "Ada Lovelace", "blog": "https://example.edu/~ada"}}
         self.edits = edits or {}  # GraphQL node id -> list of editor logins (None: GitHub names no editor); absent: never edited
         self.writes = []
 
@@ -112,13 +117,13 @@ class FakeGitHub:
         return [w[2]["body"] for w in self.writes if w[1].endswith("/comments") or "/issues/comments/" in w[1]][-1]
 
 
-def review(login, state, commit=HEAD, at="2026-12-06T10:00:00Z", body="", typ="User", node="R1"):
-    return {"user": {"login": login, "type": typ}, "state": state, "commit_id": commit, "submitted_at": at, "body": body,
+def review(login, state, commit=HEAD, at="2026-12-06T10:00:00Z", body="", typ="User", node="R1", id=None):
+    return {"user": {"login": login, "type": typ, "id": id or uid(login)}, "state": state, "commit_id": commit, "submitted_at": at, "body": body,
             "html_url": f"https://github.com/o/r/pull/7#r-{login}", "node_id": node}
 
 
-def comment(login, body, at="2026-12-06T11:00:00Z", typ="User", node="C1", updated=None):
-    return {"user": {"login": login, "type": typ}, "body": body, "created_at": at, "updated_at": updated or at,
+def comment(login, body, at="2026-12-06T11:00:00Z", typ="User", node="C1", updated=None, id=None):
+    return {"user": {"login": login, "type": typ, "id": id or uid(login)}, "body": body, "created_at": at, "updated_at": updated or at,
             "html_url": f"https://github.com/o/r/pull/7#c-{login}", "node_id": node}
 
 
@@ -188,19 +193,34 @@ class Spoofing(Base):
     def test_name_typed_in_the_file_is_not_an_identity(self):
         # the file names the attacker's account as researcher: only that account's sign-off is read, and the maintainer
         # check is what stops a fake researcher account; without it nothing merges
-        gh = FakeGitHub(obj=entry(researcher={"github": "mallory", "name": "Ada Lovelace"}),
-                        comments=[comment("mallory", rc.signoff_line(entry(), rc.fingerprint(entry(researcher={"github": "mallory", "name": "Ada Lovelace"}))))],
-                        users={"mallory": {"type": "User", "created_at": "2026-12-05T00:00:00Z", "name": "", "blog": ""}})
+        gh = FakeGitHub(obj=entry(researcher={"github": "mallory", "github_id": 103, "name": "Ada Lovelace"}),
+                        comments=[comment("mallory", rc.signoff_line(entry(), rc.fingerprint(entry(researcher={"github": "mallory", "github_id": 103, "name": "Ada Lovelace"}))))],
+                        users={"mallory": {"type": "User", "id": 103, "created_at": "2026-12-05T00:00:00Z", "name": "", "blog": ""}})
         self.assertFalse(self.run_pr(gh))
         self.assertIn("no identity check yet", gh.tally())
         self.assertIn("created 2026-12-05", gh.tally())  # the evidence the maintainer looks at
 
     def test_handle_changed_after_the_sign_off(self):
-        changed = entry(researcher={"github": "eve-test", "name": "Ada Lovelace"})
+        changed = entry(researcher={"github": "eve-test", "github_id": 102, "name": "Ada Lovelace"})
         gh = FakeGitHub(obj=changed, reviews=[review("ada-test", "APPROVED"), MAINT_OK], comments=[comment("ada-test", LINE)],
-                        users={"eve-test": {"type": "User", "created_at": "2020-01-01T00:00:00Z"}})
+                        users={"eve-test": {"type": "User", "id": 102, "created_at": "2020-01-01T00:00:00Z"}})
         self.assertFalse(self.run_pr(gh))
         self.assertIn("@eve-test has not confirmed", gh.tally())
+
+    def test_numeric_id_binds_the_account(self):
+        # a login renamed and taken by someone else: same login, another id
+        gh = FakeGitHub(reviews=[review("ada-test", "APPROVED", id=666), MAINT_OK], comments=[comment("ada-test", LINE, id=666)])
+        self.assertFalse(self.run_pr(gh))
+        self.assertIn("@ada-test has not confirmed", gh.tally())
+        # the file's id does not match the account's
+        gh = FakeGitHub(reviews=[review("ada-test", "APPROVED"), MAINT_OK],
+                        users={"ada-test": {"type": "User", "id": 777, "created_at": "2015-01-01T00:00:00Z"}})
+        self.assertFalse(self.run_pr(gh))
+        self.assertIn("researcher.github_id is 101, but GitHub gives the id 777", gh.tally())
+        gh = FakeGitHub(reviews=[review("ada-test", "APPROVED"), MAINT_OK])
+        self.assertTrue(self.run_pr(gh))
+        self.assertIn("GitHub id 101", gh.merged()[0][2]["commit_message"])
+        self.assertIn("GitHub id 101", gh.tally())
 
     def test_researcher_account_must_exist_as_a_user(self):
         gh = FakeGitHub(reviews=[review("ada-test", "APPROVED"), MAINT_OK], users={})
@@ -254,7 +274,7 @@ class EditedText(Base):
 class UntrustedText(Base):
     def test_tally_quotes_what_the_submitter_or_the_account_owner_wrote(self):
         gh = FakeGitHub(obj=entry(paper=dict(entry()["paper"], title="See @maint and [a link](https://evil.example) `x`")),
-                        users={"ada-test": {"type": "User", "created_at": "2015-01-01T00:00:00Z", "name": "Ada @trusted-prof", "blog": "https://evil.example"}},
+                        users={"ada-test": {"type": "User", "id": 101, "created_at": "2015-01-01T00:00:00Z", "name": "Ada @trusted-prof", "blog": "https://evil.example"}},
                         reviews=[MAINT_OK])
         self.run_pr(gh)
         t = gh.tally()
@@ -373,10 +393,10 @@ class Gates(Base):
 
     def test_edit_cannot_move_the_credit(self):
         old = json.dumps(entry())
-        moved = entry(researcher={"github": "eve-test", "name": "Ada Lovelace"})
+        moved = entry(researcher={"github": "eve-test", "github_id": 102, "name": "Ada Lovelace"})
         files = [{"filename": f"content/researcher/{PID}.json", "status": "modified", "sha": "blob1"}]
         with mock.patch.object(rs, "local", lambda path: old if path == f"content/researcher/{PID}.json" else None):
-            gh = FakeGitHub(obj=moved, files=files, reviews=self.ok, users={"eve-test": {"type": "User", "created_at": "2020-01-01T00:00:00Z"}})
+            gh = FakeGitHub(obj=moved, files=files, reviews=self.ok, users={"eve-test": {"type": "User", "id": 102, "created_at": "2020-01-01T00:00:00Z"}})
             self.assertFalse(self.run_pr(gh))
             self.assertIn("cannot change after the merge", gh.tally())
             gh = FakeGitHub(obj=entry(title="A clearer title for the same problem"), files=files,

@@ -31,7 +31,7 @@ def entry(**over):
         "fields": ["Number Theory"],
         "paper": {"title": "A paper used as a test fixture", "authors": ["Émilie Du Châtelet", "B. Coauthor"], "year": 2025,
                   "arxiv": "2501.01234", "location": "Problem 4.2"},
-        "researcher": {"github": "emilie-test", "name": "Emilie du Chatelet", "orcid": "0000-0002-1825-0097"},
+        "researcher": {"github": "emilie-test", "github_id": 4242, "name": "Emilie du Chatelet", "orcid": "0000-0002-1825-0097"},
         "submitted_by": "formalizer-x",
         "lean": LEAN,
     }
@@ -83,6 +83,17 @@ class Format(unittest.TestCase):
         self.assertFalse(rc.orcid_ok("https://orcid.org/0000-0002-1825-0097"))
         r = dict(entry()["researcher"], orcid="0000-0002-1825-0098")
         self.assertTrue(any("ORCID" in x for x in errs(entry(researcher=r))))
+
+    def test_github_id(self):
+        for bad in ("4242", 0, -1, True, 4.5, 10 ** 12):
+            r = dict(entry()["researcher"], github_id=bad)
+            self.assertTrue(any("researcher.github_id" in x for x in errs(entry(researcher=r))), bad)
+        r = dict(entry()["researcher"])
+        del r["github_id"]
+        self.assertTrue(any("github, github_id and name" in x for x in errs(entry(researcher=r))))
+        self.assertNotEqual(rc.fingerprint(entry()), rc.fingerprint(entry(researcher=dict(entry()["researcher"], github_id=4243))))
+        moved = entry(researcher=dict(entry()["researcher"], github_id=4243))
+        self.assertTrue(any("github_id: cannot change" in x for x in errs(moved, previous=entry())))
 
     def test_logins(self):
         r = dict(entry()["researcher"], github="not a login")

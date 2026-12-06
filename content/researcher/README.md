@@ -23,7 +23,7 @@ draft is generated (`/p/<id>/writeup.md`).
     "url": "https://...",
     "location": "Problem 4.2"
   },
-  "researcher": { "github": "their-github-login", "name": "A. Researcher", "orcid": "0000-0002-1825-0097", "affiliation": "Optional" },
+  "researcher": { "github": "their-github-login", "github_id": 1234567, "name": "A. Researcher", "orcid": "0000-0002-1825-0097", "affiliation": "Optional" },
   "submitted_by": "github-login-of-the-pull-request-author",
   "lean": "import Mathlib\n\nnamespace OMA.S_short_kebab_case_id\n\ntheorem main : <the statement> := by\n  sorry\n\nend OMA.S_short_kebab_case_id\n"
 }
@@ -31,6 +31,8 @@ draft is generated (`/p/<id>/writeup.md`).
 
 - `paper`: at least one of `arxiv` (an identifier, not a link), `doi` (likewise) or `url`. `year` and `location` (where
   in the paper the problem is posed) are optional but help readers.
+- `researcher.github_id` is the account's numeric id (`gh api users/<login> --jq .id`): a confirmation counts only from
+  the account with that id, so a renamed login taken over by someone else cannot sign.
 - `researcher.name` must be one of the paper's authors. `orcid` is optional (its check digit is verified).
 - `lean` is the full text of the future `statements/<id>.lean`: `import Mathlib`, the namespace `OMA.S_<id with _ for ->`,
   complete definitions, and exactly one `theorem main : ... := by sorry`. State the problem exactly as the paper does.

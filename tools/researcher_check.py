@@ -15,7 +15,8 @@ Format (content/researcher/README.md has the guide):
   id, title, statement, fields                  as for community proposals (tools/proposal_check.py)
   context                                       optional: what is known, why it is open
   paper: {title, authors, year?, arxiv?, doi?, url?, location?}   at least one of arxiv, doi, url
-  researcher: {github, name, orcid?, affiliation?}                name: one of the paper's authors
+  researcher: {github, github_id, name, orcid?, affiliation?}     github_id: the account's numeric id
+                                                (gh api users/<login> --jq .id); name: one of the paper's authors
   submitted_by                                  GitHub login of the pull request author (can be the researcher)
   lean | lean_file                              exactly one: the full text of statements/<id>.lean, or
                                                 "statements/<id>.lean" when that file is already on main
@@ -38,7 +39,7 @@ KEYS_REQUIRED = {"id", "title", "statement", "fields", "paper", "researcher", "s
 KEYS_OPTIONAL = {"context", "lean", "lean_file"}
 PAPER_REQUIRED = {"title", "authors"}
 PAPER_OPTIONAL = {"year", "arxiv", "doi", "url", "location"}
-RESEARCHER_REQUIRED = {"github", "name"}
+RESEARCHER_REQUIRED = {"github", "github_id", "name"}
 RESEARCHER_OPTIONAL = {"orcid", "affiliation"}
 ARXIV_RE = re.compile(r"^(?:\d{4}\.\d{4,5}|[a-z][a-z-]*(?:\.[A-Z]{2})?/\d{7})(?:v\d{1,3})?$")
 DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s\"'<>\\`]{1,200}$")
@@ -196,10 +197,13 @@ def check(obj, filename, author=None, known=None, claimed=None, has_statement=No
 
     res = obj["researcher"]
     if not isinstance(res, dict) or RESEARCHER_REQUIRED - set(res) or set(res) - RESEARCHER_REQUIRED - RESEARCHER_OPTIONAL:
-        errs.append("researcher: an object with github and name, and optionally orcid, affiliation")
+        errs.append("researcher: an object with github, github_id and name, and optionally orcid, affiliation")
     else:
         if not isinstance(res["github"], str) or not proposal_check.LOGIN_RE.match(res["github"]):
             errs.append("researcher.github: the researcher's GitHub login")
+        gid = res["github_id"]
+        if not isinstance(gid, int) or isinstance(gid, bool) or not (1 <= gid < 10 ** 12):
+            errs.append("researcher.github_id: the account's numeric GitHub id (gh api users/<login> --jq .id), which survives a renamed login")
         name = text(res["name"], "researcher.name", 2, 100)
         if name and paper and isinstance(paper.get("authors"), list) and not is_author(name, paper["authors"]):
             errs.append("researcher.name: must be one of the paper's authors (the problem comes from the researcher's own paper)")
@@ -247,6 +251,8 @@ def check(obj, filename, author=None, known=None, claimed=None, has_statement=No
         new = obj["researcher"] if isinstance(obj["researcher"], dict) else {}
         if str(old.get("github", "")).lower() != str(new.get("github", "")).lower():
             errs.append("researcher.github: cannot change after the merge (ask a maintainer)")
+        if "github_id" in old and old.get("github_id") != new.get("github_id"):
+            errs.append("researcher.github_id: cannot change after the merge (ask a maintainer)")
         return errs  # an edit keeps its id: the duplicate checks below are for new entries
     if not errs and claimed is not None and pid in claimed:
         errs.append(f"id {pid} is already a researcher problem")

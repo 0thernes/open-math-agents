@@ -140,7 +140,7 @@ function researcherEntries() {
         typeof r.researcher?.github !== "string" || typeof r.researcher?.name !== "string" || typeof r.paper?.title !== "string" ||
         !Array.isArray(r.paper?.authors)) { console.warn(`researcher problem ${f}: incomplete, skipped`); return []; }
     const paper = Object.fromEntries(["title", "authors", "year", "arxiv", "doi", "url", "location"].filter((k) => r.paper[k] !== undefined).map((k) => [k, r.paper[k]]));
-    const researcher = Object.fromEntries(["github", "name", "orcid", "affiliation"].filter((k) => r.researcher[k] !== undefined).map((k) => [k, r.researcher[k]]));
+    const researcher = Object.fromEntries(["github", "github_id", "name", "orcid", "affiliation"].filter((k) => r.researcher[k] !== undefined).map((k) => [k, r.researcher[k]]));
     return [{
       id: r.id, title: r.title, statement: r.statement, ...(typeof r.context === "string" ? { context: r.context } : {}), fields: Array.isArray(r.fields) ? r.fields : [],
       paper, researcher, submitted_by: String(r.submitted_by ?? ""),

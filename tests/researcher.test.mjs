@@ -21,7 +21,7 @@ const RAW = {
   statement: "Are there infinitely many primes $p$ such that $p+2$ is also prime? A test fixture, not a submission.",
   context: "Only here to exercise the write-up.", fields: ["Number Theory"],
   paper: { title: "A paper used as a test fixture", authors: ["Ada Lovelace", "C. Babbage"], year: 2025, arxiv: "2501.01234", doi: "10.1000/xyz123", location: "Problem 4.2" },
-  researcher: { github: "ada-test", name: "Ada Lovelace", orcid: "0000-0002-1825-0097" },
+  researcher: { github: "ada-test", github_id: 101, name: "Ada Lovelace", orcid: "0000-0002-1825-0097" },
   submitted_by: "formalizer-x", lean: LEAN,
 };
 const E = entryFrom(RAW, LEAN);

@@ -106,7 +106,7 @@ def edit_editors(node_ids):
     return out
 
 
-def signoff(handle, pid, fp, head, reviews, comments, editors=None):
+def signoff(handle, pid, fp, head, reviews, comments, editors=None, uid=None):
     """The researcher's sign-off state from GitHub's records: (confirmed, evidence, notes). Only items whose author login
     is `handle` (any case) are read. The latest relevant act decides: a confirmation of the current version (approval of
     the head commit, or the line with the current fingerprint) or a withdrawal (request changes, or the withdraw line).
@@ -115,7 +115,9 @@ def signoff(handle, pid, fp, head, reviews, comments, editors=None):
     confirmation line counts only from a text that nobody but the researcher ever edited. A comment whose updated_at
     equals created_at was never edited; any other one (and every review body) is looked up in GitHub's edit history
     with `editors` (edit_editors() by default), and is not counted when that lookup fails. An approving review needs no
-    such check: its state cannot be edited, only dismissed. Withdrawals always count."""
+    such check: its state cannot be edited, only dismissed. Withdrawals always count.
+    uid: the numeric account id recorded in the file (researcher.github_id): an item counts only when GitHub reports
+    that id for its author too, so a renamed or recycled login cannot sign for the researcher."""
     editors = edit_editors if editors is None else editors
     h = handle.lower()
     confirm_line = f"{rc.CONFIRM} {pid} {fp}".lower()
@@ -125,7 +127,7 @@ def signoff(handle, pid, fp, head, reviews, comments, editors=None):
     for kind, items in (("review", reviews), ("comment", comments)):
         for it in items:
             u = it.get("user") or {}
-            if (u.get("login") or "").lower() != h or u.get("type", "User") != "User":
+            if (u.get("login") or "").lower() != h or u.get("type", "User") != "User" or (uid is not None and u.get("id") != uid):
                 continue
             url = it.get("html_url", "")
             if kind == "review":
@@ -275,17 +277,20 @@ def evaluate(num):
     comments = api(f"repos/{REPO}/issues/{num}/comments?per_page=100", paginate=True) or []
     handle = None
     if obj and not ev["format"]:
-        handle = obj["researcher"]["github"]
-        ev["confirmed"], ev["evidence"], ev["notes"] = signoff(handle, obj["id"], ev["fp"], head, reviews, comments)
+        handle, uid = obj["researcher"]["github"], obj["researcher"]["github_id"]
+        ev["confirmed"], ev["evidence"], ev["notes"] = signoff(handle, obj["id"], ev["fp"], head, reviews, comments, uid=uid)
         try:
             u = api(f"users/{handle}")
-            ev["account"] = {"type": u.get("type"), "created_at": u.get("created_at", "")[:10], "name": u.get("name") or "",
+            ev["account"] = {"type": u.get("type"), "id": u.get("id"), "created_at": u.get("created_at", "")[:10], "name": u.get("name") or "",
                              "blog": u.get("blog") or "", "url": u.get("html_url") or f"https://github.com/{handle}"}
         except RuntimeError as e:
             ev["account"] = {"type": None, "error": str(e)[:120]}
         if not ev["account"] or ev["account"].get("type") != "User":
             ev["confirmed"] = False
             ev["blockers"].append(f"@{handle} is not a GitHub user account")
+        elif ev["account"].get("id") != uid:
+            ev["confirmed"] = False
+            ev["blockers"].append(f"researcher.github_id is {uid}, but GitHub gives the id {ev['account'].get('id')} for @{handle}: fix the file")
         if isinstance(obj.get("lean"), str) and not has_statement(obj["id"]):
             ev["compile"] = compile_state(head)
     latest = {}
@@ -330,7 +335,7 @@ def report(ev):
     out = [MARK, "**Researcher problem: sign-off**\n"]
     if obj and not ev["format"]:
         r = obj["researcher"]
-        out.append(f"- Researcher: {lit(r['name'])} (@{r['github']})" + (f", ORCID {r['orcid']} (self-declared in the file)" if r.get("orcid") else ""))
+        out.append(f"- Researcher: {lit(r['name'])} (@{r['github']}, GitHub id {r['github_id']})" + (f", ORCID {r['orcid']} (self-declared in the file)" if r.get("orcid") else ""))
         out.append(f"- From: {lit(citation(obj))}")
         a = ev.get("account") or {}
         if a.get("type") == "User":
@@ -380,7 +385,7 @@ def report(ev):
 def commit_message(ev):
     obj, r, e = ev["obj"], ev["obj"]["researcher"], ev["evidence"]
     return "\n".join([
-        f"Researcher: {plain(r['name'])} (@{r['github']})" + (f", ORCID {r['orcid']} (self-declared)" if r.get("orcid") else ""),
+        f"Researcher: {plain(r['name'])} (@{r['github']}, GitHub id {r['github_id']})" + (f", ORCID {r['orcid']} (self-declared)" if r.get("orcid") else ""),
         f"Paper: {plain(citation(obj))}",
         f"Lean statement confirmed by @{r['github']}: {e['how']}, {e['at']}" + (f", {e['url']}" if e.get("url") else ""),
         f"Identity checked by: {', '.join(ev['approvers'])}",

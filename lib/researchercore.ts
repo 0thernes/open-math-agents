@@ -6,7 +6,8 @@
  */
 
 export type Paper = { title: string; authors: string[]; year?: number; arxiv?: string; doi?: string; url?: string; location?: string };
-export type Researcher = { github: string; name: string; orcid?: string; affiliation?: string };
+/** github_id: the numeric account id the researcher signed off with (researcher_check.py requires it on new entries). */
+export type Researcher = { github: string; github_id?: number; name: string; orcid?: string; affiliation?: string };
 /** One entry of data/gen/researcher.json (scripts/build_data.mjs), from content/researcher/<id>.json. */
 export type ResearcherEntry = {
   id: string;
