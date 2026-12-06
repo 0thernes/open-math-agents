@@ -387,9 +387,19 @@ if [ "$VERDICT" = "accepted" ]; then
   lint_base_ready=0
   git -C base fetch -q --depth 1 origin main 2>/dev/null &&
     git -C base checkout -q FETCH_HEAD -- statements reductions data 2>/dev/null && lint_base_ready=1
-  # researcher problems (content/researcher/<id>.json): lint accepts their statement only with the confirmed text. Absent
-  # on main until the first one is merged, so its own checkout, which may fail.
-  git -C base checkout -q FETCH_HEAD -- content/researcher 2>/dev/null || :
+  # A statement of a researcher problem (content/researcher/<id>.json): lint accepts it only with the text the
+  # researcher confirmed. The entry is read from main through the API, not from FETCH_HEAD (the slots share base, and its
+  # FETCH_HEAD can be another slot's pull request head): only this id's entry, replaced on every run. No entry on main
+  # (404) is the usual case; any other failed read holds the pull request (asked again later) instead of a rejection.
+  if [[ $FPATH == statements/*.lean ]]; then
+    mkdir -p base/content/researcher && rm -f "base/content/researcher/$PID.json"
+    if rj=$(timeout 30 gh api "repos/$REPO/contents/content/researcher/$PID.json?ref=main" --jq .content 2>rj.err) && [ -n "$rj" ]; then
+      printf '%s' "$rj" | base64 -d > "base/content/researcher/$PID.json" 2>/dev/null || {
+        rm -f "base/content/researcher/$PID.json"; touch order_hold.flag; echo "held: content/researcher/$PID.json unreadable, asked again later"; exit 0; }
+    elif ! grep -q 'HTTP 404' rj.err 2>/dev/null; then
+      touch order_hold.flag; echo "held: could not read content/researcher/$PID.json from main, asked again later"; exit 0
+    fi
+  fi
   if git -C base checkout -q FETCH_HEAD -- content/proposals 2>/dev/null && [[ -n $WRITER_ADMISSION ]] && (( lint_base_ready )); then
     git -C base rev-parse --verify 'FETCH_HEAD^{commit}' > writer-lint-base || :
   fi
