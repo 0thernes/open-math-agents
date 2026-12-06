@@ -13,7 +13,8 @@ merged when all of these hold:
        - approved the current head commit (GitHub's "Review changes -> Approve"), or
        - wrote, in a comment or a review, the line  Confirmed: researcher-problem <id> <fingerprint>
          where the fingerprint is that of the current file (tools/researcher_check.py fingerprint(): any change to the
-         file changes it, so a confirmation of an earlier version does not count);
+         file changes it, so a confirmation of an earlier version does not count), in a text nobody but the researcher
+         ever edited (maintainers can edit anyone's comment; GitHub's edit history is checked);
      and did not take it back since (a later "request changes" review, or a line  Withdrawn: researcher-problem <id>);
   3. a maintainer (write access) or a reviewer listed in .github/trusted-reviewers, other than the researcher and the
      author, approved the current head commit: they checked that the GitHub account belongs to the named author of the
@@ -67,48 +68,93 @@ def lines_of(body):
     return [l.strip() for l in (body or "").replace("\r", "").split("\n")]
 
 
-def signoff(handle, pid, fp, head, reviews, comments):
+EDITS_QUERY = ("query($ids:[ID!]!){nodes(ids:$ids){"
+               "... on IssueComment{id lastEditedAt userContentEdits(first:100){totalCount nodes{editor{login}}}} "
+               "... on PullRequestReview{id lastEditedAt userContentEdits(first:100){totalCount nodes{editor{login}}}}}}")
+
+
+def edit_editors(node_ids):
+    """GitHub's edit history of comments and reviews: {node id: set of lower-case logins that edited it}, an empty set
+    for one never edited. An editor GitHub does not name (a deleted account) is "?", and so is a history too long to
+    read whole. Nodes GitHub does not return are missing from the result (they count as not checked)."""
+    r = api("graphql", "POST", {"query": EDITS_QUERY, "variables": {"ids": sorted(node_ids)}}) or {}
+    out = {}
+    for n in ((r.get("data") or {}).get("nodes") or []):
+        if not n or not n.get("id"):
+            continue
+        if not n.get("lastEditedAt"):
+            out[n["id"]] = set()
+            continue
+        h = n.get("userContentEdits") or {}
+        eds = {(((e or {}).get("editor") or {}).get("login") or "?").lower() for e in h.get("nodes") or []}
+        if not eds or (h.get("totalCount") or 0) > len(h.get("nodes") or []):
+            eds.add("?")
+        out[n["id"]] = eds
+    return out
+
+
+def signoff(handle, pid, fp, head, reviews, comments, editors=None):
     """The researcher's sign-off state from GitHub's records: (confirmed, evidence, notes). Only items whose author login
     is `handle` (any case) are read. The latest relevant act decides: a confirmation of the current version (approval of
-    the head commit, or the line with the current fingerprint) or a withdrawal (request changes, or the withdraw line)."""
+    the head commit, or the line with the current fingerprint) or a withdrawal (request changes, or the withdraw line).
+
+    A comment or review keeps its author when someone else edits its text, and maintainers can edit any comment: a
+    confirmation line counts only from a text that nobody but the researcher ever edited. A comment whose updated_at
+    equals created_at was never edited; any other one (and every review body) is looked up in GitHub's edit history
+    with `editors` (edit_editors() by default), and is not counted when that lookup fails. An approving review needs no
+    such check: its state cannot be edited, only dismissed. Withdrawals always count."""
+    editors = edit_editors if editors is None else editors
     h = handle.lower()
     confirm_line = f"{rc.CONFIRM} {pid} {fp}".lower()
     confirm_prefix = f"{rc.CONFIRM} {pid} ".lower()
     withdraw_line = f"{rc.WITHDRAW} {pid}".lower()
-    acts, notes = [], []
-    for r in reviews:
-        u = r.get("user") or {}
-        if (u.get("login") or "").lower() != h or u.get("type", "User") != "User":
-            continue
-        at = r.get("submitted_at") or ""
-        if r.get("state") == "APPROVED":
-            if r.get("commit_id") == head:
-                acts.append((at, "confirm", f"approving review of {head[:12]}", r.get("html_url", "")))
+    acts, notes, unchecked = [], [], []
+    for kind, items in (("review", reviews), ("comment", comments)):
+        for it in items:
+            u = it.get("user") or {}
+            if (u.get("login") or "").lower() != h or u.get("type", "User") != "User":
+                continue
+            url = it.get("html_url", "")
+            if kind == "review":
+                at = it.get("submitted_at") or ""
+                if it.get("state") == "APPROVED":
+                    if it.get("commit_id") == head:
+                        acts.append((at, "confirm", f"approving review of {head[:12]}", url))
+                    else:
+                        notes.append("approved an earlier version (approve the current one, or post the confirmation line)")
+                elif it.get("state") == "CHANGES_REQUESTED":
+                    acts.append((at, "withdraw", "requested changes", url))
+                unedited = False
             else:
-                notes.append("approved an earlier version (approve the current one, or post the confirmation line)")
-        elif r.get("state") == "CHANGES_REQUESTED":
-            acts.append((at, "withdraw", "requested changes", r.get("html_url", "")))
-        for l in lines_of(r.get("body")):
-            ll = l.lower()
-            if ll == confirm_line:
-                acts.append((at, "confirm", "confirmation line in a review", r.get("html_url", "")))
-            elif ll.startswith(confirm_prefix):
-                notes.append("confirmed an earlier version of the file (its fingerprint changed since)")
-            elif ll == withdraw_line:
-                acts.append((at, "withdraw", "withdrawal line in a review", r.get("html_url", "")))
-    for c in comments:
-        u = c.get("user") or {}
-        if (u.get("login") or "").lower() != h or u.get("type", "User") != "User":
-            continue
-        at = max(c.get("created_at") or "", c.get("updated_at") or "")
-        for l in lines_of(c.get("body")):
-            ll = l.lower()
-            if ll == confirm_line:
-                acts.append((at, "confirm", "confirmation comment", c.get("html_url", "")))
-            elif ll.startswith(confirm_prefix):
-                notes.append("confirmed an earlier version of the file (its fingerprint changed since)")
-            elif ll == withdraw_line:
-                acts.append((at, "withdraw", "withdrawal comment", c.get("html_url", "")))
+                at = max(it.get("created_at") or "", it.get("updated_at") or "")
+                unedited = bool(it.get("created_at")) and it.get("created_at") == it.get("updated_at")
+            for l in lines_of(it.get("body")):
+                ll = l.lower()
+                if ll == confirm_line:
+                    act = (at, "confirm", f"confirmation line in a {kind}", url)
+                    if unedited:
+                        acts.append(act)
+                    else:
+                        unchecked.append((it.get("node_id"), act))
+                elif ll.startswith(confirm_prefix):
+                    notes.append("confirmed an earlier version of the file (its fingerprint changed since)")
+                elif ll == withdraw_line:
+                    acts.append((at, "withdraw", f"withdrawal line in a {kind}", url))
+    if unchecked:
+        ids = {nid for nid, _ in unchecked if nid}
+        try:
+            eds = editors(ids) if ids else {}
+        except Exception as e:  # noqa: BLE001 - not counted, said in the tally
+            eds = {}
+            notes.append(f"the edit history of an edited confirmation could not be read ({str(e)[:80]}); post a new comment")
+        for nid, act in unchecked:
+            who = eds.get(nid) if nid else None
+            if who is not None and who <= {h}:
+                acts.append(act)
+            elif who is not None:
+                notes.append("a confirmation edited by another account does not count: post a new comment with the line")
+            elif not any("could not be read" in n for n in notes):
+                notes.append("the edit history of an edited confirmation could not be checked; post a new comment with the line")
     if not acts:
         return False, None, sorted(set(notes))
     # same timestamp: a withdrawal wins

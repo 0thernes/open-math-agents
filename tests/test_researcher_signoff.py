@@ -51,7 +51,7 @@ def qualifies(login, strict=True):
 
 class FakeGitHub:
     def __init__(self, obj=None, files=None, reviews=(), comments=(), author="formalizer-x", draft=False, labels=(),
-                 checks=None, users=None, title="Researcher problem: twin primes"):
+                 checks=None, users=None, title="Researcher problem: twin primes", edits=None):
         self.obj = entry() if obj is None else obj
         blob = json.dumps(self.obj, ensure_ascii=False).encode()
         self.files = files if files is not None else [{"filename": f"content/researcher/{PID}.json", "status": "added", "sha": "blob1", "changes": 20}]
@@ -61,9 +61,24 @@ class FakeGitHub:
                    "draft": draft, "html_url": "https://github.com/o/r/pull/7", "title": title}
         self.checks = checks if checks is not None else [{"app": {"slug": "github-actions"}, "head_sha": HEAD, "status": "completed", "conclusion": "success"}]
         self.users = users if users is not None else {"ada-test": {"type": "User", "created_at": "2015-01-01T00:00:00Z", "name": "Ada Lovelace", "blog": "https://example.edu/~ada"}}
+        self.edits = edits or {}  # GraphQL node id -> list of editor logins (None: GitHub names no editor); absent: never edited
         self.writes = []
 
+    def graphql(self, fields):
+        assert fields["query"] == rs.EDITS_QUERY
+        if self.edits == "fail":
+            raise RuntimeError("POST graphql: 502")
+        nodes = []
+        for nid in fields["variables"]["ids"]:
+            eds = self.edits.get(nid)
+            nodes.append({"id": nid, "lastEditedAt": None} if eds is None else
+                         {"id": nid, "lastEditedAt": "2026-12-06T13:00:00Z",
+                          "userContentEdits": {"totalCount": len(eds), "nodes": [{"editor": None if e is None else {"login": e}} for e in eds]}})
+        return {"data": {"nodes": nodes}}
+
     def __call__(self, path, method="GET", fields=None, paginate=False):
+        if path == "graphql" and method == "POST":
+            return self.graphql(fields)
         if method != "GET":
             self.writes.append((method, path, fields))
             return {}
@@ -97,12 +112,14 @@ class FakeGitHub:
         return [w[2]["body"] for w in self.writes if w[1].endswith("/comments") or "/issues/comments/" in w[1]][-1]
 
 
-def review(login, state, commit=HEAD, at="2026-12-06T10:00:00Z", body="", typ="User"):
-    return {"user": {"login": login, "type": typ}, "state": state, "commit_id": commit, "submitted_at": at, "body": body, "html_url": f"https://github.com/o/r/pull/7#r-{login}"}
+def review(login, state, commit=HEAD, at="2026-12-06T10:00:00Z", body="", typ="User", node="R1"):
+    return {"user": {"login": login, "type": typ}, "state": state, "commit_id": commit, "submitted_at": at, "body": body,
+            "html_url": f"https://github.com/o/r/pull/7#r-{login}", "node_id": node}
 
 
-def comment(login, body, at="2026-12-06T11:00:00Z", typ="User"):
-    return {"user": {"login": login, "type": typ}, "body": body, "created_at": at, "updated_at": at, "html_url": f"https://github.com/o/r/pull/7#c-{login}"}
+def comment(login, body, at="2026-12-06T11:00:00Z", typ="User", node="C1", updated=None):
+    return {"user": {"login": login, "type": typ}, "body": body, "created_at": at, "updated_at": updated or at,
+            "html_url": f"https://github.com/o/r/pull/7#c-{login}", "node_id": node}
 
 
 FP = rc.fingerprint(entry())
@@ -190,6 +207,48 @@ class Spoofing(Base):
         self.assertFalse(self.run_pr(gh))
         gh = FakeGitHub(reviews=[review("ada-test", "APPROVED"), MAINT_OK], users={"ada-test": {"type": "Organization"}})
         self.assertFalse(self.run_pr(gh))
+
+
+class EditedText(Base):
+    """Maintainers can edit anyone's comment, and the comment keeps its author: a confirmation line counts only from a text
+    nobody but the researcher edited (GitHub's edit history)."""
+    EDITED = "2026-12-06T13:00:00Z"
+
+    def test_line_edited_into_the_researchers_comment_by_someone_else(self):
+        for eds in (["ada-test", "maint"], ["maint"], [None], ["ada-test", "mallory"]):
+            gh = FakeGitHub(comments=[comment("ada-test", LINE, updated=self.EDITED)], reviews=[MAINT_OK], edits={"C1": eds})
+            self.assertFalse(self.run_pr(gh), eds)
+            self.assertEqual(gh.merged(), [])
+            self.assertIn("does not count", gh.tally())
+
+    def test_edited_by_the_researcher_only(self):
+        gh = FakeGitHub(comments=[comment("ada-test", LINE, updated=self.EDITED)], reviews=[MAINT_OK], edits={"C1": ["ada-test", "Ada-Test"]})
+        self.assertTrue(self.run_pr(gh))
+
+    def test_history_unreadable_or_too_long(self):
+        gh = FakeGitHub(comments=[comment("ada-test", LINE, updated=self.EDITED)], reviews=[MAINT_OK], edits="fail")
+        self.assertFalse(self.run_pr(gh))
+        self.assertIn("could not be read", gh.tally())
+        with mock.patch.object(rs, "api", lambda *a, **k: {"data": {"nodes": [{"id": "C1", "lastEditedAt": "x", "userContentEdits": {
+                "totalCount": 101, "nodes": [{"editor": {"login": "ada-test"}}] * 100}}]}}):
+            self.assertEqual(rs.edit_editors({"C1"}), {"C1": {"ada-test", "?"}})
+
+    def test_review_body_needs_the_history_too(self):
+        gh = FakeGitHub(reviews=[review("ada-test", "COMMENTED", body=LINE), MAINT_OK], edits={"R1": ["maint"]})
+        self.assertFalse(self.run_pr(gh))
+        gh = FakeGitHub(reviews=[review("ada-test", "COMMENTED", body=LINE), MAINT_OK])  # never edited
+        self.assertTrue(self.run_pr(gh))
+
+    def test_an_unedited_comment_needs_no_lookup(self):
+        gh = FakeGitHub(comments=[comment("ada-test", LINE)], reviews=[MAINT_OK], edits="fail")
+        self.assertTrue(self.run_pr(gh))
+
+    def test_a_withdrawal_counts_even_when_edited(self):
+        gh = FakeGitHub(comments=[comment("ada-test", LINE, node="C1"),
+                                  comment("ada-test", f"{rc.WITHDRAW} {PID}", at="2026-12-06T12:00:00Z", updated=self.EDITED, node="C2")],
+                        reviews=[MAINT_OK], edits={"C2": ["maint"]})
+        self.assertFalse(self.run_pr(gh))
+        self.assertIn("withdrawn", gh.tally())
 
 
 class Versions(Base):

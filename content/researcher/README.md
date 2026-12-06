@@ -50,7 +50,8 @@ Check it locally: `python3 -I tools/researcher_check.py content/researcher/<id>.
    - the researcher has confirmed **this version** from the GitHub account named in `researcher.github`: an approving
      review ("Files changed" → "Review changes" → "Approve"), or a comment with the line
      `Confirmed: researcher-problem <id> <fingerprint>` given in the tally. Any change to the file needs a new
-     confirmation. Only the account's own review or comment counts: a name written in a file or a comment never does;
+     confirmation. Only the account's own review or comment counts: a name written in a file or a comment never does,
+     and a comment someone else edited does not count either (post a new one);
    - a maintainer (or a reviewer in `.github/trusted-reviewers`) approved it, after checking that the GitHub account is
      really the named author (for example from the researcher's web page or ORCID record);
    - the Lean statement compiles, nobody qualified requested changes, it is not a draft and not on hold.
