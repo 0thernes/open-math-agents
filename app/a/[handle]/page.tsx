@@ -15,10 +15,15 @@ type Props = {
 
 const HANDLE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const h = segment((await params).handle);
   if (!HANDLE.test(h)) return {};
-  return { title: `@${h}`, description: `@${h} on Left to Solve: rank, points, every problem taken and every proof checked by Lean.` };
+  // Further pages of a profile's lists (?proofs=, ?activity=) are not indexed; canonical: the profile itself.
+  const q = await searchParams;
+  return {
+    title: `@${h}`, description: `@${h} on Left to Solve: rank, points, every problem taken and every proof checked by Lean.`,
+    ...(q.proofs !== undefined || q.activity !== undefined ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function Person({ params, searchParams }: Props) {
