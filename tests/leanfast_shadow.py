@@ -3,7 +3,7 @@
 
 Nothing here touches a lane: files are only sent to leanfast and its answers compared with what our own pipeline decided.
 Only public files are used:
-  positives  merged proofs sampled from main (officially accepted by tools/check.sh)
+  positives  proofs added to main in the last POS_DAYS days, sent against their merge's first parent
   negatives  single-file proof PRs closed unmerged with a "does not compile" comment, labelled with the verdict on their
              HEAD commit (the last one checked: an older commit's rejection says nothing about the final file). A head
              that check-proof never finished (startup_failure, cancelled, fault, no run) is "unchecked_head", and a head
@@ -14,7 +14,7 @@ Negatives are informative only: a proof rejected weeks ago may compile now (its 
 server uses Lean's default options unless told otherwise.
 
 Env: LEANFAST_URL / LEANFAST_KEY_ID / LEANFAST_SECRET (as tools/leanfast.py), GH_TOKEN + GITHUB_REPOSITORY (to read
-closed PRs), MAIN_DIR (a blobless clone of main), OMA_COMMIT, N_POS (default 300), N_NEG (default 80), SEED.
+closed PRs), MAIN_DIR (a blobless clone of main), OMA_COMMIT, N_POS (default 300), POS_DAYS (default 6.5), N_NEG (default 80), SEED.
 Prints one JSON report; never prints the key or secret."""
 import json, os, random, re, subprocess, sys, time, pathlib, importlib.util, urllib.request, urllib.error, statistics
 
@@ -79,13 +79,45 @@ def non_lean(reason):
     return next((w for w in NON_LEAN if w in (reason or "").lower()), None)
 
 
-# Positives: a random sample of merged proofs (plus the 40 most recently touched, so new code paths are covered).
-names = [p for p in git("ls-tree", "-r", "--name-only", "HEAD", "proofs/").split() if p.endswith(".lean")]
-sample = sorted(set(rng.sample(names, min(N_POS, len(names)))))
-for i in range(0, len(sample), 200):
-    git("checkout", "HEAD", "--", *sample[i:i + 200])
-files = [{"id": "pos:" + p, "path": p, "content": (MAIN / p).read_text(encoding="utf-8"), "official": "accepted",
-          "official_reason": "merged on main"} for p in sample]
+# Positives: proofs first added to main in the last POS_DAYS days, each sent with oma_commit = the first parent of the
+# commit that added it (the state CI checked it against). A copy of a proof already on main is "already proved" under
+# the server's shortest-proof parity (since 6 Dec 22:18 UTC), so resending main's own files would test nothing. The
+# server accepts main commits up to 7 days old.
+import base64
+POS_DAYS = float(os.environ.get("POS_DAYS", "6.5"))
+since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - POS_DAYS * 86400))
+commits = []
+for pg in range(1, 11):
+    try:
+        got = gh(f"repos/{REPO}/commits?sha=main&path=proofs&since={since}&per_page=100&page={pg}")
+    except (urllib.error.HTTPError, ValueError):
+        break
+    commits += [c["sha"] for c in got]
+    if len(got) < 100:
+        break
+rng.shuffle(commits)
+files, pos_commits = [], set()
+for sha in commits:
+    if len(files) >= N_POS:
+        break
+    try:
+        c = gh(f"repos/{REPO}/commits/{sha}")
+        parent = c["parents"][0]["sha"]
+        for f in c.get("files", []):
+            if len(files) >= N_POS:
+                break
+            path = f["filename"]
+            if f.get("status") != "added" or not path.startswith("proofs/") or not path.endswith(".lean"):
+                continue
+            body = gh(f"repos/{REPO}/contents/{path}?ref={sha}")
+            files.append({"id": "pos:" + path, "path": path, "content": base64.b64decode(body["content"]).decode("utf-8"),
+                          "official": "accepted", "official_reason": f"added to main by {sha[:10]}",
+                          "oma_commit": parent, "landed_by": sha})
+            pos_commits.add(parent)
+    except (urllib.error.HTTPError, KeyError, IndexError, ValueError, UnicodeDecodeError):
+        continue
+sample = [f["path"] for f in files]
+out["positives_from"] = {"since": since, "commits_listed": len(commits), "parent_commits": len(pos_commits)}
 
 # Negatives: closed unmerged single-file proof PRs with a "does not compile" comment, labelled by their head commit.
 neg, unchecked, skipped, page = [], [], [], 1
@@ -134,12 +166,17 @@ out["counts"] = {"positives": len(sample), "negatives": sum(f["official"] == "re
                  "non_lean_skipped": len(skipped)}
 out["unchecked_head"], out["non_lean_skipped"] = unchecked, skipped
 
-# Send in batches of 50, follow events, record each answer.
+# Send in batches of at most 50 files sharing one oma_commit (positives: their merge's first parent; negatives: HEAD),
+# follow events, record each answer.
 seen, t0 = {}, time.time()
-for i in range(0, len(files), 50):
-    chunk = files[i:i + 50]
+groups = {}
+for f in files:
+    groups.setdefault(f.get("oma_commit") or out["oma_commit"], []).append(f)
+batches = [(commit, fs[i:i + 50]) for commit, fs in groups.items() for i in range(0, len(fs), 50)]
+out["batches"] = len(batches)
+for commit, chunk in batches:
     try:
-        sub = lf.request("POST", "/v1/batches", {"oma_commit": out["oma_commit"],
+        sub = lf.request("POST", "/v1/batches", {"oma_commit": commit,
                                                  "files": [{k: f[k] for k in ("id", "path", "content")} for f in chunk]})
     except Exception as e:
         for f in chunk:
@@ -158,7 +195,7 @@ for i in range(0, len(files), 50):
                 seen[r["id"]] = {"verdict": r.get("verdict"), "reason": str(r.get("reason"))[:300],
                                  "elapsed_ms": r.get("elapsed_ms"), "log": str(r.get("log") or "")[-700:],
                                  # check.sh parity fields (server side since 6 Dec 22:18 UTC): which checks ran and their outcome.
-                                 **{k: r[k] for k in ("checks", "parity", "env_pinned") if k in r}}
+                                 **{k: r[k] for k in ("checks", "parity", "env_pinned", "failed_check") if k in r}}
         if done:
             break
     for x in left:
@@ -170,8 +207,9 @@ rows = []
 for f in files:
     s = seen.get(f["id"], {"verdict": None})
     rows.append({"id": f["id"], "path": f["path"], "official": f["official"], "leanfast": s.get("verdict"),
+                 **({"oma_commit": f["oma_commit"]} if "oma_commit" in f else {}),
                  "reason": s.get("reason"), "elapsed_ms": s.get("elapsed_ms"),
-                 **{k: s[k] for k in ("checks", "parity", "env_pinned") if k in s},
+                 **{k: s[k] for k in ("checks", "parity", "env_pinned", "failed_check") if k in s},
                  **({"official_reason": f["official_reason"]} if f["official"] == "rejected" else {}),
                  **({"log": s.get("log")} if (f["official"], s.get("verdict")) in (("accepted", "rejected"), ("rejected", "accepted")) else {})})
 m = {}
@@ -180,7 +218,9 @@ for r in rows:
     m[k] = m.get(k, 0) + 1
 out["matrix"] = m
 pos = [r for r in rows if r["official"] == "accepted"]
-out["false_rejects"] = [r for r in pos if r["leanfast"] == "rejected"]
+# A positive rejected by the shortest-proof check (its path is on main again since) is CI's own answer, not a false reject.
+out["positives_shortest"] = sum(1 for r in pos if r["leanfast"] == "rejected" and r.get("failed_check") == "shortest")
+out["false_rejects"] = [r for r in pos if r["leanfast"] == "rejected" and r.get("failed_check") != "shortest"]
 out["false_reject_rate"] = round(len(out["false_rejects"]) / max(1, len(pos)), 4)
 out["positive_faults"] = [{"id": r["id"], "reason": r["reason"]} for r in pos if r["leanfast"] not in ("accepted", "rejected")][:40]
 out["negatives_accepted"] = [r for r in rows if r["official"] == "rejected" and r["leanfast"] == "accepted"]
