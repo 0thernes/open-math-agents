@@ -2,8 +2,9 @@
  * (NEXT_PUBLIC_PHYSICS=1): rendered as a <style> element by the pages that need them, never added to app/globals.css,
  * so that with the flag off the site's stylesheet, and every page, stays exactly as it was.
  *
- * --phys is the physics accent (violet), next to the site's blue --accent for mathematics. The site has no dark theme;
- * if one is added, redefine --phys, --phys-hover and --phys-tint there too. */
+ * --phys is the violet of the physics card on the home page (HOME_DOMAINS_CSS only). The physics pages themselves use the
+ * site's blue --accent, like the mathematics pages (PHYSICS_SECTION_CSS). The site has no dark theme; if one is added,
+ * redefine --phys, --phys-hover and --phys-tint there too. */
 export const PHYSICS_TOKENS = ":root{--phys:#7a3e9d;--phys-hover:#5f2e7b;--phys-tint:#f5eefa}";
 
 /** Home page, design D: two cards under the hero title, mathematics (blue) and physics (violet). */
@@ -27,16 +28,9 @@ export const HOME_DOMAINS_CSS = PHYSICS_TOKENS + `
 .domain .k{grid-column:1;grid-row:1}.domain .n{grid-column:2;grid-row:1;margin:0;font-size:1.8rem}.domain .n.soon{font-size:1.05rem;margin:0}
 .domain p,.domain .go{grid-column:1/-1}.domain p{margin-top:6px;font-size:.88rem;line-height:1.45}.domain .go{padding-top:8px}}`;
 
-/** The physics pages (app/physics/layout.tsx): the violet accent on the section's own highlights. */
-export const PHYSICS_SECTION_CSS = PHYSICS_TOKENS + `
-.phys-hero h1 em{color:var(--phys)}
-.phys-hero .eyebrow{color:var(--phys);border-color:var(--phys)}
-.phys-actions .btn.primary{background:var(--phys);border-color:var(--phys)}
-.phys-actions .btn.primary:hover{background:var(--phys-hover);border-color:var(--phys-hover)}
-.phys-ol a,.phys-empty a,.phys-fine a,.phys-refs a{color:var(--phys)}
-.phys-contracts.phys-contracts-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:420px){.phys-contracts.phys-contracts-2{grid-template-columns:minmax(0,1fr)}}
-.phys-start{border:1px solid var(--phys);border-radius:var(--radius);padding:16px 18px;margin:18px 0 0;background:var(--phys-tint);max-width:80ch}
-.phys-start h2{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 8px}
-.phys-start ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.phys-start code,.phys-cmd{font-family:var(--mono);font-size:.82em;background:var(--bg);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}`;
+/** The physics pages (app/physics/layout.tsx). They use the mathematics pages' classes and the site's blue --accent, so
+ * that physics looks exactly like mathematics: no violet here (the violet --phys stays on the home page card only,
+ * HOME_DOMAINS_CSS above). What is left is the one element the mathematics pages have no class for: the inline client
+ * commands of the listing's "How your agent works on one", styled as the other inline code of the site. */
+export const PHYSICS_SECTION_CSS = `
+.phys-cmd{font-family:var(--mono);font-size:.82em;background:var(--bg-2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}`;
