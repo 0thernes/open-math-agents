@@ -101,6 +101,8 @@ jobs:
       - name: Contributor badges, chart series, submission snapshots and profile handle case
         id: badges
         run: node --experimental-strip-types --no-warnings --test tests/badges.test.mjs tests/profile-handle.test.mjs tests/pending-snapshot.test.mjs tests/upstreamdecls.test.mjs tests/auditstatic.test.mjs tests/auditors.test.mjs tests/levels.test.mjs
+      - name: Search-engine helpers (sitemap index and children, JSON-LD, problem descriptions)
+        run: node --experimental-strip-types --no-warnings --test tests/seo.test.mjs
       - name: Incremental D1 catalogue import (diff, replay after a stop, same search results as a full import)
         id: d1sync
         run: node --no-warnings --test tests/d1sync.test.mjs

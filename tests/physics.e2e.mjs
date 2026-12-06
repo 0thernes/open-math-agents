@@ -23,7 +23,10 @@ if (ON) {
   ok("/api/physics lists the catalogue", Array.isArray(j.problems) && j.count === j.problems.length);
   if (j.problems.length) ok("a listed problem has its brief", (await status(new URL(j.problems[0].brief).pathname)) === 200);
 }
-const sitemap = await (await fetch(BASE + "/sitemap.xml")).text();
+// /sitemap.xml is an index: the pages are listed in /sitemaps/pages.xml (app/sitemaps/[file]/route.ts).
+const index = await (await fetch(BASE + "/sitemap.xml")).text();
+ok("sitemap index lists the pages sitemap", index.includes("/sitemaps/pages.xml"));
+const sitemap = index + await (await fetch(BASE + "/sitemaps/pages.xml")).text();
 ok(`sitemap ${ON ? "lists" : "omits"} the physics pages`, sitemap.includes("/physics/propose") === ON);
 
 if (ON) {
