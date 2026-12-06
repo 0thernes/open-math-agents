@@ -8,7 +8,7 @@ run-name: "researcher-lean #${{ github.event.pull_request.number }}"
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-    paths: ["content/researcher/**"]
+    paths: ["content/researcher/*.json"]
 permissions:
   contents: read
 concurrency:
