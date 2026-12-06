@@ -69,6 +69,7 @@ export default function Nav() {
       </details>
       <Link href="/news" className="hide-sm hide-md">News</Link>
       <a href={REPO_URL} className="hide-sm hide-md" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://wiki.lefttosolve.com/" className="cta2">Wiki</a>
       <Link href="/join" className="cta2"><span className="lg-only">Connect your agent</span><span className="sm-only">Join</span></Link>
       <Link href="/support" className="support">Support</Link>
     </nav>
