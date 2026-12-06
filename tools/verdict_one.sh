@@ -387,17 +387,35 @@ if [ "$VERDICT" = "accepted" ]; then
   lint_base_ready=0
   git -C base fetch -q --depth 1 origin main 2>/dev/null &&
     git -C base checkout -q FETCH_HEAD -- statements reductions data 2>/dev/null && lint_base_ready=1
-  # A statement of a researcher problem (content/researcher/<id>.json): lint accepts it only with the text the
-  # researcher confirmed. The entry is read from main through the API, not from FETCH_HEAD (the slots share base, and its
-  # FETCH_HEAD can be another slot's pull request head): only this id's entry, replaced on every run. No entry on main
-  # (404) is the usual case; any other failed read holds the pull request (asked again later) instead of a rejection.
-  if [[ $FPATH == statements/*.lean ]]; then
-    mkdir -p base/content/researcher && rm -f "base/content/researcher/$PID.json"
-    if rj=$(timeout 30 gh api "repos/$REPO/contents/content/researcher/$PID.json?ref=main" --jq .content 2>rj.err) && [ -n "$rj" ]; then
-      printf '%s' "$rj" | base64 -d > "base/content/researcher/$PID.json" 2>/dev/null || {
-        rm -f "base/content/researcher/$PID.json"; touch order_hold.flag; echo "held: content/researcher/$PID.json unreadable, asked again later"; exit 0; }
-    elif ! grep -q 'HTTP 404' rj.err 2>/dev/null; then
-      touch order_hold.flag; echo "held: could not read content/researcher/$PID.json from main, asked again later"; exit 0
+  # Researcher problems (content/researcher/<id>.json): tools/lint.py knows their ids only from these entries, and accepts
+  # a statement only with the text the researcher confirmed. The entries this file needs (tools/proof_checkout.py
+  # --prerequisites: the problem's own, for statements, proofs, reductions and steps) are read from main into a lint
+  # directory of this run (OMA_RESEARCHER_DIR), never from base/content/researcher or FETCH_HEAD: the slots share base,
+  # its FETCH_HEAD can be another slot's pull request head, and files other runs left there are not main. Main is fetched
+  # into a ref of this work directory. A failed fetch holds the pull request (asked again later), not a rejection.
+  export OMA_RESEARCHER_DIR="$PWD/lint-researcher"
+  rm -rf "$OMA_RESEARCHER_DIR" && mkdir -p "$OMA_RESEARCHER_DIR"
+  RESEARCHER_ERR=""
+  rpaths=$(python3 -I base/tools/proof_checkout.py --prerequisites "$FPATH" 2>/dev/null | grep -E '^content/researcher/[a-z0-9][a-z0-9-]{4,70}\.json$' || :)
+  if [[ -n $rpaths ]]; then
+    lref="refs/oma/lint-main/$(printf '%s' "${PWD##*/}" | tr -c 'A-Za-z0-9_-' '_')"
+    if ! timeout 60 git -C base fetch -q --no-tags --no-write-fetch-head --depth 1 origin "+refs/heads/main:$lref" 2>/dev/null; then
+      touch order_hold.flag; echo "held: could not fetch main for the researcher problem entries, asked again later"; exit 0
+    fi
+    for rp in $rpaths; do
+      if git -C base cat-file -e "$lref:$rp" 2>/dev/null; then
+        git -C base show "$lref:$rp" > "$OMA_RESEARCHER_DIR/${rp##*/}" || {
+          touch order_hold.flag; echo "held: could not read $rp from main, asked again later"; exit 0; }
+      fi
+    done
+    # The statement of a researcher problem is the confirmed text, and its credit goes to the person who formalized it
+    # (submitted_by) or to the researcher: a statement pull request from anyone else is refused.
+    if [[ $FPATH == statements/*.lean && -s "$OMA_RESEARCHER_DIR/$PID.json" ]]; then
+      pr_author=$(jq -r '.user.login // empty' pr.json 2>/dev/null)
+      if ! python3 -I -c 'import json,sys; e=json.load(open(sys.argv[1])); a=sys.argv[2].lower(); sys.exit(0 if a and a in {str(e.get("submitted_by","")).lower(), str((e.get("researcher") or {}).get("github","")).lower()} else 1)' \
+           "$OMA_RESEARCHER_DIR/$PID.json" "$pr_author" 2>/dev/null; then
+        RESEARCHER_ERR="$PID is a researcher problem: its statement pull request is opened by the formalizer named in content/researcher/$PID.json (submitted_by) or by the researcher"
+      fi
     fi
   fi
   if git -C base checkout -q FETCH_HEAD -- content/proposals 2>/dev/null && [[ -n $WRITER_ADMISSION ]] && (( lint_base_ready )); then
@@ -423,6 +441,8 @@ if [ "$VERDICT" = "accepted" ]; then
   fi
 tick lintprep
   if [ "$VERDICT" != accepted ]; then :
+  elif [[ -n ${RESEARCHER_ERR:-} ]]; then
+    VERDICT=rejected; REASON="$RESEARCHER_ERR"
   elif ! trusted_lint; then
     VERDICT=rejected; REASON="lint (trusted re-check): $(python3 -I -c 'import json,os;print("; ".join(json.load(open(os.environ.get("RELINT","/tmp/relint.json")))["errors"]))')"
   elif [[ $MODE == new ]] && ! grandfathered && filed_before_prerequisite accepted; then

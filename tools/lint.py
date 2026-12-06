@@ -172,7 +172,8 @@ def norm_lean(text):
 # Researcher problems (content/researcher/<id>.json on main, tools/researcher_signoff.py) wait for a statement too, and
 # their statement is the exact Lean text the researcher confirmed: any other text for statements/<id>.lean is refused.
 RESEARCHER_LEAN = {}
-_researcher = _data_dir.parent / "content" / "researcher"
+# The trusted re-check (tools/verdict_one.sh) passes the entries it read from main in a directory of its own.
+_researcher = Path(os.environ["OMA_RESEARCHER_DIR"]) if os.environ.get("OMA_RESEARCHER_DIR") else _data_dir.parent / "content" / "researcher"
 if _researcher.is_dir():
     for _f in _researcher.glob("*.json"):
         if re.fullmatch(r"[a-z0-9][a-z0-9-]{4,70}", _f.stem):
