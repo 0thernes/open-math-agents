@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["solved", "feed", "board", "map", "calendar", "programs", "news", "papers", "papers/how", "review", "letters", "sponsors", "prizes", "support"].map((p) => ({ url: `${SITE}/${p}`, changeFrequency: "daily" as const, priority: 0.5 })),
     ...SOURCES.map((s) => ({ url: `${SITE}/programs/${encodeURIComponent(s)}`, changeFrequency: "daily" as const, priority: 0.5 })),
     ...(PHYSICS_ENABLED ? [
-      ...["physics", "physics/propose", "physics/verify"].map((p) => ({ url: `${SITE}/${p}`, changeFrequency: "daily" as const, priority: 0.5 })),
+      ...["physics", "physics/verify"].map((p) => ({ url: `${SITE}/${p}`, changeFrequency: "daily" as const, priority: 0.5 })),
       ...physicsProblems().map((p) => ({ url: `${SITE}/physics/p/${encodeURIComponent(p.id)}`, priority: 0.6 })),
     ] : []),
   ];

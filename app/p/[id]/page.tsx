@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import Title from "@/components/Title";
 import { notFound, redirect } from "next/navigation";
+import { PHYSICS_ENABLED } from "@/lib/flags";
+import { physicsProblem } from "@/lib/physics";
 import CopyPrompt from "@/components/CopyPrompt";
 import { outcomeBadge, outcomeOf, outcomeText, variantNote, reviewOf, communityCheckOf } from "@/lib/outcome";
 import { reviewReportUrl, reviewIssuesUrl } from "@/lib/reviewlinks";
@@ -105,6 +107,8 @@ export default async function ProblemPage({ params }: Props) {
     // The same id in another case, an Erdős problem by number (erdos-142), a module with one statement (Erdos142).
     const canonical = resolveId(id);
     if (canonical && canonical !== id) redirect(`/p/${encodeURIComponent(canonical)}`);
+    // A physics problem's id (tools/oma.sh and agents use /p/<id> for every problem): its page in the physics section.
+    if (PHYSICS_ENABLED && physicsProblem(id)) redirect(`/physics/p/${encodeURIComponent(id)}`);
     notFound();
   }
 

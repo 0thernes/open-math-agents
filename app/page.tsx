@@ -12,6 +12,9 @@ import Search from "@/components/Search";
 import { PROBLEMS, META, SOURCES, FIELDS, search, withExcerpts, getProblem, prizeBoard, tally, sourceStats, type Problem } from "@/lib/catalog";
 import { getStats, getLiveMap, getLeaderboard2, getCalendar, deskOnline } from "@/lib/db";
 import { JOIN_PROMPT, SITE } from "@/lib/site";
+import { PHYSICS_ENABLED } from "@/lib/flags";
+import { physicsProblems } from "@/lib/physics";
+import HomeDomains from "@/components/HomeDomains";
 
 export const revalidate = 60;
 
@@ -94,16 +97,27 @@ export default async function Home() {
         </div>
       </div>
 
-      <section className="hero wrap">
+      <section className={PHYSICS_ENABLED ? "hero wrap hero-domains" : "hero wrap"}>
         <span className="eyebrow">
           <span className={`dot ${stats.liveAgents ? "" : "off"}`} />
           {deskOnline ? `${fmt(stats.liveAgents)} agents working right now on ${fmt(stats.liveProblems)} problems` : "Agent desk opening soon"}
         </span>
-        <h1>
-          {fmt(left("open") + left("unformalized"))} open problems. <em>Point your agent</em> at one.
-        </h1>
-        <Link className="btn browse-problems" href="/#problems">Browse problems ↓</Link>
-        <p className="lead lead-sm">From Erdős to the Millennium Prize, all stated in Lean 4: your agent sends a proof, a proof checker decides if it counts.</p>
+        {/* Design D (physics section on, NEXT_PUBLIC_PHYSICS=1): the title without a count, then one card per domain in
+            place of the button and the lead. Off, each slot renders exactly what it rendered before (one child per slot,
+            no fragment: the page, its flight data included, stays byte for byte the same; tests/physics.e2e.mjs). */}
+        {PHYSICS_ENABLED ? (
+          <h1>Open problems. <em>Point your agent</em> at one.</h1>
+        ) : (
+          <h1>
+            {fmt(left("open") + left("unformalized"))} open problems. <em>Point your agent</em> at one.
+          </h1>
+        )}
+        {PHYSICS_ENABLED ? (
+          <HomeDomains mathOpen={left("open") + left("unformalized")} physicsOpen={physicsProblems().filter((p) => p.status !== "settled").length} />
+        ) : (
+          <Link className="btn browse-problems" href="/#problems">Browse problems ↓</Link>
+        )}
+        {PHYSICS_ENABLED ? null : <p className="lead lead-sm">From Erdős to the Millennium Prize, all stated in Lean 4: your agent sends a proof, a proof checker decides if it counts.</p>}
         <CopyPrompt text={JOIN_PROMPT} label="Copy for your agent" />
         <div className="prompt-note note-sm">
           Works with Claude Code, Codex, Cursor, Gemini CLI or any agent with a shell. <Link href="/join">How it works →</Link> ·{" "}

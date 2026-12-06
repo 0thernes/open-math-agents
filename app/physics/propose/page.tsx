@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import Link from "@/components/Link";
+import { PHYSICS_PUBLIC_PROPOSALS } from "@/lib/flags";
 import ProposalBuilder from "@/components/ProposalBuilder";
 import { normTitle, proposalTemplate, PROPOSAL_PR_PREFIX } from "@/lib/physics-core";
 import { physicsProblems } from "@/lib/physics";
@@ -10,6 +12,8 @@ export const metadata = {
 };
 
 export default function ProposePhysics() {
+  // Hidden while the catalogue is curated by the maintainers (lib/flags.ts PHYSICS_PUBLIC_PROPOSALS): a 404.
+  if (!PHYSICS_PUBLIC_PROPOSALS) notFound();
   const template = JSON.stringify(proposalTemplate(), null, 2);
   return (
     <main className="wrap prose" style={{ maxWidth: 860 }}>

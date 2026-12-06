@@ -48,10 +48,7 @@ export default function PhysicsList({ rows, contracts, fields }: { rows: Physics
       {rows.length === 0 ? (
         <div className="phys-empty">
           <b>No physics problem yet.</b>
-          <p>
-            This catalogue is written by the community: every problem here was proposed by someone and accepted by a vote of other contributors.
-            Nobody has proposed one yet. <Link href="/physics/propose">Propose the first one →</Link>
-          </p>
+          <p>The first problems are being added by the maintainers, each with its verification contract. Meanwhile, the mathematics catalogue is open: <Link href="/#problems">browse problems →</Link></p>
         </div>
       ) : shown.length === 0 ? (
         <div className="phys-empty"><b>Nothing matches.</b> <button type="button" className="linkbtn" onClick={() => { setQ(""); setVerify(""); setField(""); }}>Clear the filters</button></div>
@@ -70,7 +67,7 @@ export default function PhysicsList({ rows, contracts, fields }: { rows: Physics
               <div className="side">
                 <span className={`badge ${r.status === "open" ? "open" : r.status === "settled" ? "solved" : "known"}`}>{r.statusLabel}</span>
                 {r.results > 0 && <span className="badge">{r.results} checked contribution{r.results === 1 ? "" : "s"}</span>}
-                <span className="phys-by">by @{r.proposer}{r.year ? ` · posed ${r.year}` : ""}</span>
+                {r.year ? <span className="phys-by">posed {r.year}</span> : null}
               </div>
             </Link>
           ))}
