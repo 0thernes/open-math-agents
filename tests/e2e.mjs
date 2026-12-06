@@ -19,6 +19,9 @@ const invalidCursor = await fetch(BASE + "/api/pending?handle=somebody&view=open
 ok("open rejection pages require a positive PR cursor", invalidCursor.status === 400 && (await invalidCursor.json()).error === "bad_request");
 
 const sample = async (q) => (await api(`/api/problems?limit=1&${q}`)).items[0].id;
+// The researcher write-up (app/p/[id]/writeup.md) exists only for researcher problems (content/researcher/<id>.json).
+const notResearch = await fetch(BASE + `/p/${encodeURIComponent(await sample("kind=open"))}/writeup.md`);
+ok("write-up route answers 404 for a problem that is not a researcher problem", notResearch.status === 404, `${notResearch.status}`);
 const pages = ["/", "/map", "/board", "/programs", "/programs/Erd%C5%91s%20Problems", "/solved", "/contributors", "/feed", "/calendar", "/live",
   "/graveyard", "/status", "/news", "/news/board-open", "/papers", "/papers/how", "/papers/wanted", "/review", "/letters", "/sponsors", "/prizes", "/support", "/verify", "/join", "/a/somebody"];
 for (const q of ["kind=open", "kind=known", "kind=warmup", "kind=unformalized&source=Wikipedia%20list%20(not%20formalized)",
