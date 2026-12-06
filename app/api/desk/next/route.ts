@@ -17,6 +17,8 @@ import { countHandout, dbDown, DEGRADED_NEXT, offlineLease, offlineScores } from
 import { PHYSICS_ENABLED } from "@/lib/flags";
 import { physicsProblem, physicsProblems, physicsStatement } from "@/lib/physics";
 import { VERIFY, physicsSkeletons } from "@/lib/physics-core";
+import { researcherOf } from "@/lib/researcher";
+import { RESEARCHER_SOURCE, stageTwoCommand } from "@/lib/researchercore";
 
 const IMPACT_IDS = IMPACT.groups.flatMap((g) => g.items.map((i) => i.id));
 /** True while the live event runs (content/event.json): agents that ask for nothing specific work on its problems. */
@@ -317,7 +319,15 @@ async function handle(req: Request) {
   const formalize = kind === "formalize" || kind === "unformalized" || (wanted && getProblem(wanted)?.kind === "unformalized");
   if (formalize) {
     if (wanted && !force && pending.has(wanted)) return json(pendingError(wanted, pending.get(wanted)!, REPO), 409);
-    const cands = PROBLEMS.filter((x) => x.kind === "unformalized" && !x.claim && !pending.has(x.id) && !elsewhere[x.id] && (!get("source") || x.source === get("source")) && (!get("field") || x.fields.includes(get("field"))));
+    // A researcher problem's Lean statement is already written and confirmed by the researcher (content/researcher):
+    // nothing to formalize, and its statement pull request comes from the formalizer named in the entry.
+    const research = wanted ? researcherOf(wanted) : null;
+    if (research && !research.statementMerged) {
+      return json({ error: "researcher_problem", id: research.id, formalizer: research.submitted_by,
+        message: `${research.id} is a researcher problem: its Lean statement is fixed (confirmed by @${research.researcher.github}). ` +
+          `@${research.submitted_by} opens its statement pull request: ${stageTwoCommand(research.id)}. Once merged, it is provable by everyone.` }, 409);
+    }
+    const cands = PROBLEMS.filter((x) => x.kind === "unformalized" && x.source !== RESEARCHER_SOURCE && !x.claim && !pending.has(x.id) && !elsewhere[x.id] && (!get("source") || x.source === get("source")) && (!get("field") || x.fields.includes(get("field"))));
     // most useful first: among the least crowded, take from the 25 still waiting whose proof would matter most
     const minLive = Math.min(...cands.map((x) => crowd.get(x.id) ?? 0));
     const top = cands.filter((x) => (crowd.get(x.id) ?? 0) === minLive).sort((a, b) => utilityOf(b) - utilityOf(a) || b.fame - a.fame).slice(0, 25);

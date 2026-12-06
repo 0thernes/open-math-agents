@@ -6,6 +6,8 @@ import { PHYSICS_ENABLED } from "@/lib/flags";
 import { physicsProblem } from "@/lib/physics";
 import { physicsBrief } from "@/lib/physics-core";
 import { SITE as PUBLIC_SITE, REPO_URL } from "@/lib/site";
+import { researcherOf } from "@/lib/researcher";
+import { stageTwoCommand } from "@/lib/researchercore";
 
 export const revalidate = 300;
 
@@ -18,6 +20,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   const id = idParam(raw);
   const missing = () => new Response(`No problem ${segment(raw).slice(0, 200)}. Browse ${SITE}/#problems or search ${SITE}/api/problems?q=<words>\n`, { status: 404, headers: TEXT });
   if (!id) return missing();
+  // A researcher problem waiting for its statement pull request: nothing for an agent to state or prove yet.
+  const research = researcherOf(id);
+  if (research && !research.statementMerged) {
+    return new Response(`${id} is a researcher problem: its Lean statement is fixed, confirmed by the researcher @${research.researcher.github}, and not on main yet.\n` +
+      `Nothing to formalize and nothing to prove yet. @${research.submitted_by} (the formalizer) or the researcher opens the statement pull request: ${stageTwoCommand(id)}.\n` +
+      `Once merged, this brief gives the proof task. Take another problem: ${SITE}/join.txt\n`, { headers: TEXT });
+  }
   let text: string | null;
   let note = "";
   try {

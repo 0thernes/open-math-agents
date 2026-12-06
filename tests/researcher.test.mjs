@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  paperUrl, paperLinks, paperCitation, authorList, proposedByText, citationSuffix, researchedBy, doubleCredit, sameLogin, leanOutline, writeupMarkdown,
+  paperUrl, paperLinks, stageTwoCommand, RESEARCHER_SOURCE, paperCitation, authorList, proposedByText, citationSuffix, researchedBy, doubleCredit, sameLogin, leanOutline, writeupMarkdown,
 } from "../lib/researchercore.ts";
 import { entryFrom, recordFrom } from "../tools/researcher_writeup.mjs";
 
@@ -47,6 +47,11 @@ test("paper links: arXiv first, then the DOI, then the URL", () => {
   assert.equal(paperUrl({ title: "t", authors: [], url: "javascript:alert(1)" }), null);  // never an href but https
   assert.deepEqual(paperLinks({ title: "t", authors: [], url: "http://example.org/p" }), []);
   assert.deepEqual(paperLinks(RAW.paper).map((l) => l.label), ["arXiv:2501.01234", "doi:10.1000/xyz123"]);
+});
+
+test("stage 2: the exact command, and the catalogue source", () => {
+  assert.equal(stageTwoCommand("x-y-z1"), 'python3 -I tools/researcher_check.py --lean content/researcher/x-y-z1.json > statements/x-y-z1.lean, then a pull request titled "statement: x-y-z1" adding only that file');
+  assert.match(fs.readFileSync(path.join(ROOT, "scripts/build_data.mjs"), "utf8"), new RegExp(`source: "${RESEARCHER_SOURCE}"`));
 });
 
 test("citation and the Proposed by line", () => {

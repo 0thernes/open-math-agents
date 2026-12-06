@@ -28,6 +28,13 @@ export type SolvedRecord = {
   pr_url?: string; contributors?: string[] | null; created_at: string;
 };
 
+/** The catalogue source of researcher problems (scripts/build_data.mjs uses the same string). */
+export const RESEARCHER_SOURCE = "Researcher problems";
+
+/** The stage-2 step: the confirmed Lean text written as the statement file, then a pull request adding only that file. */
+export const stageTwoCommand = (id: string) =>
+  `python3 -I tools/researcher_check.py --lean content/researcher/${id}.json > statements/${id}.lean, then a pull request titled "statement: ${id}" adding only that file`;
+
 /** GitHub logins compare without case. */
 export const sameLogin = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 

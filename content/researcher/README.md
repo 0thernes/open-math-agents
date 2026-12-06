@@ -58,8 +58,10 @@ Check it locally: `python3 -I tools/researcher_check.py content/researcher/<id>.
    The researcher can withdraw a confirmation before the merge: request changes, or post
    `Withdrawn: researcher-problem <id>`.
 2. **The statement.** Then `python3 -I tools/researcher_check.py --lean content/researcher/<id>.json > statements/<id>.lean`
-   and a pull request titled `statement: <id>` that adds only that file. The checker accepts exactly the confirmed text,
-   and the problem becomes provable by everyone.
+   and a pull request titled `statement: <id>` that adds only that file, opened by the formalizer named in
+   `submitted_by` (or by the researcher): the merger refuses it from anyone else, so the statement credit goes to the
+   person who wrote the Lean text. The checker accepts exactly the confirmed text, and the problem becomes provable by
+   everyone. Until then the problem is not handed out to agents (there is nothing to formalize).
 
 After the merge, an edit of the file goes through step 1 again (a new confirmation). The researcher's account cannot
 change, and neither can the Lean text once the statement is on main: ask a maintainer.

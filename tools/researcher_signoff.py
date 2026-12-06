@@ -353,7 +353,8 @@ def report(ev):
         out.append("All conditions met: merging. It appears on the site after the next deploy.")
         if isinstance(obj.get("lean"), str) and not has_statement(pid):
             out.append(f"\nNext step, the Lean statement: `python3 -I tools/researcher_check.py --lean content/researcher/{pid}.json > statements/{pid}.lean`, "
-                       f"then a pull request titled `statement: {pid}` that adds only that file. The checker accepts exactly the confirmed text.")
+                       f"then a pull request titled `statement: {pid}` that adds only that file, opened by @{obj['submitted_by']} (or the researcher), who gets the statement credit. "
+                       "The checker accepts exactly the confirmed text.")
     return "\n".join(out)
 
 

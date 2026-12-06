@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import { avatarUrl } from "@/lib/avatar";
 import { REPO_URL } from "@/lib/site";
-import { authorList, paperLinks, paperUrl, sameLogin, type ResearcherEntry, type SolvedRecord } from "@/lib/researchercore";
+import { authorList, paperLinks, paperUrl, sameLogin, stageTwoCommand, type ResearcherEntry, type SolvedRecord } from "@/lib/researchercore";
 
 /** The paper as a link with its identifiers: "Title" (Authors, 2025), Problem 4.2 · arXiv:… · doi:… */
 function PaperRef({ e }: { e: ResearcherEntry }) {
@@ -30,6 +30,21 @@ export function ProposedBy({ e }: { e: ResearcherEntry }) {
           ? <>The researcher confirmed that the Lean statement below says what the problem says (<a href={record} target="_blank" rel="noreferrer">sign-off record</a>).</>
           : <>The researcher confirmed the Lean statement (<a href={record} target="_blank" rel="noreferrer">sign-off record</a>); the problem becomes provable once <code>statements/{e.id}.lean</code> is merged.</>}
         {" "}A solution is credited to its solver and to the researcher.
+      </p>
+    </div>
+  );
+}
+
+/** A researcher problem whose statement is not merged yet: the confirmed Lean text, and the one step left (stage 2). */
+export function StageTwo({ e }: { e: ResearcherEntry }) {
+  return (
+    <div className="panel" id="lean">
+      <h4>The confirmed Lean statement: statements/{e.id}.lean</h4>
+      {e.lean ? <pre className="lean">{e.lean}</pre> : null}
+      <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>
+        Nothing to formalize: this is the text the researcher confirmed, and the checker accepts no other. The formalizer named in
+        the entry, <Link href={`/a/${e.submitted_by}`}>@{e.submitted_by}</Link> (or the researcher), opens its statement pull request,
+        which carries the statement credit: <code>{stageTwoCommand(e.id)}</code>. Once merged, the problem is provable by everyone.
       </p>
     </div>
   );
