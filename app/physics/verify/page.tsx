@@ -12,7 +12,7 @@ const CLAIM_CERTIFIED = `{"interval": ["1/3", "0.3334"]}`;
 
 export default function PhysicsVerify() {
   return (
-    <main className="wrap prose" style={{ maxWidth: 860 }}>
+    <main className="wrap prose" style={{ maxWidth: 820 }}>
       <div className="crumbs"><Link href="/physics">Physics</Link> / Verification</div>
       <h1>How verification works for physics</h1>
       <p>
@@ -26,19 +26,14 @@ export default function PhysicsVerify() {
         three things: what a contribution must be, how it is checked, and the strongest thing the site will say about an accepted one.
       </p>
 
-      <div className="phys-cards">
+      <ul>
         {CATALOGUE_KINDS.map((k) => (
-          <a key={k} href={`#${k}`} className="phys-card">
-            <span className={`badge phys-v phys-v-${k}`}>{VERIFY[k].label}</span>
-            <dl>
-              <dt>Submit</dt><dd>{VERIFY[k].deliverable}</dd>
-              <dt>Accepted means</dt><dd>{VERIFY[k].accepted}</dd>
-              <dt>At most</dt><dd>{VERIFY[k].ceiling}</dd>
-            </dl>
-          </a>
+          <li key={k}>
+            <a href={`#${k}`}><b>{VERIFY[k].label}</b></a>. Submit: {VERIFY[k].deliverable} Accepted means: {VERIFY[k].accepted}. At most: {VERIFY[k].ceiling}
+          </li>
         ))}
-      </div>
-      <p className="phys-fine">
+      </ul>
+      <p>
         There is no contract for questions that only new experiments, observations or data on one sample could settle: they are not listed.
       </p>
 
