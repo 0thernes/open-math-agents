@@ -14,7 +14,8 @@ import { physicsProblems } from "@/lib/physics";
 import HomeDomains from "@/components/HomeDomains";
 import { PROBLEMS, META, SOURCES, FIELDS, search, withExcerpts, getProblem, prizeBoard, tally, sourceStats, type Problem } from "@/lib/catalog";
 import { getStats, getLiveMap, getLeaderboard2, getCalendar, deskOnline } from "@/lib/db";
-import { JOIN_PROMPT } from "@/lib/site";
+import { JOIN_PROMPT, SITE, REPO_URL } from "@/lib/site";
+import { jsonLd } from "@/lib/seocore";
 
 export const revalidate = 60;
 
@@ -64,6 +65,16 @@ export async function generateMetadata() {
   return { title: { absolute: title }, description };
 }
 
+// Structured data for search engines: the site (its name in results) and the organization behind it (logo, source
+// repository). No SearchAction: the search box filters in place and has no results URL a search engine could fill in.
+const SITE_LD = jsonLd({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Left to Solve", inLanguage: "en", publisher: { "@id": `${SITE}/#organization` } },
+    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Left to Solve", url: SITE, logo: `${SITE}/icon-512.png`, sameAs: [REPO_URL] },
+  ],
+});
+
 export default async function Home() {
   const [stats, live, leaders, cal, supporters] = await Promise.all([getStats(), getLiveMap(), getLeaderboard2(), getCalendar(1), getSupporters()]);
   const today = cal[0];
@@ -88,6 +99,7 @@ export default async function Home() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_LD }} />
       {/* Temporary notice while the review backlog drains (owner's request, 1 Dec 2026): delete this block once it is back to normal. */}
       <div className="notice-bar" role="status">
         <div className="wrap">

@@ -13,7 +13,9 @@ import { Difficulty } from "@/components/ProblemRow";
 import { getProblem, getFull, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, TASK, answerPlaceholder, settledEntry, resolveId, type Problem } from "@/lib/catalog";
 import { getLiveMap, getActiveIds, getEvents, getSolved, getSteps, type Step, type Solved } from "@/lib/db";
 import { points as scorePoints } from "@/lib/points";
-import { renderStatement, plain } from "@/lib/render";
+import { renderStatement } from "@/lib/render";
+import { texPlain } from "@/lib/texplain";
+import { jsonLd, breadcrumbList, problemDescription } from "@/lib/seocore";
 import { STEP_RE, stepSkeleton, parseStep, refutedReductions, stepOnRefutedBranch } from "@/lib/steps";
 import { findStep, rootProblem } from "@/lib/stepinfo";
 import { SITE, REPO_URL } from "@/lib/site";
@@ -34,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = idParam((await params).id);
   if (!id) return {};
   const p = await getFull(id);
-  if (p) return { title: p.title, description: plain(p.statement || p.lean || p.title, 180), alternates: { canonical: `/p/${encodeURIComponent(p.id)}` } };
+  // The title and statement in plain Unicode (texPlain), not raw TeX: "$\sum 1/p$" in a search result reads as noise.
+  if (p) return { title: texPlain(p.title), description: problemDescription(p, texPlain(p.statement)), alternates: { canonical: `/p/${encodeURIComponent(p.id)}` } };
   const st = parseStep(id);
   return st ? { title: `Step H${st.k} of ${getProblem(st.parent)?.title ?? rootProblem(id)?.title ?? st.parent}`, robots: { index: false } } : {};
 }
@@ -190,8 +193,27 @@ export default async function ProblemPage({ params }: Props) {
   const upstream = p && !unformal && !p.formalizedHere ? `${META.upstream}/blob/${META.upstreamCommit}/${p.file}#L${p.line}` : null;
   const reductions = reductionList(id, steps, results, refuted, live);
 
+  // Structured data for search engines: the breadcrumb (home, program, problem) and the page's subject. Problems only;
+  // step pages are noindex (generateMetadata).
+  const pageUrl = `${SITE}/p/${encodeURIComponent(id)}`;
+  const ld = p && root ? jsonLd({
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbList([{ name: "Left to Solve", url: SITE }, { name: root.source, url: `${SITE}/programs/${encodeURIComponent(root.source)}` }, { name: texPlain(p.title) }]),
+      {
+        "@type": "WebPage", "@id": pageUrl, url: pageUrl, name: texPlain(p.title), isPartOf: { "@id": `${SITE}/#website` },
+        mainEntity: {
+          "@type": "CreativeWork", name: texPlain(p.title), description: problemDescription(p, texPlain(p.statement), 300),
+          genre: p.kind === "known" || p.kind === "warmup" ? "Known mathematical result" : "Open mathematical problem",
+          keywords: [p.source, ...p.fields].join(", "), creativeWorkStatus: solution ? "Solved" : p.kind === "known" || p.kind === "warmup" ? "Proved" : "Open",
+        },
+      },
+    ],
+  }) : null;
+
   return (
     <main className="wrap">
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
       <div className="crumbs">
         <Link href="/#problems">Problems</Link> / {root ? <Link href={`/programs/${encodeURIComponent(root.source)}`}>{root.source}</Link> : "Steps"}
         {step && <> / <Link href={`/p/${encodeURIComponent(step.parent)}#reductions`}>Parent reductions</Link></>}
