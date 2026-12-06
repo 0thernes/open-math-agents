@@ -51,13 +51,13 @@ def qualifies(login, strict=True):
 
 class FakeGitHub:
     def __init__(self, obj=None, files=None, reviews=(), comments=(), author="formalizer-x", draft=False, labels=(),
-                 checks=None, users=None, title="Researcher problem: twin primes", edits=None):
+                 checks=None, users=None, title="Researcher problem: twin primes", edits=None, base="main"):
         self.obj = entry() if obj is None else obj
         blob = json.dumps(self.obj, ensure_ascii=False).encode()
         self.files = files if files is not None else [{"filename": f"content/researcher/{PID}.json", "status": "added", "sha": "blob1", "changes": 20}]
         self.blob = {"size": len(blob), "content": base64.b64encode(blob).decode()}
         self.reviews, self.comments = list(reviews), list(comments)
-        self.pr = {"state": "open", "user": {"login": author}, "head": {"sha": HEAD}, "labels": [{"name": l} for l in labels],
+        self.pr = {"state": "open", "user": {"login": author}, "head": {"sha": HEAD}, "base": {"ref": base}, "labels": [{"name": l} for l in labels],
                    "draft": draft, "html_url": "https://github.com/o/r/pull/7", "title": title}
         self.checks = checks if checks is not None else [{"app": {"slug": "github-actions"}, "head_sha": HEAD, "status": "completed", "conclusion": "success"}]
         self.users = users if users is not None else {"ada-test": {"type": "User", "created_at": "2015-01-01T00:00:00Z", "name": "Ada Lovelace", "blog": "https://example.edu/~ada"}}
@@ -349,6 +349,12 @@ class Gates(Base):
             gh = FakeGitHub(files=files, reviews=self.ok)
             self.assertFalse(self.run_pr(gh), files)
             self.assertEqual(gh.status()["state"], "failure")
+
+    def test_only_into_main(self):
+        gh = FakeGitHub(reviews=self.ok, base="some-branch")
+        self.assertFalse(self.run_pr(gh))
+        self.assertIn("must target `main`", gh.tally())
+        self.assertEqual(gh.status()["state"], "failure")
 
     def test_format_errors_block(self):
         gh = FakeGitHub(obj=entry(fields=["Astrology"]), reviews=self.ok)

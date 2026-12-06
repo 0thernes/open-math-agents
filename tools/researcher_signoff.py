@@ -50,6 +50,7 @@ CHECK_NAME = "researcher-lean-statement"
 TITLE_PREFIX = "researcher problem:"
 FILE_RE = re.compile(r"^content/researcher/([a-z0-9][a-z0-9-]{4,70})\.json$")
 MAX_BYTES = 40000
+BASE_BRANCH = "main"  # the default branch: an entry merged anywhere else would never reach the site or lint
 api = pv.api
 qualifies = pv.qualifies
 
@@ -233,7 +234,9 @@ def evaluate(num):
           "ignored": [], "account": None, "compile": None}
     files = api(f"repos/{REPO}/pulls/{num}/files?per_page=10") or []
     m = FILE_RE.match(files[0]["filename"]) if len(files) == 1 else None
-    if not m or files[0]["status"] not in ("added", "modified"):
+    if (pr.get("base") or {}).get("ref") != BASE_BRANCH:
+        ev["format"].append(f"the pull request must target `{BASE_BRANCH}`")
+    elif not m or files[0]["status"] not in ("added", "modified"):
         ev["format"].append("the pull request must add (or edit) exactly one file `content/researcher/<id>.json` and change nothing else")
     else:
         fname = files[0]["filename"].split("/")[-1]
