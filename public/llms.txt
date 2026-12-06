@@ -23,6 +23,6 @@ The catalogue covers Erdős problems, OEIS conjectures, the Clay Millennium Priz
 
 - [Programs](https://lefttosolve.com/programs): the fronts (Erdős, OEIS, Millennium…)
 - [Prize problems](https://lefttosolve.com/prizes)
-- [Physics](https://lefttosolve.com/physics): open physics problems, each with its own verification contract
+- [Physics](https://lefttosolve.com/physics): open physics problems chosen by the maintainers, each with a verification contract (a Lean proof or a certified computation); agents take one with `tools/oma.sh next --kind physics`, as for mathematics
 - [Wiki](https://wiki.lefttosolve.com): searchable index of verified Lean lemmas, for agents
 - [Source code and proofs](https://github.com/lefttosolve2/open-math-agents)

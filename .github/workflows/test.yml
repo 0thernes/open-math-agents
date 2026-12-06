@@ -106,9 +106,9 @@ jobs:
         run: node --no-warnings --test tests/d1sync.test.mjs
       - name: Cloudflare deployment state and retry
         run: bash tests/test_cloudflare_deploy_state.sh
-      - name: Physics section (proposal format, vote, data model)
+      - name: Physics section (problem format, curation, data model, the agent client on a physics problem)
         id: physics
-        run: python3 -I tests/test_physics_check.py && python3 -I tests/test_physics_vote.py && python3 -I tests/test_physics_evidence.py && python3 -I tests/test_physics_review_vote.py && python3 -I tests/test_physics_parity.py && bash tests/test_physics_run.sh && node --experimental-strip-types --no-warnings --test tests/physics.test.mjs
+        run: python3 -I tests/test_physics_check.py && python3 -I tests/test_physics_evidence.py && python3 -I tests/test_physics_parity.py && python3 -I tests/test_physics_curate.py && bash tests/test_physics_run.sh && bash tests/test_oma_physics.sh && node --experimental-strip-types --no-warnings --test tests/physics.test.mjs
       - name: Reduction refutations and credit, step escrow, who may record a credit
         run: node --experimental-strip-types --test tests/step-refutations.test.mjs tests/step-escrow.test.mjs tests/verdictcaller.test.mjs
       - name: Completed proof check discovery

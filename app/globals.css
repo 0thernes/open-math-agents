@@ -837,36 +837,6 @@ html { scroll-padding-block-start: 76px; }
 .phys-details summary { cursor: pointer; font-weight: 600; }
 .prose .phys-fine { color: var(--muted); }
 
-/* physics proposal form (components/ProposalBuilder.tsx) */
-.pb { display: grid; gap: 16px; margin: 18px 0 8px; padding: 20px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg); }
-.pb-help { color: var(--faint); font-size: 0.85rem; margin: 0; }
-.pb-l { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
-.pb-l .input { font-weight: 400; }
-.pb textarea.input { resize: vertical; line-height: 1.5; font-family: var(--sans); }
-.pb-count { justify-self: end; margin-top: -24px; font-weight: 400; color: var(--faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-.pb-count.bad { color: var(--live); }
-.pb-id { display: flex; align-items: center; gap: 6px; font-weight: 400; font-family: var(--mono); font-size: 0.82rem; color: var(--faint); }
-.pb-id .input { font-family: var(--mono); font-size: 0.9rem; min-width: 0; flex: 1; }
-@media (max-width: 560px) { .pb { padding: 14px; } .pb-id { flex-wrap: wrap; } .pb-id > span:first-child { flex-basis: 100%; } }
-.pb-f { border: 0; padding: 0; margin: 0; min-width: 0; }
-.pb-f legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; padding: 0; }
-.pb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.pb-chips .tab:disabled { opacity: 0.45; cursor: default; }
-.pb-verify { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 640px) { .pb-verify { grid-template-columns: 1fr; } }
-.pb-radio { position: relative; display: grid; gap: 4px; padding: 12px 14px 12px 40px; border: 1px solid var(--line-2); border-radius: 12px; cursor: pointer; font-size: 0.86rem; color: var(--muted); }
-.pb-radio input { position: absolute; left: 14px; top: 15px; margin: 0; accent-color: var(--accent); }
-.pb-radio b { color: var(--text); font-size: 0.95rem; }
-.pb-radio.on { border-color: var(--accent); background: var(--accent-tint); }
-.pb-acc { color: var(--faint); font-size: 0.8rem; }
-.pb-row { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 12px; }
-@media (max-width: 640px) { .pb-row { grid-template-columns: 1fr; } }
-.pb-out { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
-.pb-status { font-size: 0.9rem; }
-.pb-ok { color: var(--ok); font-weight: 600; }
-.pb-errs { margin: 8px 0 0; padding-left: 1.2em; color: var(--live); font-size: 0.86rem; }
-.prose pre.pb-json { margin: 0; max-height: 320px; overflow: auto; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .searchbar.phys-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .searchbar.phys-search .select:last-child { grid-column: auto; }
@@ -885,8 +855,6 @@ html { scroll-padding-block-start: 76px; }
 .phys-feed li { grid-template-columns: auto 1fr; }
 .phys-feed time { white-space: nowrap; }
 @media (max-width: 560px) { .kv.phys-kv { grid-template-columns: 1fr; gap: 2px; } .kv.phys-kv dd { margin-bottom: 8px; } }
-.pb-prev { margin-top: -8px; font-size: 0.88rem; }
-.pb-preview { margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); font-size: 1.08rem; }
 
 /* a sponsor listed small at the owner's request (unofficial community): small logo, last */
 .sponsors.big .small img { height: 22px !important; max-width: 110px !important; opacity: .75; }
