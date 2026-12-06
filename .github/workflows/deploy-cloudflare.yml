@@ -27,8 +27,9 @@ env:
   # Optional, set as repository variables once live: a Stripe Payment Link (card, any country) and the GitHub Sponsors page.
   NEXT_PUBLIC_CARD_URL: ${{ vars.CARD_URL }}
   NEXT_PUBLIC_GITHUB_SPONSORS_URL: ${{ vars.GITHUB_SPONSORS_URL }}
-  # The physics section (/physics, its nav link and sitemap entries, /api/physics): inlined at build time, off without it.
-  NEXT_PUBLIC_PHYSICS: "1"
+  # The physics section (/physics, its nav link and sitemap entries, /api/physics): inlined at build time, off unless "1".
+  # Off until the new physics catalogue launches (maintainer decision, 6 Dec 2026).
+  NEXT_PUBLIC_PHYSICS: "0"
   SEED_D1_FULL: ${{ vars.SEED_D1_FULL }}
 jobs:
   deploy:
