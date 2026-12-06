@@ -1,0 +1,24 @@
+{
+  "id": "short-lowercase-id-with-hyphens",
+  "title": "Short, precise title of the problem",
+  "statement": "The open problem as stated in your paper, in markdown with $\\TeX$ math. Define every object and every quantifier, and say what counts as a solution (a proof, a counterexample, or either).",
+  "context": "Optional. What is known: partial results, best bounds, numerical evidence, related work. Two to six sentences.",
+  "fields": ["Number Theory"],
+  "paper": {
+    "title": "Exact title of the paper where the problem is posed",
+    "authors": ["First Author", "Second Author"],
+    "year": 2025,
+    "arxiv": "2501.01234",
+    "doi": "10.1000/xyz123",
+    "url": "https://arxiv.org/abs/2501.01234",
+    "location": "Question 5.2"
+  },
+  "researcher": {
+    "github": "your-github-login",
+    "name": "First Author",
+    "orcid": "0000-0002-1825-0097",
+    "affiliation": "Optional: your institution"
+  },
+  "submitted_by": "github-login-of-whoever-opens-the-pull-request",
+  "lean": "import Mathlib\n\nnamespace OMA.S_short_lowercase_id_with_hyphens\n\n/-- The problem, in one sentence. -/\ntheorem main : <the statement> := by\n  sorry\n\nend OMA.S_short_lowercase_id_with_hyphens\n"
+}

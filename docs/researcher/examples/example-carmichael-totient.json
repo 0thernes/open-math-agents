@@ -1,0 +1,25 @@
+{
+  "id": "example-carmichael-totient",
+  "title": "EXAMPLE ONLY: Carmichael's totient conjecture",
+  "statement": "Let $\\varphi$ be Euler's totient function. For every positive integer $m$, the equation $\\varphi(x) = m$ has either no solution or at least two solutions in positive integers $x$. Equivalently: for every positive integer $x$ there is a positive integer $y \\ne x$ with $\\varphi(y) = \\varphi(x)$. A solution is a proof of this, or a positive integer $x$ for which no such $y$ exists.",
+  "context": "Stated in Section 1 of the paper as one of two famous unsolved problems about the number $A(m)$ of solutions of $\\varphi(x) = m$: Carmichael's conjecture says no totient has multiplicity 1, and this remains open. The paper recalls that any counterexample exceeds $10^{10^{10}}$, and that either the conjecture holds or a positive proportion of totients are counterexamples. Its main result proves the companion conjecture of Sierpiński that every multiplicity $k \\ge 2$ occurs.",
+  "fields": [
+    "Number Theory"
+  ],
+  "paper": {
+    "title": "The number of solutions of φ(x) = m",
+    "authors": [
+      "Kevin Ford"
+    ],
+    "year": 1999,
+    "arxiv": "math/9907204",
+    "url": "https://arxiv.org/abs/math/9907204",
+    "location": "Section 1 (Introduction), first paragraph; Ann. of Math. (2) 150 (1999), 283-311"
+  },
+  "researcher": {
+    "github": "example-researcher",
+    "name": "Example Researcher (placeholder, not an author of the paper)"
+  },
+  "submitted_by": "example-formalizer",
+  "lean": "import Mathlib\n\nnamespace OMA.S_example_carmichael_totient\n\n/-- Carmichael's conjecture, as recalled by Ford: no value of Euler's function is taken exactly once.\nThe hypothesis 0 < x matters: in Mathlib `Nat.totient 0 = 0`, and 0 is the only x with totient 0,\nso without it the statement would be false for a trivial reason. -/\ntheorem main :\n    ∀ x : ℕ, 0 < x → ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ Nat.totient y = Nat.totient x := by\n  sorry\n\nend OMA.S_example_carmichael_totient\n"
+}

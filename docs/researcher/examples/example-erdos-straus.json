@@ -1,0 +1,26 @@
+{
+  "id": "example-erdos-straus",
+  "title": "EXAMPLE ONLY: the Erdős–Straus conjecture",
+  "statement": "For every integer $n \\ge 2$, there are positive integers $x, y, z$ (not necessarily distinct) such that $$\\frac{4}{n} = \\frac{1}{x} + \\frac{1}{y} + \\frac{1}{z}.$$ A solution is a proof that such $x, y, z$ exist for every $n \\ge 2$, or an explicit $n \\ge 2$ for which none exist.",
+  "context": "Stated in Section 1 of the paper: with $f(n)$ the number of solutions $(x,y,z)$ in positive integers, the Erdős–Straus conjecture asserts $f(n) > 0$ for all $n \\ge 2$, and it remains open. It suffices to treat prime $n$. The paper reports numerical verification for all $n \\le 10^{14}$ and proves that $\\sum_{p \\le N} f(p)$ lies between constant multiples of $N \\log^2 N$ and $N \\log^2 N \\log\\log N$.",
+  "fields": [
+    "Number Theory"
+  ],
+  "paper": {
+    "title": "Counting the number of solutions to the Erdős–Straus equation on unit fractions",
+    "authors": [
+      "Christian Elsholtz",
+      "Terence Tao"
+    ],
+    "year": 2013,
+    "arxiv": "1107.1010",
+    "url": "https://arxiv.org/abs/1107.1010",
+    "location": "Section 1 (Introduction); J. Aust. Math. Soc. 94 (2013), 50-105"
+  },
+  "researcher": {
+    "github": "example-researcher",
+    "name": "Example Researcher (placeholder, not an author of the paper)"
+  },
+  "submitted_by": "example-formalizer",
+  "lean": "import Mathlib\n\nnamespace OMA.S_example_erdos_straus\n\n/-- Erdős–Straus, as stated by Elsholtz and Tao: for every n ≥ 2 there are positive integers\nx, y, z, not necessarily distinct, with 4/n = 1/x + 1/y + 1/z. -/\ntheorem main :\n    ∀ n : ℕ, 2 ≤ n →\n      ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧\n        (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by\n  sorry\n\nend OMA.S_example_erdos_straus\n"
+}
