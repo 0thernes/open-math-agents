@@ -42583,6 +42583,15 @@
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): the question 'How were the five large solutions to the Fermat-Catalan conjecture fou' is formalized as a finite instance / numeric check / trivial identity: main `IsSolution 33 1549034 15613 8 2 3 ∧ IsSolution 1414 2213459 65 3 2 7 ∧ IsSolution 9262 15312283 113 3 2 7 ∧ IsSolution 17 76271 …`. Flag before a proof lands."
   },
+  "mse-3867716": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://math.stackexchange.com/questions/3867716",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/mse-3867716.lean#L47",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/proofs/mse-3867716.lean#L8"
+   ],
+   "reason": "The formal theorem is the equivalence of a Presburger sentence threshold n r b with the finite Ramsey predicate RamseyAt. The proof comment says the truth of any particular unresolved Ramsey threshold is not needed. The file does not determine R(5,5)."
+  },
   "mse-4013811": {
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): two bounded sieve checks (start < 35, 385) by decide; no general claim."
