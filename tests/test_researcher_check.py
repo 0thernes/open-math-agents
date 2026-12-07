@@ -132,6 +132,8 @@ class Format(unittest.TestCase):
         self.assertTrue(any("is not a listed problem" in x for x in errs(f, on_main={PID}, known=(set(), set()))))
         self.assertEqual(errs(f, on_main={PID}, known=({PID}, set())), [])
         self.assertTrue(any("lean_file: must be" in x for x in errs(dict(f, lean_file="statements/other.lean"), on_main={PID})))
+        solved = rc.check(f, f"{PID}.json", None, ({PID}, set()), set(), has_statement=lambda pid: True, is_solved=lambda pid: pid == PID)
+        self.assertTrue(any("already solved" in x for x in solved), solved)
 
     def test_lean_shape(self):
         self.assertTrue(any("namespace" in x for x in errs(entry(lean=LEAN.replace(NS, "OMA.S_wrong")))))
@@ -230,6 +232,24 @@ class LeanLint(unittest.TestCase):
 
 class Staging(unittest.TestCase):
     """The checks stage the entry, so tools/lint.py can compare a statement with the confirmed text."""
+
+    def test_every_batch_checkout_has_the_entries(self):
+        # tools/batch_check.sh stages lint inputs from its checkout of main and skips missing paths silently: a checkout
+        # without content/researcher would make lint refuse every proof of a researcher problem as an unknown id.
+        import re
+        runners = re.compile(r"batch_check\.sh|batch_pr\.sh|site_batch\.sh|site_lane\.sh")
+        checked = 0
+        for wf in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            text = wf.read_text(encoding="utf-8")
+            if wf.name == "test.yml" or not runners.search(text):
+                continue
+            lists = [m.group(1).split() for m in re.finditer(r"sparse-checkout set ([^\n]+)", text)]
+            lists += [re.findall(r"^\s+(\S+)\s*$", m.group(1), re.M) for m in re.finditer(r"sparse-checkout: \|\n((?:\s{10,}\S+\n)+)", text)]
+            for paths in lists:
+                if "statements" in paths:
+                    checked += 1
+                    self.assertIn("content/researcher", paths, f"{wf.name}: {paths}")
+        self.assertGreaterEqual(checked, 3)
 
     def test_prerequisites(self):
         self.assertEqual(proof_checkout.lint_prerequisites(f"statements/{PID}.lean"), [f"content/researcher/{PID}.json"])

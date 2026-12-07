@@ -73,6 +73,7 @@ EOF
   echo "old" > "$fx/seed/statements/old.lean"; echo "s2" > "$fx/seed/statements/s2.lean"
   git -C "$fx/seed" add -A && GIT_COMMITTER_DATE="2026-11-01T00:00:00Z" git -C "$fx/seed" commit -qm main   # statements long on main
   if [[ -n ${FRESH:-} ]]; then echo "fresh" > "$fx/seed/statements/fresh.lean"; git -C "$fx/seed" add -A && git -C "$fx/seed" commit -qm "a statement lands now"; fi
+  if [[ -n ${WITH_RESEARCHER:-} ]]; then mkdir -p "$fx/seed/content/researcher"; echo '{"id": "rp-x1234"}' > "$fx/seed/content/researcher/rp-x1234.json"; git -C "$fx/seed" add -A && git -C "$fx/seed" commit -qm "a researcher problem"; fi
   git -C "$fx/seed" push -q "file://$fx/origin.git" main
   git -C "$fx/seed" checkout -q -b batch
   echo "new statement" > "$fx/seed/statements/new.lean"     # accepted
@@ -86,6 +87,7 @@ EOF
   if [[ -n ${FRESH:-} ]]; then echo "proof of fresh" > "$fx/seed/proofs/fresh.lean"; fi
   if [[ -n ${WITH_ODD:-} ]]; then echo "odd" > "$fx/seed/notes@x|y.md"; fi
   if [[ -n ${WITH_REDUCTION:-} ]]; then echo "r" > "$fx/seed/reductions/s2.R1.lean"; echo "step" > "$fx/seed/proofs/s2.R1.H1.lean"; fi
+  if [[ -n ${WITH_RESEARCHER:-} ]]; then echo "confirmed text" > "$fx/seed/statements/rp-x1234.lean"; fi
   git -C "$fx/seed" add -A && git -C "$fx/seed" commit -qm batch
   git -C "$fx/seed" push -q "file://$fx/origin.git" "HEAD:refs/pull/7/head"
   head=$(git -C "$fx/seed" rev-parse HEAD)
@@ -479,5 +481,14 @@ d=$(cat "$fx/site-main-deadline" 2>/dev/null)
 # (the site claim's map of the open batches: a short budget, the pass's own map having just read what it could)
 [[ $(cat "$fx/site-map-budget" 2>/dev/null) == "60 60" ]] || fail "site_batch.sh's map budget in the loop: $(cat "$fx/site-map-budget" 2>/dev/null)"
 rm -f "$fx/repo/tools/site_batch.sh"
+
+# 18. A researcher problem's statement (content/researcher/<id>.json on main) never lands from a batch: it carries the
+# formalizer's credit and goes through its own pull request (tools/verdict_one.sh checks who opens it).
+WITH_RESEARCHER=1 setup; main0=$(git --git-dir="$fx/origin.git" rev-parse main)
+run || fail "batch with a researcher statement failed: $(tail -5 "$fx/err")"
+tip=$(git --git-dir="$fx/origin.git" rev-parse main)
+! git --git-dir="$fx/origin.git" diff --name-only "$main0" "$tip" | grep -q 'statements/rp-x1234.lean' || fail "a researcher statement landed from a batch"
+grep -qF '`statements/rp-x1234.lean` | rejected | statements/rp-x1234.lean is a researcher problem' <<< "$(jq -r .body "$fx/comment.json")" ||
+  fail "report lacks the researcher statement: $(jq -r .body "$fx/comment.json")"
 
 echo "batch pull requests: all checks passed"

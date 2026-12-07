@@ -149,7 +149,8 @@ jobs:
       - name: Main with history, for the checks and the batch commit
         run: |
           git clone -q --filter=blob:none --no-checkout "https://github.com/${{ github.repository }}" "$WS"
-          git -C "$WS" sparse-checkout set tools data reductions statements
+          # content/researcher: tools/lint.py knows researcher problems from their entries (tools/batch_check.sh stages them)
+          git -C "$WS" sparse-checkout set tools data reductions statements content/researcher
           git -C "$WS" checkout -q main
       # The shared open-batch map (tools/batch_lib.sh build_open_paths): the file lists of the batch heads read by the
       # last jobs on main that saved it (the loop's shard 0 and the site lanes, below), so this job does not start by reading ~4,000 heads again

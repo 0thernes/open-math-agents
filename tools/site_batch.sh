@@ -1033,6 +1033,11 @@ for (( i = 0; i < N; i++ )); do
   [[ -z ${VERDICT[$i]} ]] || continue
   p=${PATHS[$i]}
   if [[ ! $p =~ $SUB_RE ]]; then VERDICT[$i]=rejected; REASON[$i]="not a submission path"; continue; fi
+  # A researcher problem's statement carries the formalizer's credit (tools/verdict_one.sh checks who opens it): never from the site.
+  rid=${p#statements/}; rid=${rid%.lean}
+  if [[ $p == statements/* && -n $("${G[@]}" ls-tree --name-only "$START" -- "content/researcher/$rid.json" 2>/dev/null) ]]; then
+    VERDICT[$i]=rejected; REASON[$i]="statements/$rid.lean is a researcher problem's confirmed statement: it goes through its own pull request (statement: $rid), opened by the formalizer named in content/researcher/$rid.json or by the researcher"; continue
+  fi
   KIND[$i]=${p%%/*}
   for (( j = 0; j < i; j++ )); do
     if [[ ${PATHS[$j]} == "$p" ]]; then VERDICT[$i]=rejected; REASON[$i]="an earlier receipt (${SEQ[$j]}) has this file"; continue 2; fi

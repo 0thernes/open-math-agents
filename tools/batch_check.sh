@@ -22,7 +22,7 @@
 # sharing the runner never turns a proof that passes alone into a rejection.
 #
 # Env: SHARD SHARDS (this job takes the files whose crc32 % SHARDS == SHARD), BC (work dir), WS (checkout of main:
-# tools data reductions statements), OMA_FC, ELAN_HOME, BATCH_DEADLINE (unix time: no new check after it), LANES.
+# tools data reductions statements content/researcher), OMA_FC, ELAN_HOME, BATCH_DEADLINE (unix time: no new check after it), LANES.
 # State in $BC: done.tsv (pull request, head, time: verdict given, all shards), rej.tsv (heads check-proof rejected),
 # verdicts.jsonl; the census job of the workflow gathers them from the previous run's artifacts.
 set -uo pipefail

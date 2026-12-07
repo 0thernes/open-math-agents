@@ -19,7 +19,7 @@
 # Usage: batch_pr.sh <pull request number> | --queue (every open [batch] pull request, oldest first, at most
 # BATCH_QUEUE_MAX = 3) | --sweep (held credit of recent batches that became due) | --loop (open batches as they come,
 # the site's queue (tools/site_batch.sh, while the site is live) and the sweeps, for BATCH_LOOP_MINUTES).
-# Needs: REPO GH_TOKEN, WS (a sparse checkout of main with tools data reductions statements and full history, which this
+# Needs: REPO GH_TOKEN, WS (a sparse checkout of main with tools data reductions statements content/researcher and full history, which this
 # job moves), BC (work dir), and for the Lean check OMA_FC ELAN_HOME (as the batch checker). Optional: LANES (checks run
 # at once, 2), BATCH_MAX (files, 200), HOLD_HOURS (48), DRY_RUN=1 (check and report only), CREDIT_ONLY=1 (send the
 # credit of a batch already on main again; the site records each file under its own link, so sending again is safe),
@@ -265,6 +265,11 @@ else
     p=${PATHS[$i]} s=${STATUS[$i]}
     if [[ $p =~ $SUB_RE ]] && { [[ $s == A ]] || [[ $s == M && $p == proofs/* ]]; }; then
       KIND[$i]=${p%%/*}
+      # A researcher problem's statement carries the formalizer's credit (tools/verdict_one.sh checks who opens it): never from a batch.
+      rid=${p#statements/}; rid=${rid%.lean}
+      if [[ $p == statements/* && -n $("${G[@]}" ls-tree --name-only "$START" -- "content/researcher/$rid.json" 2>/dev/null) ]]; then
+        VERDICT[$i]=rejected; REASON[$i]="statements/$rid.lean is a researcher problem's confirmed statement: it goes through its own pull request (statement: $rid), opened by the formalizer named in content/researcher/$rid.json or by the researcher"; continue
+      fi
       BLOB[$i]=$("${G[@]}" rev-parse "$HEAD_SHA:$p") || { VERDICT[$i]=rejected; REASON[$i]="could not read the file"; }
     else
       VERDICT[$i]=rejected
