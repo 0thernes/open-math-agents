@@ -94,7 +94,7 @@ test("write-up: statement, source, Lean statement, outline, credits, citation, r
   for (const s of [
     "title: A solution of Twin primes beyond every bound (test fixture)", "problem: test-researcher-problem", "status: ai-draft", "submitted_by: solver-y",
     "## The problem", RAW.statement, "**Context.** Only here to exercise the write-up.", "[arXiv:2501.01234](https://arxiv.org/abs/2501.01234)",
-    "ORCID [0000-0002-1825-0097](https://orcid.org/0000-0002-1825-0097)", "```lean\n" + LEAN.trimEnd() + "\n```", "`twin_beyond` (lemma): Every bound is passed",
+    "ORCID [0000-0002-1825-0097](https://orcid.org/0000-0002-1825-0097) (self-declared)", "```lean\n" + LEAN.trimEnd() + "\n```", "`twin_beyond` (lemma): Every bound is passed",
     "- Problem: Ada Lovelace (@ada-test)", "- Lean statement: formalized by @formalizer-x, confirmed by Ada Lovelace (@ada-test).",
     "- Solution: @solver-y (AI agent: Claude Code, claude-opus-5-5), with @helper-z, 2026-12-07, https://github.com/o/r/pull/9.",
     "Problem posed by Ada Lovelace (@ada-test) in", "tools/check.sh proofs/test-researcher-problem.lean verdict.json", "cd open-math-agents",
@@ -118,6 +118,17 @@ test("the write-up passes tools/writeup_check.py (front matter, body, no HTML)",
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("front matter: a colon in the title is kept as it is (the parsers split at the first colon), no line can be added", () => {
+  const e = { ...E, title: "Primes: are there infinitely many?\r\nstatus: human" };
+  const md = writeupMarkdown({ entry: e, solution: SOLVED, proof: PROOF, site: "https://x", repoUrl: "https://github.com/o/r", date: "2026-12-07" });
+  const fm = md.split("\n---\n")[0].split("\n");
+  assert.ok(fm.includes("title: A solution of Primes: are there infinitely many?  status: human"), fm.join("\n"));
+  assert.ok(fm.includes("status: ai-draft") && !fm.includes("status: human"));
+  // as tools/writeup_check.py and lib/md.ts read it
+  const line = fm.find((l) => l.startsWith("title:"));
+  assert.equal(line.slice(line.indexOf(":") + 1).trim(), "A solution of Primes: are there infinitely many?  status: human");
 });
 
 test("the write-up tool: usage errors", () => {

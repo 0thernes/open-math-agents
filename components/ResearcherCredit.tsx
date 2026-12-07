@@ -23,7 +23,7 @@ export function ProposedBy({ e }: { e: ResearcherEntry }) {
     <div className="proposed-by" style={{ margin: "10px 0 0", fontSize: ".95rem" }}>
       <p style={{ margin: 0 }}>
         Proposed by <Link href={`/a/${r.github}`}><b>{r.name}</b></Link> (@{r.github}{r.affiliation ? `, ${r.affiliation}` : ""}), from <PaperRef e={e} />.
-        {r.orcid ? <> ORCID <a href={`https://orcid.org/${r.orcid}`} target="_blank" rel="noreferrer">{r.orcid}</a>.</> : null}
+        {r.orcid ? <> ORCID <a href={`https://orcid.org/${r.orcid}`} target="_blank" rel="noreferrer">{r.orcid}</a> (self-declared).</> : null}
       </p>
       <p style={{ margin: "2px 0 0", color: "var(--muted)", fontSize: ".85rem" }}>
         {e.statementMerged
