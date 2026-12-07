@@ -15,6 +15,7 @@
   },
   "researcher": {
     "github": "your-github-login",
+    "github_id": 1234567,
     "name": "First Author",
     "orcid": "0000-0002-1825-0097",
     "affiliation": "Optional: your institution"

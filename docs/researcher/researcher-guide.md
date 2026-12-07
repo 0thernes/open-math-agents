@@ -26,12 +26,13 @@ file. Delete optional keys you do not use (an empty value or `null` is refused).
 | `context` | optional: what is known, the best bounds, why it is open |
 | `fields` | 1 to 3 areas, for example `"Number Theory"` |
 | `paper` | `title`, `authors`, and at least one of `arxiv` (identifier only, such as `2501.01234`), `doi` (such as `10.1000/xyz123`) or `url`; optional `year` and `location` (for example `"Question 5.2"`) |
-| `researcher` | `github` (your login), `name` (as it appears among the paper's authors); optional `orcid`, `affiliation` |
+| `researcher` | `github` (your login), `github_id` (your account's number, shown at `https://api.github.com/users/<login>` as `"id"`; the formalizer can fill it in), `name` (as it appears among the paper's authors); optional `orcid`, `affiliation` |
 | `submitted_by` | GitHub login of whoever opens the pull request (you, or the person who formalizes it) |
 | `lean` | the Lean statement; usually written by the formalizer, not by you |
 
 Two worked examples are in `examples/`. They use well-known problems and real papers, but they are **examples only**:
-the researcher in them is a placeholder, not an author of the paper (so the checker refuses them on purpose with
+the researcher in them is a placeholder (login and account number included), not an author of the paper (so the
+checker refuses them on purpose with
 "researcher.name must be one of the paper's authors"), and both problems are already on the site.
 
 ## The steps
@@ -41,12 +42,15 @@ the researcher in them is a placeholder, not an author of the paper (so the chec
    says exactly what your problem says, confirm **from your own GitHub account** (the one in `researcher.github`):
    either "Files changed", "Review changes", "Approve", or a new comment containing exactly the line from the tally:
    `Confirmed: researcher-problem <id> <fingerprint>`. The fingerprint identifies this exact version: if anything in
-   the file changes afterwards, you will be asked to confirm again. Only your own account counts; a comment edited by
-   someone else does not. Confirming also agrees that the texts are published under CC BY-SA 4.0. If something is
+   the file changes afterwards, you will be asked to confirm again. Only your own account counts (checked by its
+   account number, so a login renamed and taken over by someone else cannot sign); a comment edited by someone else
+   does not. Confirming also agrees that the texts are published under CC BY-SA 4.0. If something is
    wrong, use "Request changes" or say what in a comment. To take a confirmation back before the merge, post
    `Withdrawn: researcher-problem <id>`.
 3. **Identity check.** A maintainer checks that the GitHub account really belongs to the named author, then approves.
-   You can make this quick: mention your GitHub account on your web page or in your ORCID record, or tell Leo.
+   A profile name or website on GitHub proves nothing, since anyone can set them. You can make this quick: name your
+   GitHub account on your institutional web page or in your ORCID record, or answer the maintainer's email to the
+   address given in your paper.
 4. **Publication.** The bot merges. The problem page shows "Proposed by <your name> (@login), from <paper>", with
    links to arXiv or the DOI, and a link to the sign-off record.
 5. **Statement.** The formalizer opens a second, routine pull request with the confirmed text as

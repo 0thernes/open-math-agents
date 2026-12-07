@@ -18,6 +18,7 @@
   },
   "researcher": {
     "github": "example-researcher",
+    "github_id": 1234567,
     "name": "Example Researcher (placeholder, not an author of the paper)"
   },
   "submitted_by": "example-formalizer",
