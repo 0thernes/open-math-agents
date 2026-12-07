@@ -40971,6 +40971,14 @@
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): the open problem is to characterize word-representable co-bipartite graphs; the statement covers one family (complements of paths)."
   },
+  "arxiv-2502.07031": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://arxiv.org/abs/2502.07031",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2502.07031.lean#L24"
+   ],
+   "reason": "The header says the formal statement is Sylvester divisibility and four index numbers from the table of Theorem 0.1. It says the polytopes, Lemma 3.9, and the Calabi-Yau varieties are not formalized. The merged file is that arithmetic."
+  },
   "arxiv-2502.11929": {
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): the question is whether P(n) determines n uniquely; the statement only says the image of n ↦ P(n) is infinite."
