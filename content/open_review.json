@@ -37764,6 +37764,15 @@
    ],
    "reason": "The question asks whether q in Ass(M/xM) lies in Supp(M/xM). That is the general fact Ass(N) is contained in Supp(N), as the top comment (score 7) and the asker's follow-up comment of 2010-06-02/03 already say. The proof header confirms that none of the other hypotheses are used. Trivial and settled in the source comments."
   },
+  "mo-450033": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://mathoverflow.net/questions/450033",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/mo-450033.lean#L17",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/proofs/mo-450033.lean#L8"
+   ],
+   "reason": "The header says the counterexample lives on the ordinary Euclidean plane. The merged proof instantiates the model with Fin 0 to the reals and discharges the jet hypothesis by Subsingleton.elim. A zero-dimensional subsingleton is the witness that was merged."
+  },
   "mo-450037": {
    "date": "2026-11-28",
    "pr": 29583,
