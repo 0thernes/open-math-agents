@@ -76326,6 +76326,14 @@
    ],
    "reason": "Night review: Not open: Vernitski's paper itself (arXiv:2610.01596, 'Some petal diagrams of the unknot are hard') shows by certified search that monotone simplification fails for 9-petal diagrams (108 hard diagrams); 62-line disproof."
   },
+  "arxiv-2610.31655": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://arxiv.org/abs/2610.31655",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2610.31655.lean#L8"
+   ],
+   "reason": "The header identifies the formal statement with Proposition A.4, equation (A.8), of Li, Perlstein, and Tessler. That proposition is a result proved in the paper. The merged file formalizes that proposition."
+  },
   "arxiv-2610.33032": {
    "date": "2026-12-01",
    "evidence": [
