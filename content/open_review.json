@@ -40919,6 +40919,14 @@
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): log-concavity of the maximal composition product E(n,k) is a side lemma, not the conjecture on A(p,n,k)."
   },
+  "arxiv-2309.09961": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://arxiv.org/abs/2309.09961",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2309.09961.lean#L7"
+   ],
+   "reason": "The header says the formal statement is two theorems from Section 3.3 that the paper already proves, about straightforward stepsize patterns. The proof comment repeats the bounds for t = 1 and for symmetric patterns of length 3. Those are the theorems the kernel was given."
+  },
   "arxiv-2312.05156": {
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): \"every LTI system's step response has infinite gain\" (no plant in the statement) is unrelated to the conjecture that no stabilizing LTI controller exists for the paper's system. 62 lines."
