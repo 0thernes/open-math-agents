@@ -38971,6 +38971,15 @@
    ],
    "reason": "The disproof exploits a printed off-by-one. With the entry's own data (offset 0), a(10..13) = 5233, 6445, 7777, 9233, while 62n^2+30n-55 gives 6445, 7777, 9233, 10813 at n = 10..13: the quadratic is just a(n+1). The proof only uses the clash between this index-shifted quadratic and Barker's g.f. at n = 13, so it settles nothing about the leaper ball's growth."
   },
+  "oeis-a131396": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://oeis.org/A131396",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/oeis-a131396.lean#L18",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/proofs/oeis-a131396.lean#L5"
+   ],
+   "reason": "The statement defines both A131394_is_permutation and A131396_is_complement_of_A131397 as True, and main is only the implication between those two propositions. The merged proof is intro followed by exact trivial. The complement conjecture named in the header is not the proposition the kernel accepted."
+  },
   "oeis-a131626": {
    "date": "2026-11-28",
    "evidence": [
