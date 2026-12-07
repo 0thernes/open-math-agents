@@ -15,6 +15,7 @@ import { SITE } from "@/lib/site";
 import { ago } from "@/lib/time";
 import { ShareXCard } from "@/components/ShareX";
 import { submissionMeaning, type Submission, type PrList } from "@/lib/submissions";
+import type { Social } from "@/lib/authcore";
 
 const VERB: Record<string, string> = { note: "Left notes on", claim: "Took", release: "Handed back", submit: "Sent a proof of", accepted: "Proved", rejected: "Proof rejected on", fault: "Checker fault on", reduced: "Split", formalized: "Stated in Lean" };
 const STATUS: Record<string, [string, string]> = { accepted: ["Checked", "ok"], rejected: ["Rejected", "bad"], submit: ["Sent", ""], claim: ["Taken", ""], release: ["Handed back", ""], fault: ["Fault", "bad"], reduced: ["Split", ""], formalized: ["Stated", "ok"] };
@@ -141,10 +142,12 @@ export type ProfileViewProps = {
   supporter?: Supporter | null;
   pages?: HistoryPages;
   subs: { items: Submission[]; list: PrList | null; now: { waiting: number; minutes: number } | null };
+  /** X and LinkedIn accounts verified through their OAuth logins by whoever linked this GitHub account (lib/auth.ts). */
+  social?: Social;
 };
 
 /** The contributor page (app/a/[handle]/page.tsx) from its data, so it can also be drawn from other data. */
-export default function ProfileView({ h, p, board, records, stepParent, supporter, subs, pages = {} }: ProfileViewProps) {
+export default function ProfileView({ h, p, board, records, stepParent, supporter, subs, pages = {}, social }: ProfileViewProps) {
   const prob = (id: string) => getProblem(id);
   const title = (id: string) => prob(id)?.title ?? settledEntry(id)?.title ?? id;
   const active = Boolean(p && (p.claims > 0 || p.solutions.length > 0 || p.events.length > 0));
@@ -198,6 +201,8 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
           <div>
             <div className="eyebrow2">
               <a href={`https://github.com/${h}`} target="_blank" rel="noreferrer">github.com/{h}</a>
+              {social?.x ? <> · <a href={`https://x.com/${social.x}`} target="_blank" rel="me noreferrer" title="Verified: linked by logging in with X">x.com/{social.x}</a></> : null}
+              {social?.linkedin ? <> · <span style={{ textTransform: "none", letterSpacing: 0 }} title="Verified: linked by logging in with LinkedIn">LinkedIn: {social.linkedin}</span></> : null}
               {mainField ? <> · {mainField.toUpperCase()}</> : null}
             </div>
             <h1>@{h} <SupporterBadge s={supporter} /></h1>

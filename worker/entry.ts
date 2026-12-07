@@ -12,7 +12,8 @@ export * from "vinext/server/fetch-handler";
 type ExecutionContext = { waitUntil(p: Promise<unknown>): void; passThroughOnException?(): void };
 type Handler = { fetch(req: Request, env: unknown, ctx: ExecutionContext): Promise<Response> };
 const inner = handler as unknown as Handler;
-const SKIP = /^\/(api|c|_next|__|cdn-cgi)(\/|$)/;
+// /login and /account are per visitor (session cookie: app/login, app/account): never stored.
+const SKIP = /^\/(api|c|_next|__|cdn-cgi|login|account)(\/|$)/;
 const ORIGIN = "https://lefttosolve.com";
 // Fingerprint of the client build: every script and stylesheet a page links to (hashed file names). It is part of the
 // cache key, because a deploy that changes those files removes the old ones (404): a page stored before it would load
