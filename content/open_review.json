@@ -45683,6 +45683,15 @@
    "date": "2026-12-01",
    "reason": "Night review: Easy special case: the question is open-ended ('what can we say about G?'); main only states the existence claim already made in the comments (some group of order 32 has the property)."
   },
+  "mo-187176": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://mathoverflow.net/questions/187176",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/mo-187176.lean#L11",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/proofs/mo-187176.lean#L6"
+   ],
+   "reason": "The statement quantifies over every compact Hausdorff space and does not require the space to be nonempty. The disproof applies the claim to Empty and Homeomorph.empty. The empty space is what makes the power-decomposition claim go through."
+  },
   "mo-187377": {
    "date": "2026-12-01",
    "reason": "Night review: Wrong target: the question asks for a formula for prod(1 - q^(k^2)) like Euler's pentagonal theorem; main instead states the asker's side guess from the comments (all coefficients are 0 or +-1), which a single coefficient computation refutes."
