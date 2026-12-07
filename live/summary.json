@@ -1,0 +1,24 @@
+{
+ "matrix": {},
+ "false_rejects": [],
+ "skipped": [],
+ "skipped_total": 0,
+ "cursor_resets": [],
+ "runs": [
+  {
+   "when": "2026-12-07T16:29:40Z",
+   "run": "47867086369",
+   "oma_commit": "bc3cb738e439c90d82a5a94ac6a39b1507ac8c52",
+   "new": 0,
+   "answered": 0,
+   "backlog": 0,
+   "skipped": 0,
+   "wall_s": 0.3,
+   "notes": [
+    "no cursor yet: following main from bc3cb738e439 (nothing sent this run)"
+   ]
+  }
+ ],
+ "since": "2026-12-07T16:29:40Z",
+ "false_reject_rate": null
+}
