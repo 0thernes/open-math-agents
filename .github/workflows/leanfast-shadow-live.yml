@@ -54,7 +54,7 @@ jobs:
           OUT_DIR: ${{ runner.temp }}/out
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
-          WAIT_S: "3300"
+          WAIT_S: "2400"
         run: |
           if [ -z "$LEANFAST_KEY_ID" ] || [ -z "$LEANFAST_SECRET" ]; then echo "LEANFAST_SHADOW_KEY_ID / LEANFAST_SHADOW_SECRET not set: nothing to do"; exit 0; fi
           python3 -I tools/leanfast_shadow_live.py | tee -a "$GITHUB_STEP_SUMMARY"

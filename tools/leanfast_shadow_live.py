@@ -37,7 +37,7 @@ annotation and recorded under "cursor_resets".
 Env: LEANFAST_URL / LEANFAST_KEY_ID / LEANFAST_SECRET (as tools/leanfast.py), MAIN_URL (git URL of the repository; main is
 cloned blobless into MAIN_DIR; unset: MAIN_DIR is used as it is), STATE_DIR (holds live/ of leanfast-results; empty on the
 very first run), OUT_DIR (where the new live/ files are written), RUN_ID, RUN_ATTEMPT, and optional MAX_FILES (200),
-BATCH (50), WAIT_S (3300), FIRST_SINCE_H (2).
+BATCH (50), WAIT_S (2400), FIRST_SINCE_H (2).
 Writes OUT_DIR/live/state.json, summary.json and rows-<UTC day>.jsonl (only this run's rows); a Markdown digest on stdout.
 Never stores file contents (only path, sha256, verdicts, reasons and a log tail for disagreements); never prints the key.
 """
@@ -409,7 +409,7 @@ def main():
     summary = load(state_dir / "live/summary.json", {})
     notes, now, t0 = [], iso(time.time()), time.time()
     max_files, batch_n = env_int("MAX_FILES", 200, 1), min(env_int("BATCH", 50, 1), 100)
-    deadline = t0 + env_int("WAIT_S", 3300, 1)
+    deadline = t0 + env_int("WAIT_S", 2400, 1)
     if os.environ.get("MAIN_URL"):
         clone_main(notes)
     head = git("rev-parse", "HEAD").strip()
