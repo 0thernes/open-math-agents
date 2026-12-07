@@ -56,7 +56,7 @@ def qualifies(login, strict=True):
 
 class FakeGitHub:
     def __init__(self, obj=None, files=None, reviews=(), comments=(), author="formalizer-x", draft=False, labels=(),
-                 checks=None, users=None, title="Researcher problem: twin primes", edits=None, base="main"):
+                 checks=None, users=None, title="Researcher problem: twin primes", edits=None, base="main", solved=()):
         self.obj = entry() if obj is None else obj
         blob = json.dumps(self.obj, ensure_ascii=False).encode()
         self.files = files if files is not None else [{"filename": f"content/researcher/{PID}.json", "status": "added", "sha": "blob1", "changes": 20}]
@@ -66,6 +66,7 @@ class FakeGitHub:
                    "draft": draft, "html_url": "https://github.com/o/r/pull/7", "title": title}
         self.checks = checks if checks is not None else [{"app": {"slug": "github-actions"}, "head_sha": HEAD, "status": "completed", "conclusion": "success"}]
         self.users = users if users is not None else {"ada-test": {"type": "User", "id": 101, "created_at": "2015-01-01T00:00:00Z", "name": "Ada Lovelace", "blog": "https://example.edu/~ada"}}
+        self.solved = set(solved)  # ids with proofs/<id>.lean on main
         self.edits = edits or {}  # GraphQL node id -> list of editor logins (None: GitHub names no editor); absent: never edited
         self.writes = []
 
@@ -97,6 +98,11 @@ class FakeGitHub:
             return self.reviews
         if path.startswith("repos/o/r/issues/7/comments"):
             return self.comments if "MARK" not in path else []
+        if path.startswith("repos/o/r/contents/proofs/"):
+            pid = path.split("/")[-1].split(".lean")[0]
+            if pid in self.solved:
+                return {"type": "file"}
+            raise RuntimeError("GET contents: gh: Not Found (HTTP 404)")
         if path.startswith("users/"):
             u = self.users.get(path.split("/", 1)[1])
             if u is None:
@@ -360,6 +366,28 @@ class Gates(Base):
             gh = FakeGitHub(obj=f, checks=[], comments=[comment("ada-test", line)], reviews=[MAINT_OK])
             self.assertTrue(self.run_pr(gh))
 
+    def test_lean_file_of_a_solved_problem_is_refused(self):
+        f = entry(lean_file=f"statements/{PID}.lean")
+        del f["lean"]
+        line = rc.signoff_line(f, rc.fingerprint(f, LEAN))
+        with mock.patch.object(rs, "local", lambda path: LEAN if path == f"statements/{PID}.lean" else None), \
+                mock.patch.object(rs.rc, "known_catalogue", lambda **kw: ({PID}, set())):
+            gh = FakeGitHub(obj=f, checks=[], comments=[comment("ada-test", line)], reviews=[MAINT_OK], solved={PID})
+            self.assertFalse(self.run_pr(gh))
+            self.assertIn("already solved", gh.tally())
+
+    def test_edit_keeps_the_formalizer(self):
+        old = json.dumps(entry())
+        files = [{"filename": f"content/researcher/{PID}.json", "status": "modified", "sha": "blob1"}]
+        with mock.patch.object(rs, "local", lambda path: old if path == f"content/researcher/{PID}.json" else None):
+            # anyone may propose the edit (the researcher confirms again); submitted_by stays the formalizer's
+            gh = FakeGitHub(obj=entry(title="A clearer title for the same problem"), files=files, reviews=self.ok, author="someone-else")
+            self.assertTrue(self.run_pr(gh))
+            self.assertIn("Edit of a merged entry, proposed by @someone-else", gh.tally())
+            gh = FakeGitHub(obj=entry(submitted_by="someone-else"), files=files, reviews=self.ok, author="someone-else")
+            self.assertFalse(self.run_pr(gh))
+            self.assertIn("an edit keeps the formalizer of the merged entry (@formalizer-x)", gh.tally())
+
     def test_only_the_one_file(self):
         two = [{"filename": f"content/researcher/{PID}.json", "status": "added", "sha": "blob1"},
                {"filename": ".github/workflows/researcher-lean.yml", "status": "modified", "sha": "blob2"}]
@@ -384,6 +412,13 @@ class Gates(Base):
     def test_draft_and_hold(self):
         self.assertFalse(self.run_pr(FakeGitHub(reviews=self.ok, draft=True)))
         self.assertFalse(self.run_pr(FakeGitHub(reviews=self.ok, labels=["proposal-hold"])))
+
+    def test_no_status_from_the_merger_loop(self):
+        gh = FakeGitHub(reviews=self.ok)
+        with mock.patch.dict(os.environ, {"RESEARCHER_STATUS": "0"}):
+            self.assertTrue(self.run_pr(gh))
+        self.assertFalse(any("/statuses/" in w[1] for w in gh.writes))
+        self.assertEqual(len(gh.merged()), 1)
 
     def test_dry_run_writes_nothing(self):
         gh = FakeGitHub(reviews=self.ok)

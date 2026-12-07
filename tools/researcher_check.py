@@ -130,14 +130,21 @@ def statement_on_main(pid, root=ROOT):
     return os.path.isfile(os.path.join(root, "statements", f"{pid}.lean"))
 
 
-def check(obj, filename, author=None, known=None, claimed=None, has_statement=None, previous=None):
+def proof_on_main(pid, root=ROOT):
+    return os.path.isfile(os.path.join(root, "proofs", f"{pid}.lean"))
+
+
+def check(obj, filename, author=None, known=None, claimed=None, has_statement=None, previous=None, is_solved=None):
     """Problems with the file (empty when acceptable).
     author: the pull request author (submitted_by must match). known: (ids, titles) already listed, or None to skip the
     duplicate check. claimed: ids of the other researcher problems. has_statement(id): whether statements/<id>.lean is on
     main (defaults to the local checkout). previous: the version on main, when the file is an edit of a merged entry: the
     researcher's account cannot change (a new account would take the credit), nor the Lean text once its statement is on
-    main (proofs may already rely on it)."""
+    main (proofs may already rely on it), nor submitted_by (the formalizer keeps the statement credit; the pull request
+    author of an edit can be anyone, as the researcher confirms again). is_solved(id): whether proofs/<id>.lean is on
+    main (defaults to the local checkout): a new lean_file entry cannot claim a problem already solved."""
     has_statement = has_statement or statement_on_main
+    is_solved = is_solved or proof_on_main
     errs = []
     if not isinstance(obj, dict):
         return ["the file must hold one JSON object"]
@@ -215,6 +222,9 @@ def check(obj, filename, author=None, known=None, claimed=None, has_statement=No
     sub = obj["submitted_by"]
     if not isinstance(sub, str) or not proposal_check.LOGIN_RE.match(sub):
         errs.append("submitted_by: your GitHub login")
+    elif isinstance(previous, dict):
+        if str(previous.get("submitted_by", "")).lower() != sub.lower():
+            errs.append(f"submitted_by: an edit keeps the formalizer of the merged entry (@{previous.get('submitted_by')}), who keeps the statement credit")
     elif author is not None and sub.lower() != author.lower():
         errs.append(f"submitted_by must be the pull request's author (@{author})")
 
@@ -265,6 +275,8 @@ def check(obj, filename, author=None, known=None, claimed=None, has_statement=No
                 errs.append("a problem with the same title is already listed; search the site first (or confirm its statement with lean_file)")
         elif pid not in ids:
             errs.append(f"lean_file: {pid} is not a listed problem")
+    if not errs and not has_lean and is_solved(pid):
+        errs.append(f"lean_file: {pid} is already solved (proofs/{pid}.lean is on main): a researcher problem is an open problem")
     return errs
 
 

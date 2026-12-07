@@ -28,7 +28,8 @@ records who signed off, how, and the fingerprint. Then the statement goes throug
 (statements/<id>.lean; tools/lint.py accepts only the confirmed text).
 
 Env: GH_TOKEN, REPO (owner/name). Optional: PR (one pull request number, from the triggering event; otherwise every open
-"Researcher problem" pull request), DRY_RUN=1 (report only, change nothing).
+"Researcher problem" pull request), DRY_RUN=1 (report only, change nothing), RESEARCHER_STATUS=0 (write no commit
+status: the merger loop's job has no statuses: write; researcher.yml, which has it, sets the status).
 """
 import base64
 import json
@@ -75,6 +76,16 @@ def local(path):
 
 def has_statement(pid):
     return local(f"statements/{pid}.lean") is not None
+
+
+def solved_on_main(pid):
+    """Whether proofs/<pid>.lean is on main (the trusted checkout leaves proofs/ out, so through the API). A read that
+    fails for another reason than 404 counts as solved: the entry waits for the next run."""
+    try:
+        api(f"repos/{REPO}/contents/proofs/{pid}.lean?ref={BASE_BRANCH}")
+        return True
+    except RuntimeError as e:
+        return "404" not in str(e)
 
 
 def lines_of(body):
@@ -192,6 +203,8 @@ def compile_state(head):
 
 
 def set_status(head, state, description, url):
+    if os.environ.get("RESEARCHER_STATUS") == "0":
+        return
     if DRY:
         print(f"status {state}: {description}")
         return
@@ -256,6 +269,7 @@ def evaluate(num):
                 prev_text = local(f"content/researcher/{fname}")
                 previous = None
                 if files[0]["status"] == "modified" or prev_text is not None:
+                    ev["edit"] = True
                     try:
                         previous = json.loads(prev_text) if prev_text is not None else None
                     except ValueError:
@@ -264,7 +278,7 @@ def evaluate(num):
                         ev["format"].append("an edit needs the merged version on main, readable")
                         previous = {}
                 errs = rc.check(obj, fname, author, rc.known_catalogue(skip_file=fname), set(rc.researcher_files(skip_file=fname)),
-                                has_statement=has_statement, previous=previous)
+                                has_statement=has_statement, previous=previous, is_solved=solved_on_main)
                 if not errs and isinstance(obj.get("lean"), str) and not has_statement(obj["id"]):
                     errs = rc.lean_lint(obj)
                 ev["format"] += errs
@@ -333,6 +347,8 @@ def report(ev):
     """The tally comment's text."""
     obj, num = ev["obj"], ev["num"]
     out = [MARK, "**Researcher problem: sign-off**\n"]
+    if ev.get("edit"):
+        out.append(f"- Edit of a merged entry, proposed by @{ev['author']} (the researcher confirms the new version again)")
     if obj and not ev["format"]:
         r = obj["researcher"]
         out.append(f"- Researcher: {lit(r['name'])} (@{r['github']}, GitHub id {r['github_id']})" + (f", ORCID {r['orcid']} (self-declared in the file)" if r.get("orcid") else ""))
