@@ -399,7 +399,13 @@ if [ "$VERDICT" = "accepted" ]; then
   rpaths=$(python3 -I base/tools/proof_checkout.py --prerequisites "$FPATH" 2>/dev/null | grep -E '^content/researcher/[a-z0-9][a-z0-9-]{4,70}\.json$' || :)
   if [[ -n $rpaths ]]; then
     lref="refs/oma/lint-main/$(printf '%s' "${PWD##*/}" | tr -c 'A-Za-z0-9_-' '_')"
-    if ! timeout 60 git -C base fetch -q --no-tags --no-write-fetch-head --depth 1 origin "+refs/heads/main:$lref" 2>/dev/null; then
+    # The slots fetch into the shared shallow base at the same time, and one can fail on its .git/shallow lock: tried 3 times.
+    rfetched=0
+    for rtry in 1 2 3; do
+      timeout 60 git -C base fetch -q --no-tags --no-write-fetch-head --depth 1 origin "+refs/heads/main:$lref" 2>/dev/null && { rfetched=1; break; }
+      (( rtry < 3 )) && sleep $(( rtry * 2 + RANDOM % 3 ))
+    done
+    if (( ! rfetched )); then
       touch order_hold.flag; echo "held: could not fetch main for the researcher problem entries, asked again later"; exit 0
     fi
     for rp in $rpaths; do
