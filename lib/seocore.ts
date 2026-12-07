@@ -93,3 +93,28 @@ export function breadcrumbList(crumbs: Crumb[]) {
     itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, ...(c.url ? { item: c.url } : {}) })),
   };
 }
+
+const PHYSICS_STATUS_PHRASE: Record<string, string> = {
+  open: "Open physics problem",
+  settled: "Settled physics problem",
+  flagged: "Physics problem, flagged by review",
+};
+
+/** How each verification contract (lib/physics-core.ts VERIFY) checks a result, as a phrase. */
+const PHYSICS_CONTRACT_PHRASE: Record<string, string> = {
+  lean: "a Lean proof",
+  certified: "a certified computation",
+  reproducible: "a reproducible computation",
+  review: "a reviewed argument",
+};
+
+/**
+ * The meta description of a physics problem page (/physics/p/<id>): status, fields and verification contract, then the
+ * statement in plain text. "Open physics problem (quantum field theory; statistical mechanics), checked by a Lean proof. …"
+ */
+export function physicsDescription(p: { status: string; verify: string; fields: string[]; title: string }, statement: string, max = 160): string {
+  const where = p.fields.slice(0, 2).filter(Boolean).join("; ");
+  const contract = PHYSICS_CONTRACT_PHRASE[p.verify];
+  const head = `${PHYSICS_STATUS_PHRASE[p.status] ?? "Physics problem"}${where ? ` (${where})` : ""}${contract ? `, checked by ${contract}` : ""}.`;
+  return clip(`${head} ${statement.trim() || p.title}`, max);
+}

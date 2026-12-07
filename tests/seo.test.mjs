@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-const { SITEMAP_CHUNK, xmlEscape, sitemapDate, urlsetXml, sitemapIndexXml, sitemapNames, problemSlice, jsonLd, clip, problemDescription, breadcrumbList } =
+const { SITEMAP_CHUNK, xmlEscape, sitemapDate, urlsetXml, sitemapIndexXml, sitemapNames, problemSlice, jsonLd, clip, problemDescription, physicsDescription, breadcrumbList } =
   await import("../lib/seocore.ts");
 
 test("the sitemap index covers every problem, 10,000 per child, past the 50,000-URL limit of one file", () => {
@@ -74,4 +74,13 @@ test("breadcrumbs: positions from 1, the last crumb without a link", () => {
   assert.deepEqual(b.itemListElement.map((x) => x.position), [1, 2, 3]);
   assert.equal(b.itemListElement[1].item, "https://lefttosolve.com/programs/OEIS");
   assert.ok(!("item" in b.itemListElement[2]));
+});
+
+test("physics problem descriptions: status, fields and contract first, then the statement, at most 160 characters", () => {
+  const p = { status: "open", verify: "lean", fields: ["quantum field theory", "statistical mechanics", "optics"], title: "Mass gap" };
+  const d = physicsDescription(p, "Prove that the theory has a positive mass gap. ".repeat(6));
+  assert.ok(d.startsWith("Open physics problem (quantum field theory; statistical mechanics), checked by a Lean proof. Prove that"), d);
+  assert.ok(d.length <= 160, String(d.length));
+  assert.equal(physicsDescription({ ...p, status: "settled", verify: "other", fields: [] }, ""), "Settled physics problem. Mass gap", "title when there is no statement");
+  assert.ok(physicsDescription({ ...p, status: "weird", verify: "certified" }, "x").startsWith("Physics problem (quantum field theory; statistical mechanics), checked by a certified computation."));
 });

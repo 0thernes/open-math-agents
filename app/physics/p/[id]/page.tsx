@@ -6,7 +6,9 @@ import { STATUS_LABEL, VERIFY, deliverables, physicsSkeletons, type PhysicsProbl
 import CopyPrompt from "@/components/CopyPrompt";
 import ShareX from "@/components/ShareX";
 import { physicsReportUrl, physicsReportsUrl, physicsSourceUrl } from "@/lib/physics-links";
-import { renderStatement, renderTitle, plain } from "@/lib/render";
+import { renderStatement, renderTitle } from "@/lib/render";
+import { texPlain } from "@/lib/texplain";
+import { jsonLd, breadcrumbList, physicsDescription } from "@/lib/seocore";
 import { decodeParam, REPO_URL, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
@@ -21,7 +23,8 @@ async function load(params: Props["params"]): Promise<PhysicsProblem | null> {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await load(params);
-  return p ? { title: `${p.title} (physics)`, description: plain(p.statement, 180), alternates: { canonical: `/physics/p/${encodeURIComponent(p.id)}` } } : {};
+  // Plain Unicode (texPlain), not raw TeX, as on the mathematics problem pages. og:url is the layout's ("./", this path).
+  return p ? { title: `${texPlain(p.title)} (physics)`, description: physicsDescription(p, texPlain(p.statement)), alternates: { canonical: `/physics/p/${encodeURIComponent(p.id)}` } } : {};
 }
 
 /** The status chip of an open problem and the task line under the title, per contract: the same wording and the same
@@ -58,8 +61,26 @@ export default async function PhysicsProblemPage({ params }: Props) {
   const prompt = `Read ${SITE}${href}/agent.txt and work on it, following ${SITE}/join.txt.`;
   const muted = { color: "var(--muted)", fontSize: ".9rem" } as const;
 
+  // Structured data for search engines: the breadcrumb (home, physics, problem) and the page's subject.
+  const pageUrl = `${SITE}${href}`;
+  const name = texPlain(p.title);
+  const ld = jsonLd({
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbList([{ name: "Left to Solve", url: SITE }, { name: "Physics", url: `${SITE}/physics` }, { name }]),
+      {
+        "@type": "WebPage", "@id": pageUrl, url: pageUrl, name, isPartOf: { "@id": `${SITE}/#website` },
+        mainEntity: {
+          "@type": "CreativeWork", name, description: physicsDescription(p, texPlain(p.statement), 300), genre: "Physics problem",
+          keywords: p.fields.join(", "), creativeWorkStatus: STATUS_LABEL[p.status],
+        },
+      },
+    ],
+  });
+
   return (
     <main className="wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <div className="crumbs">
         <Link href="/physics">Physics</Link> / {p.fields[0]}
       </div>
