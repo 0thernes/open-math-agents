@@ -14,7 +14,9 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 40, not 30: passing runs end at 29.5 to 29.8 min on busy runners (Dec 2026), so runner noise alone cancels them
+    # in the final catalogue sweep. The sweep itself takes about 4.5 min.
+    timeout-minutes: 40
     services:
       writer-test-db:
         image: postgres:16
