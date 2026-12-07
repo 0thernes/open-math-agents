@@ -44839,6 +44839,14 @@
    "date": "2026-12-01",
    "reason": "Night review: Degenerate encoding: the FC's 'symbol' only requires evenness and integrability, so the 62-line disproof of Bogoya-Serra-Capizzano-Vassalos Conjecture 1.2 uses a discontinuous strictly increasing symbol that jumps over 0; the conjecture is about (continuous) real even symbols."
   },
+  "arxiv-2506.15427": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://arxiv.org/abs/2506.15427",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2506.15427.lean#L21"
+   ],
+   "reason": "The header identifies the formal theorem with the lemma on the period of a Laurent polynomial after a constant shift. The same header says the regularized period, mutation invariance, and the paper's Landau-Ginzburg results are not stated. The merged file is that period identity."
+  },
   "arxiv-2506.21383": {
    "date": "2026-12-01",
    "reason": "Night review: Excluded case: the 34-line disproof uses G = C_2^4. The abstract's conjecture omits this exception, but the paper itself treats C_2^4 as exceptional and excludes it in Theorem 1.11 and Conjecture 6.1, as the statement PR says. So the disproof only shows the abstract's wording is careless."
