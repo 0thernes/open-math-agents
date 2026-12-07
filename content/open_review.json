@@ -42347,6 +42347,15 @@
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): question asks the size of a MAXIMAL square-sum-free subset of [n]; statement computes a greedy list for n = 20, 100, 1000 (greedy ≠ maximum). Finite computation of a different quantity."
   },
+  "mo-455753": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://mathoverflow.net/questions/455753",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/mo-455753.lean#L18",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/proofs/mo-455753.lean#L6"
+   ],
+   "reason": "The header says the MathOverflow comments already answer the one-variable calculus claim, and that the PDE setting is not stated. The merged disproof takes f of x equal to minus x to the fourth. The formal theorem is that calculus claim."
+  },
   "mo-455774": {
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): the statement's 'upper bound' is conjugacy growth <= word growth <= log(2|S|-1) (or log|B_k|/k), valid for every group. That is a trivial bound the asker certainly knows. The question is about a computed bound specific to non-virtually-nilpotent polycyclic groups (cf. Breuillard-Cornulier). Solver-chosen trivial claim."
