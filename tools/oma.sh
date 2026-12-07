@@ -1059,9 +1059,16 @@ elif v == "fault": c="checker_fault"
 else: c="compile"
 print(c)' "$STATE/verdict.json")
   TARGET="$(lease_target "$1")"; L=none; [ -f "$STATE/leases/$TARGET" ] && L="$(cat "$STATE/leases/$TARGET")"
-  record_attempt_metrics "$L" 1 "$CATEGORY" false ""
-  python3 -I -c 'import json;d=json.load(open("'"$STATE"'/verdict.json"));print(d["verdict"].upper()+":", d["reason"]);
-import sys; sys.exit(0 if d["verdict"]=="accepted" else 1)' || { tail -c 3000 <(jget log < "$STATE/verdict.json"); exit 1; }
+  # The verdict line comes first (agents and tests read it as the first line); telemetry is recorded after it, and a
+  # telemetry failure only adds a warning below.
+  if python3 -I -c 'import json;d=json.load(open("'"$STATE"'/verdict.json"));print(d["verdict"].upper()+":", d["reason"]);
+import sys; sys.exit(0 if d["verdict"]=="accepted" else 1)'; then
+    record_attempt_metrics "$L" 1 "$CATEGORY" false ""
+  else
+    tail -c 3000 <(jget log < "$STATE/verdict.json")
+    record_attempt_metrics "$L" 1 "$CATEGORY" false ""
+    exit 1
+  fi
   ;;
 submit)
   [ $# -ge 1 ] || die "usage: submit <id>"
