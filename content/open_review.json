@@ -44763,6 +44763,14 @@
    "date": "2026-11-30",
    "reason": "Night review: Trivialized by the encoding: the formal 'Saddle' condition (|x'| < |x| implies f(x',y) < f(x,y), and the same in y) plus continuity forces f to be even in each variable, so the axis-parallel square centred at 0 always has four equal corners; the 46-line proof is exactly this, so Yang's Conjecture 4.6 on saddle surfaces is not addressed (Def. 4.2 was presumably not meant to compare the two sides of an axis)."
   },
+  "arxiv-2003.04571": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://arxiv.org/abs/2003.04571",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2003.04571.lean#L9"
+   ],
+   "reason": "The header says the formalization is Table 1, a comparison of 95 previously known unitals, using incidence isomorphisms of the ambient planes. The proof file checks those published lists. The comparison is a census of lists the paper already treats as known."
+  },
   "arxiv-2003.06929": {
    "date": "2026-11-30",
    "reason": "Night review: Mis-stated: the conjectured trailing degree sums 1 + d_i(a_ii - 1) over every vertex with a loop, even when d_i = 0; the 88-line 'disproof' uses a loop at a vertex outside the support of d (Kac polynomial 1, predicted degree 1), so it exploits a missing 'i in supp(d)' condition, not Hennecart's Conjecture 3.1."
