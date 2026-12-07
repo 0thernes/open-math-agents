@@ -37153,6 +37153,15 @@
    ],
    "reason": "The statement is vacuous. StronglyCompact requires every kappa-complete filter to extend to a kappa-complete ultrafilter, but the improper filter bot (which contains the empty set) is kappa-complete and no ultrafilter lies below it, so the hypothesis is never satisfied. The 14-line proof derives False from exactly this. Woodin's question (does GCH below a strongly compact imply GCH everywhere) is untouched."
   },
+  "wpc-hilbert-twelfth-problem": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://en.wikipedia.org/wiki/Hilbert%27s_twelfth_problem",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/wpc-hilbert-twelfth-problem.lean#L53",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/proofs/wpc-hilbert-twelfth-problem.lean#L6"
+   ],
+   "reason": "AnalyticGenerator stores analyticity and the Jugendtraum property as bare Prop fields. The merged proof is exact with the identity function and True.intro for both fields. The header says the general case is open and that the theorem body should stay sorry."
+  },
   "wpc-schur-number-6": {
    "date": "2026-11-28",
    "pr": 25337,
