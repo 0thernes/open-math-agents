@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-266130": {
+   "date": "2026-12-08",
+   "pr": 205567,
+   "evidence": [
+    "https://mathoverflow.net/questions/266130 (Denis T, 'Generalized Stallings theorem', 2017)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-266130.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-266130.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (statement-drift / self-chosen-answer check)"
+   ],
+   "reason": "The formalized claim does not address any of the questions asked. The question surveys Stallings-type results (cd <= 1 implies free) across categories and asks three open-ended questions: (1) other interesting categories with the Stallings property, (2) a unified framework, (3) a purely homological proof of Stallings' theorem. `main` states only the textbook fact that for n >= 2 the abelian group Z/n has the free resolution 0 -> Z -n-> Z -> Z/n -> 0 and is not free. That is a category without the property, which the question does not ask for, and it is proved in about 20 lines from the multiplication-by-n map (proofs/mo-266130.lean). None of (1)-(3) is formalized, so this is not even a faithful partial answer in the sense of mo-260379. Same pattern as mo-131288 and mo-340100 (open-ended question, self-chosen claim)."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
