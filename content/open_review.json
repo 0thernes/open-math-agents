@@ -34443,6 +34443,18 @@
    ],
    "reason": "The variant asks for 'the simplest g(N) such that R(N) = o(g(N))' with the answer left as a free definition. Upstream warns that trivial or sub-optimal answers exist and should not count. The submitted answer is the 1975-76 Bleicher-Erdős upper bound (1/log 2) N/log N * prod_{i=3}^{r} log_i N * log_r N, with a depth r that grows with N. R = o(answer) then follows by running the classical Bleicher-Erdős induction one level deeper, and the file says so. This answer is larger than the true order by an unbounded factor. The true order R(N) ≍ N/log N * prod_j log_j N was already established: the upper bound by Young-Zhu-Luo with GPT-5.6 Sol, a proof claim of 2026-07-15 accepted by erdosproblems.com. So the proof exploits the open-ended answer slot and solves nothing new (the problem itself was also already known)."
   },
+  "oeis-a399934": {
+   "date": "2026-12-08",
+   "pr": 179217,
+   "evidence": [
+    "https://oeis.org/A399934 (name: six times the maximum area of the convex hull of a polyhex with n cells; S. Kurz 2008 conjecture a(n) <= floor(n^2 + 14n/3 + 1))",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a399934.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a399934.lean",
+    "Repro: in statements/oeis-a399934.lean, `def a (n) := (3*n^2 + 14*n + 3)/3 - (if n % 3 = 0 then 1 else 0)` is a closed-form expression, not the maximum convex-hull area. `main` is `a n <= (3*n^2 + 14*n + 3)/3`, and the proof is `unfold a; exact Nat.sub_le _ _`.",
+    "Method: A. S. Donahue, Formal Errata Sentinel (lookup-table / definitional-drift check)"
+   ],
+   "reason": "The formalized claim is trivial: the sequence is defined as the bound itself. A399934 is six times the maximum convex-hull area of an n-cell polyhex, and the conjecture is that this maximum is at most floor(n^2 + 14n/3 + 1). The statement replaces the geometric maximum with the closed form `(3n^2+14n+3)/3 - [3 | n]`, so `main` says 'X - c <= X'. The merged proof is `Nat.sub_le`. No polyhex, convex hull or area appears, so the conjecture's content is not stated. (The OEIS entry now records the bound as proved via the Gaur link, so the real result is also known.)"
+  },
   "opg-distribution-and-upper-bound-of-mimic-numbers": {
    "date": "2026-11-27",
    "pr": 9085,
