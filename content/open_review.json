@@ -34197,6 +34197,18 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-307559": {
+   "date": "2026-12-08",
+   "pr": 205098,
+   "evidence": [
+    "https://mathoverflow.net/questions/307559 (domotorp, 'Generalize Z/p-space for irrational alpha', 2018)",
+    "https://mathoverflow.net/a/516785 (domotorp, 2026-11-08: a Borsuk-Ulam-type theorem for free alpha-spaces via Dold's theorem; cites Barany-Matousek, Discrete Comput. Geom. 25 (2001) 317-334, Thm 5.1)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-307559.lean#L10-L20",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-307559.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (open-ended question / near-trivial chosen answer check)"
+   ],
+   "reason": "Evidenced concern: the post is open-ended ('Have these spaces been studied? Are there any theorems similar to (the generalizations of) Borsuk-Ulam for such spaces?'), and `main` (L10-20) picks its own answer, which is an elementary observation rather than a Borsuk-Ulam-type theorem: there is no continuous equivariant map from a nonempty free alpha-space to a DISCRETE free Z/p-space. Check: since alpha is irrational, pick integers a_n = 1 + p k_n with a_n alpha -> 0 mod 1; the hypothesis gives a_n +v x -> x, continuity into a discrete space gives f(a_n +v x) = f(x) eventually, while equivariance gives f(a_n +v x) = 1 +v f(x) != f(x). A genuine Borsuk-Ulam-type theorem for these spaces (no equivariant map S^(2m+1) -> X when dim X <= 2m, via Dold's theorem) was already posted on the question on 2026-11-08. Compare the flagged entries mo-131288 and mo-100099 (open-ended question, near-trivial chosen statement). Statement and proof on current main are byte-identical to the versions checked."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
