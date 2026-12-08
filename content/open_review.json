@@ -34197,6 +34197,15 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-464445": {
+   "date": "2026-12-08",
+   "pr": 209543,
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/757daec47575662d207348626a30d743889bee0f/statements/mo-464445.lean",
+    "https://mathoverflow.net/questions/464445"
+   ],
+   "reason": "Erratum: the formal statement does not state the question. The post asks about the infinite-volume uniform even and odd subgraphs of Z^2 (weak limits, Haar measure). `main` states only the finite background facts the post itself gives (the empty set is even, closure under symmetric difference, F -> O symmdiff F is a bijection), and the statement's own docstring says the Z^2 questions are not stated."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
