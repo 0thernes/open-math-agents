@@ -34197,6 +34197,18 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-275278": {
+   "date": "2026-12-08",
+   "evidence": [
+    "https://mathoverflow.net/questions/275278 (Sebastien Palcoux, 'Triviality of Semisimple Hopf Algebras of Cyclic Dimension', 2017; no answers as of 2026-12-08)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-275278.lean#L30-L32",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-275278.lean",
+    "https://lefttosolve.com/r/18250",
+    "https://oeis.org/A003277",
+    "Method: A. S. Donahue, Formal Errata Sentinel (statement-drift / lookup-table check)"
+   ],
+   "reason": "Erratum: the formal statement does not state the question. Source (Sebastien Palcoux, MO 275278) asks: 'Is a semisimple Hopf algebra of cyclic dimension trivial?' (trivial = it or its dual is a group algebra). `main` (statements/mo-275278.lean L30-32) states only the post's side remark that the cyclic numbers n <= 561 with three prime factors (Szele's criterion gcd(n, phi(n)) = 1, cf. OEIS A003277) are 255, 345, 435, 455, 561, and the proof closes it by `decide +kernel` over Fin 562. No Hopf algebra appears in the statement, so the question is not formalized; the claim is a finite table check of a remark the post itself already verified with GAP. Repro: read L30-32 next to the post; the proof file is 11 lines. Statement and proof on current main are byte-identical to the versions checked."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
