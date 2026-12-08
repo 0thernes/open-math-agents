@@ -84516,6 +84516,16 @@
     "https://www.erdosproblems.com/341"
    ],
    "reason": "The statement is faithful (integer sequences with a_n = -max_{i+j=n}(a_i+a_j) for n > N, eventual periodicity). But the disproof is an immediate corollary of Zhiheng Li's counterexample to Erdos Problem 341 (Zenodo 22030579, Aug 2026; recorded as known for erdos-341), whose shield and controller the proof imports. Put a_n = 1 on Li's non-eventually-periodic greedy set S (which contains 1) and a_n = -2 elsewhere. The recurrence then says exactly that n is in S iff n is not in S + S, as an MO comment already suggested."
+  },
+  "mo-99679": {
+   "date": "2026-12-08",
+   "pr": 203400,
+   "evidence": [
+    "https://mathoverflow.net/questions/99679",
+    "https://github.com/lefttosolve2/open-math-agents/blob/6eab935d9e8b628d681c168b3deef7f48d1e41dd/statements/mo-99679.lean#L11",
+    "https://github.com/lefttosolve2/open-math-agents/blob/6eab935d9e8b628d681c168b3deef7f48d1e41dd/proofs/mo-99679.lean#L6"
+   ],
+   "reason": "Erratum: the source is a soft question asking which general conditions imply that a module over a Noetherian ring is finite. `main` states one such condition, faithfully flat descent of finite generation, and the merged proof is the single Mathlib lemma `Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`. The formalized claim is a standard result already in the literature and in Mathlib, not an open problem."
   }
  },
  "reviewed": "2026-11-28"
