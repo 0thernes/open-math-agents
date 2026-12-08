@@ -47201,6 +47201,19 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-334453": {
+   "date": "2026-12-08",
+   "pr": 224352,
+   "evidence": [
+    "https://mathoverflow.net/questions/334453 (Joseph O'Rourke, 'Graphs determined by monohedral, edge-to-edge tilings of the plane', 2019)",
+    "https://mathoverflow.net/questions/334453#comment (Florian Lehner, 2019-06-21: 'any finite set of n vertices can span at most n edges, and consequently all you can get are disjoint unions of trees and unicyclic graphs'; O'Rourke replied 'that observation nearly characterizes the graphs')",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-334453.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-334453.lean",
+    "Repro: main abstracts the tiling to an arbitrary map `across : Tile -> Tile` and states that no 4 distinct tiles are pairwise joined. With 4 vertices, `across` gives at most 4 joined pairs, but K4 needs 6. This is Lehner's n-vertices-span-at-most-n-edges count at n = 4.",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Evidenced concern (known result): the question asks which graphs cannot be realized as G_T. On 21 Jun 2019 Florian Lehner observed in the thread comments that each edge comes from one tile's distinguished edge, so any n vertices span at most n edges and only disjoint unions of trees and unicyclic graphs occur. The asker accepted this as nearly characterizing the graphs. main states the n = 4 instance of that count (no K4) for an arbitrary map `across`. The obstruction, in a stronger form, was posted in the thread before the claim, as in mo-479301 and mo-239436. This is a concern rather than a plain erratum because the prior source is a comment, not a posted answer."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
