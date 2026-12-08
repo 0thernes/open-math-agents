@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-496875": {
+   "date": "2026-12-08",
+   "pr": 209295,
+   "evidence": [
+    "https://mathoverflow.net/questions/496875 (Daniil Kozhemiachenko, 'Complexity of the clause fragment of propositional Łukasiewicz logic', 2025)",
+    "https://mathoverflow.net/a/500104 (Daniil Kozhemiachenko, 2025-09-08)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-496875.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-496875.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Known result: the statement is the reduction already posted on the question. `main` says a ⊙-conjunction of ⊕-clauses is positively satisfiable iff the linear system S_sc has a solution over [0,1]: x_p in [0,1], y_j in [0,1], sum x_{p_i} + sum (1 - x_{q_i}) >= y_j for each clause, and sum y_j - (r - 1) > 0. The answer of 8 Sep 2025 (https://mathoverflow.net/a/500104) defines exactly this system, under the same name S_sc, and proves both directions: take y_j = v(kappa_j) one way, and use monotonicity of ⊙ the other way. The formal claim formalizes that 2025 answer. Repro: compare the docstring of `HasLinearSystemSolution` with the displayed S_sc in the answer."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
