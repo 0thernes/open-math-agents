@@ -34197,6 +34197,16 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-433348": {
+   "date": "2026-12-08",
+   "pr": 208644,
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/757daec47575662d207348626a30d743889bee0f/statements/mo-433348.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/757daec47575662d207348626a30d743889bee0f/proofs/mo-433348.lean",
+    "https://mathoverflow.net/questions/433348"
+   ],
+   "reason": "Erratum (concern): the statement appears to omit the question's hypothesis on the limit. The post fixes Y with Levy-Khintchine triplet (0, nu, 0)_0, i.e. no drift, and asks whether such a weak limit of compound Poisson laws is compound Poisson. `main` asks only for some CP sequence with a non-CP weak limit, and the merged proof's limit is a point mass at a nonzero drift ((k+1)(e^{it/(k+1)} - 1) -> it), which is not of the (0, nu, 0)_0 form. That CP laws are not weakly closed in general is also textbook (Sato, Cor. 8.8)."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
