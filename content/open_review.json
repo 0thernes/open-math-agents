@@ -34197,6 +34197,18 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-135135": {
+   "date": "2026-12-08",
+   "pr": 206833,
+   "evidence": [
+    "https://mathoverflow.net/questions/135135 (Justin Smith, 'Is there a class of simplicial sets whose weak homotopy type is preserved by symmetrization?', 2013)",
+    "https://mathoverflow.net/a/135337 (Justin Smith, 2013-06-30: proposes fibrant simplicial sets)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-135135.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-135135.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (trivial-witness / self-chosen-answer check)"
+   ],
+   "reason": "Self-chosen trivial answer to an open-ended question. The question asks for a class of simplicial sets (its example is the fibrant ones) for which the canonical cofibration eta_X : X -> LHX into the symmetrization is a weak equivalence. `main` picks the class of discrete (constant) simplicial sets, for which the unit of the Kan-extension adjunction is an isomorphism by construction (proofs/mo-135135.lean). Discrete sets have no nondegenerate simplices above dimension 0, so there are no orderings for symmetrization to add. This answers 'is there a class' with a degenerate witness and says nothing about the classes the question is after; the asker's own 2013 answer argues for fibrant X, which is not formalized. Same pattern as mo-131288 and mo-340100 (open-ended question, self-chosen partial answer)."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
