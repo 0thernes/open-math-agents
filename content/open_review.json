@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-368023": {
+   "date": "2026-12-08",
+   "pr": 207294,
+   "evidence": [
+    "https://mathoverflow.net/questions/368023 (Bipolar Minds, 'Alternating n-homomorphism on abelian group is skew of n-cocycle', 2020, no answers)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-368023.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-368023.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (side-remark / trivial-witness check)"
+   ],
+   "reason": "Evidenced concern: only the parenthetical is formalized. The question's main ask is whether the higher skew map H^3(A, C^x) -> Alt^3(A, C^x) is surjective ('surjective (or even bijective)'); the title asks whether every alternating n-homomorphism is the skew of an n-cocycle. `main` states only that the map is not injective, for A = Z/2 with d = (-1)^(abc). This follows from textbook facts: H^3(Z/2, C^x) = Z/2, and Alt^3(Z/2, C^x) is trivial because t(a,a,b) = 1 forces t(1,1,1) = 1. The statement's own notes record 'Asks left out: whether the induced map ... is surjective'. A trivial answer to the strengthened parenthetical leaves the actual question open, as with mo-344268 and mo-340100."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
