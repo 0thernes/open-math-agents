@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-362492": {
+   "date": "2026-12-08",
+   "pr": 206222,
+   "evidence": [
+    "https://mathoverflow.net/questions/362492 (asker states 1 <= kappa <= omega(N) and asks for an approximation of kappa for an odd perfect N; no answers)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-362492.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-362492.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (near-given / trivial-bound check)"
+   ],
+   "reason": "The statement is the asker's own given bound plus a one-line observation. The post already states 1 <= kappa <= omega(N) and asks for 'an approximation of the value of the quantity kappa' for an odd perfect N. `main` asserts that a least kappa exists with 2 <= kappa <= omega(N). The upper bound is the given, since all factors multiply to sigma(N) = 2N, a multiple of rad(N). The only change to the lower bound is 1 -> 2, and that holds for every N > 1: each single factor sigma(q^e) = 1 + q + ... + q^e is 1 mod q, so it is not divisible by q | rad(N). This uses neither perfectness nor Euler's form. Reproduce: for S = {q}, factor n q mod q = 1, so radical n does not divide it; for S = empty set, the product is 1 < radical n. The 55-line proof is consistent with this. No approximation of kappa is given, so the question stays open. Same as mo-100099 (an 'obvious fact' formalized in place of the question)."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
