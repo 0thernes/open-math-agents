@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-106542": {
+   "date": "2026-12-08",
+   "pr": 214642,
+   "evidence": [
+    "https://mathoverflow.net/questions/106542 (LYT, 'Popular elements in cross-intersecting families', 2012)",
+    "https://mathoverflow.net/a/106573 (Ilya Bogdanov, 2012-09-07)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-106542.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-106542.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Known result: the negative answer was already on MathOverflow in 2012. The question asks whether some element is always (1/o(t))-popular in one of two cross-intersecting Sperner families of sets of size t = O(log n) with poly(n) members. `main` states that popularity times t is unbounded under those bounds, and the disproof refutes it with a (t-1) x (t-1) grid: rows and columns, each padded with extra points (proofs/mo-106542.lean, start of `OMA.disproof`). Ilya Bogdanov's answer of 7 Sep 2012 (https://mathoverflow.net/a/106573) answers NO with the same grid construction (rows R_i and columns C_j of {a_ij}, maximal popularity about 1/(t-1)) and notes 'there is no hope for O(1)'. The formal disproof formalizes that 2012 answer. Repro: compare the disproof's choice of X = (Fin s x Fin s) + Y, I = J = Fin s x Y with Bogdanov's rows/columns example."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
