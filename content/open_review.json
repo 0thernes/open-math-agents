@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-380145": {
+   "date": "2026-12-08",
+   "evidence": [
+    "https://mathoverflow.net/questions/380145 (user171576, 'Can one reduce to reversing the right multiplier finite-state automata of an automatic group to obtain a biautomatic structure?', 2021)",
+    "https://mathoverflow.net/a/381655 (Derek Holt, 2021-01-19)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-380145.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-380145.lean",
+    "https://lefttosolve.com/r/21106",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Known result: the disproof was already on MathOverflow. The statement says the asker's construction (keep the shortlex normal forms a^m b^n of Z^2 and close the word language under inversion) still admits finite-state multiplier automata; the disproof shows that no such regular language works on Z^2. Derek Holt's answer of 19 Jan 2021 (https://mathoverflow.net/a/381655) gives exactly this obstruction: closing {a^m b^n} under inversion forces the equality recognizer to accept the pairs (a^n b^n, b^n a^n), which do not fellow-travel, so no finite automaton recognizes it. The formal disproof formalizes the same Z^2 argument years after it was posted. Repro: compare the statement's docstring and `main` with the second paragraph of Holt's answer. Statement and proof files on current main were checked against this text."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
