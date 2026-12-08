@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-286824": {
+   "date": "2026-12-08",
+   "pr": 206556,
+   "evidence": [
+    "https://mathoverflow.net/questions/286824 (asks to show G(mu) has a bounded derivative, following Birch, 'Forms in many variables', p. 258; no answers)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-286824.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-286824.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (degenerate-witness check)"
+   ],
+   "reason": "Evidenced concern: degenerate witness. The asker wants G(mu) = integral over W(mu) of 1/j to have a bounded derivative, as in Birch p. 258. `main` uses the linear form F = x1 + x2 on [0,1]^2, where G is the tent function min(mu, 2 - mu) on [0,2], and proves only that it is not differentiable at mu = 1. Its first conjunct, deriv (x + y) = 1, is the hypothesis dF/dx1 != 0 and is not a result. The non-differentiability comes from the level line meeting box corners, not from F. The same witness is 1-Lipschitz with |G'| <= 1 a.e., which is the bounded-difference-quotient property such singular-integral arguments use. So the verdict rests on reading 'has a bounded derivative' as differentiability at every point. It does not show that the property the question targets fails. Reproduce: sliceDensity mu = volume{y in [0,1] : mu - y in [0,1]} = min(mu, 2 - mu)_+."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
