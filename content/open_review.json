@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-331764": {
+   "date": "2026-12-08",
+   "pr": 151568,
+   "evidence": [
+    "https://mathoverflow.net/questions/331764 (Eike, 'Is the minmod limiter energy stable?', 2019)",
+    "https://mathoverflow.net/a/355728 (Eike, 2020-03-26, citing E. Tadmor, Math. Comp. 49 (1987) 91-103)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-331764.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-331764.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Evidenced concern (known result): the question asks whether the minmod scheme for periodic linear advection under CFL is energy (L2) stable and, if so, for a paper. The thread answer of 26 Mar 2020 (https://mathoverflow.net/a/355728) answers yes and points to Tadmor 1987: any scheme whose numerical viscosity is at least that of the entropy-conservative scheme is entropy stable, and for advection the entropy is the squared L2 norm, so minmod is L2-stable. The statement's own docstring records this ('The sole thread answer is affirmative and cites E. Tadmor ...'). The Lean proof is a direct fully discrete energy estimate, but the yes answer was published before the claim, as in mo-479301 and mo-239436. The concern is not fully certain because Tadmor's argument is phrased for the viscosity form of the scheme, not literally for this fully discrete inequality."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
