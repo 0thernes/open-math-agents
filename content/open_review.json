@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-227767": {
+   "date": "2026-12-08",
+   "pr": 209200,
+   "evidence": [
+    "https://mathoverflow.net/questions/227767 (Shman, 'Does Alexandrov space satisfy a reverse doubling condition?', 2016)",
+    "https://mathoverflow.net/a/233927 (John Harvey, 2016-03-17: 'The answer is no. In fact, it is not even true for Riemannian manifolds.')",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-227767.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-227767.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Known result: the negative answer was on MathOverflow from 17 Mar 2016. The question asks whether every n-dimensional Alexandrov space with curvature >= k satisfies vol B_x(2r) >= C vol B_x(r) for some C > 1 and all 0 < r < diam/2. John Harvey's answer (https://mathoverflow.net/a/233927) says no and gives a counterexample with curvature >= -1: rescaled flat manifolds with a thin cylinder attached, whose volume ratio tends to 1. `main` states the same negative answer, using the unit interval as the counterexample (at x = 1/2, as r -> 1/2 the 2r-ball is the whole interval and the ratio tends to 1). The counterexample is different, but the answer to the question was already posted. As with mo-479301 and mo-239436, that makes this a known result, not a new resolution."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
