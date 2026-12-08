@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-244828": {
+   "date": "2026-12-08",
+   "pr": 208247,
+   "evidence": [
+    "https://mathoverflow.net/questions/244828 (Mark Fischler, 'Multi-particle random walks', 2016; no answers as of 2026-12-08)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/6eab935d9e8b628d681c168b3deef7f48d1e41dd/statements/mo-244828.lean#L83-L87",
+    "https://github.com/lefttosolve2/open-math-agents/blob/6eab935d9e8b628d681c168b3deef7f48d1e41dd/proofs/mo-244828.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (omitted-question / statement-drift check)"
+   ],
+   "reason": "Erratum: the formal statement omits one of the two questions the post asks. Source (Mark Fischler, MO 244828): 'For a one-dimensional annihilating multiparticle walk, what is the probability of eventual extinction as a function of p?' and 'For a three-dimensional exploding random walk, for what (if any) values of p does W_p almost surely return to the origin?'. `main` (statements/mo-244828.lean L83-87) has three conjuncts. (i) L84 `extinctBy p t = dualMean p t`: for each history h, with v = row 0 of `transfer h` over F_2, the inner term of `dualMean` is (sum over b of (-1)^(v.b)) / 2^|S|, which equals 1 if v = 0 and 0 otherwise (character orthogonality); that is exactly the inner term `if transfer h 0 = 0 then 1 else 0` of `extinctBy`. So (i) is an identity true for every weight function, not a formula in p. (ii) L85-86 is a one-site check over the three arrows. (iii) L87 `avoid p n 0 -> 0` answers the second question (return for every p in (0,1)). No expression for the extinction probability appears, so the first question is not formalized and the claim is a partial answer (compare the flagged entries oeis-a188572 and oeis-a267610). Repro: read L36-46 and L83-87 next to the post; the identity in (i) needs only the orthogonality sum. Statement and proof files on current main are byte-identical to the merged versions."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
