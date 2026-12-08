@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-303700": {
+   "date": "2026-12-08",
+   "pr": 205731,
+   "evidence": [
+    "https://mathoverflow.net/questions/303700 (John Gowers, 'What is the structure required to construct this homotopy of mapping cones?', 2018, no answers)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-303700.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-303700.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (formalized-given check)"
+   ],
+   "reason": "The formalized claim is the question's own given, not its question. The post writes down an explicit null-homotopy of h : C_f -> C_f in Top: H(*,t) = *, H((x,s),t) = (gf(x), min{s,t}), H(y,t) = (g(y),t). It then asks: 'What structure from the homotopy 2-category do we need in order to construct the homotopy H?', noting that min{s,t} does not come from the universal property of the mapping cone. `main` states only that this same H exists as a continuous map on the topological mapping cone, with exactly the displayed formulas as conjuncts, and the 67-line proof checks continuity. The structural question (which 2-categorical or connection structure suffices) is not formalized. Same as mo-344268, where formalizing the given rather than the question was flagged."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
