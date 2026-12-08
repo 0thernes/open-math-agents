@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-38011": {
+   "date": "2026-12-08",
+   "pr": 209304,
+   "evidence": [
+    "https://mathoverflow.net/questions/38011 (Eachara Donk, 'Compatible Iwasawa decomposition for embedding of the orthogonal Lie group', 2010)",
+    "https://mathoverflow.net/a/115773 (Venkataramana, 2012-12-08)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-38011.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-38011.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Known result: the question asks for an embedding O(n,C) -> GL(m,C) under which the standard Iwasawa (QR) decomposition U(m)R restricts to an Iwasawa decomposition of O(n,C). Venkataramana's answer of 8 Dec 2012 (https://mathoverflow.net/a/115773) says general theorems give this for any semisimple subgroup of GL_n(C). It works the case n = 2m out explicitly: realize O(n) as the stabilizer of the anti-diagonal form x_1 x_{2m} + ... + x_m x_{m+1}, and the Iwasawa decomposition of GL_n restricts. `main` states the existence for all n, and the proof uses the same construction: m = n, conjugation into the orthogonal group of the anti-diagonal form J. The statement's own docstring describes itself as 'generalizing the even-dimension explicit answer on MathOverflow'. The odd case uses the same anti-diagonal form, so the question was already answered before the claim, as in mo-479301 and mo-239436."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
