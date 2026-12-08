@@ -34197,6 +34197,15 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-166303": {
+   "date": "2026-12-08",
+   "pr": 207665,
+   "evidence": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/757daec47575662d207348626a30d743889bee0f/statements/mo-166303.lean",
+    "https://mathoverflow.net/questions/166303"
+   ],
+   "reason": "Erratum: the formal statement does not state the question. The post itself reports Sigma_2, Sigma_3 and Sigma_4 and asks whether the entries of Sigma_n are small compared with the means E(O_k) for general n. `main` only re-checks the 14 covariance values the post already prints (n <= 4), closed by finite computation, so the asked asymptotic claim is not formalized."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
