@@ -46462,6 +46462,16 @@
     "https://oeis.org/A227917"
    ],
    "reason": "Trivial. The statement defines a(n) by Gutkovskiy's formula sum_k |Stirling1(n,k)| k! 2^(n-k). Yanev's integral is that formula term by term: Pochhammer(x,n) = sum_k |Stirling1(n,k)| x^k by definition, and the integral of x^k e^(-2x) over (0, oo) is k!/2^(k+1), so 2^(n+1) times the integral is the defining sum. Nothing beyond the definitions and the Gamma integral (92-line proof)."
+  },
+  "mo-449997": {
+   "date": "2026-12-08",
+   "pr": 208238,
+   "evidence": [
+    "https://mathoverflow.net/questions/449997",
+    "https://github.com/lefttosolve2/open-math-agents/blob/6eab935d9e8b628d681c168b3deef7f48d1e41dd/statements/mo-449997.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/6eab935d9e8b628d681c168b3deef7f48d1e41dd/proofs/mo-449997.lean#L6"
+   ],
+   "reason": "Concern: the merged disproof uses the edgeless graph on 2 vertices, where the doubling condition is vacuous (there is no edge to double) while Theorem 1's condition fails (2·2 − 3 = 1 > 0). So the literal equivalence breaks only on graphs with no edges, a case the statement's own docstring points out. The source asks how Lovász's Corollary follows from Theorems 1 and 2, and nothing about graphs with at least one edge is decided; a faithful statement needs G to have an edge (or n ≤ 1)."
   }
  },
  "known": {
