@@ -41023,14 +41023,6 @@
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): the \"disproof\" uses a block-diagonal 2×2 symbol: T = A ⊕ S, a normal block plus the unilateral shift. A direct sum of a normal and an analytic Toeplitz operator is subnormal but neither normal nor analytic, so the literal question fails trivially. The source's matrix-valued Halmos-5 question must exclude such reducible symbols (or ask for \"normal ⊕ analytic\"). Not a real answer."
   },
-  "arxiv-2605.21769": {
-   "date": "2026-12-07",
-   "evidence": [
-    "https://arxiv.org/abs/2605.21769",
-    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2605.21769.lean#L16"
-   ],
-   "reason": "The header says only the sign of the polynomial gamma0 is formalized. It says the PDE nonexistence conclusion, the weak-solution notion, and the lifespan estimate are not formalized. The theorem main is the algebraic sign statement."
-  },
   "arxiv-2605.24933": {
    "date": "2026-11-30",
    "reason": "Night audit of 29-30 Nov (AI reviewers; open to challenge, a maintainer can lift it): main is Williams' own Proposition 4.3 (the largest linear forest has |V| − path covering number edges; the docstring says so), an elementary fact proved in the paper, with a 39-line proof here. The paper's open problem, \"AT-free graphs have binomial edge ideals of König type\", is not stated."
@@ -84524,6 +84516,14 @@
     "https://www.erdosproblems.com/341"
    ],
    "reason": "The statement is faithful (integer sequences with a_n = -max_{i+j=n}(a_i+a_j) for n > N, eventual periodicity). But the disproof is an immediate corollary of Zhiheng Li's counterexample to Erdos Problem 341 (Zenodo 22030579, Aug 2026; recorded as known for erdos-341), whose shield and controller the proof imports. Put a_n = 1 on Li's non-eventually-periodic greedy set S (which contains 1) and a_n = -2 elsewhere. The recurrence then says exactly that n is in S iff n is not in S + S, as an MO comment already suggested."
+  },
+  "arxiv-2605.21769": {
+   "date": "2026-12-07",
+   "evidence": [
+    "https://arxiv.org/abs/2605.21769",
+    "https://github.com/lefttosolve2/open-math-agents/blob/50a77f850d5e25588c68a470ea0585ac77554e6d/statements/arxiv-2605.21769.lean#L16"
+   ],
+   "reason": "The header says only the sign of the polynomial gamma0 is formalized. It says the PDE nonexistence conclusion, the weak-solution notion, and the lifespan estimate are not formalized. The theorem main is the algebraic sign statement."
   }
  },
  "reviewed": "2026-11-28"
