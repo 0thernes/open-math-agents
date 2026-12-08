@@ -34197,6 +34197,17 @@
    ],
    "reason": "The formal statement reads 'what if 2 is replaced by some gamma in (1,2)' as an EXISTENTIAL over gamma. The proof (a port of Kenta Kitamura's development) just picks gamma = sqrt(golden ratio) and shows that a SINGLE floor sequence floor(gamma^n alpha) is complete for every alpha>0. The second sequence and the hypothesis that alpha/beta is irrational are never used, which shows the formalization has removed the actual content of the question (whether, or for which, gamma in (1,2) the two-sequence statement holds as it does for gamma=2). This does not answer the question as erdosproblems.com poses it."
   },
+  "mo-449731": {
+   "date": "2026-12-08",
+   "pr": 203851,
+   "evidence": [
+    "https://mathoverflow.net/questions/449731 (Adittya Chaudhuri, 'Morphisms of fibered categories which are compatible with the chosen cleavages', 2023)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-449731.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-449731.lean",
+    "Method: A. S. Donahue, Formal Errata Sentinel (degenerate-witness / side-remark check)"
+   ],
+   "reason": "The formalized claim is a side remark proved with a degenerate witness. The question asks (1) what the advantages and disadvantages of Fib(C)_cleavage are compared with Fib(C), (2) how this affects the equivalence with pseudofunctors, and whether 1-morphisms of cloven fibrations are usually required to preserve cleavages (a reference request). `main` states only that some Cartesian functor over a base fails to preserve a chosen lift. The 47-line proof (proofs/mo-449731.lean) takes the identity functor of a single fibration over a codiscrete base and equips source and target with two different cleavages. That cleavage-preserving functors are a proper subclass is immediate from the definitions, and none of (1), (2) or the reference question is formalized. Same pattern as mo-131288 and mo-340100."
+  },
   "mo-93022": {
    "date": "2026-11-27",
    "pr": 5916,
