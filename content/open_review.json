@@ -47201,6 +47201,18 @@
    ],
    "reason": "The statement matches WOWII Conjecture 61 (the trivial one-vertex case also holds). The proof is a genuine induced-matching/residue argument along a diametral path. It is an attributed port of Sann2810/wowii61-lean, and two independent proofs of exactly this statement were registered on Palomar on 2026-11-26 (PALOMAR-2026-11-26-000035 and -000036) before this PR."
   },
+  "mo-290324": {
+   "date": "2026-12-08",
+   "evidence": [
+    "https://mathoverflow.net/questions/290324 ('Nested trigonometric integral', 2018)",
+    "https://mathoverflow.net/a/290358 (user64494, 2018-01-10)",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-290324.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-290324.lean",
+    "Repro: expand 1/(1+b cos φ) = Σ_j (-b)^j cos^j φ (|b|<1) and sin(a cos φ) = Σ_i (-1)^i (a cos φ)^(2i+1)/(2i+1)!, then integrate term by term. The resulting double sum Σ_{i,j} (-1)^i a^(2i+1)/(2i+1)! · (-b)^j · ∫_0^{2π} cos^(2i+1+j) φ dφ is exactly the HasSum target in main, with cosineMoment = ∫_0^{2π} cos^d.",
+    "Method: A. S. Donahue, Formal Errata Sentinel (prior-art / known-result check)"
+   ],
+   "reason": "Evidenced concern (known result): the question asks for a closed form for ∫_0^{2π} sin(a cos φ)/(1+b cos φ) dφ with -1<b<0. The thread's 2018 answer (https://mathoverflow.net/a/290358) expands in powers of b cos φ, evaluates each moment ∫ sin(a cos t) b^n cos^n t dt, and concludes that 'the integral under consideration can be expressed as a series'. main states that same term-by-term series (with the sine also expanded into its Taylor series), so the formalized content is the expansion already posted before the claim, as in mo-479301 and mo-239436. It is also not the closed form that was asked for. This is a concern rather than a plain erratum, because the 2018 answer leaves the sine factor inside its moment integrals rather than writing out the double sum."
+  },
   "oeis-a308090": {
    "date": "2026-11-27",
    "pr": 5928,
